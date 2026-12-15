@@ -53,7 +53,8 @@ try{
 
  const search=page.getByRole('textbox',{name:'Search projects',exact:true});
  const exploreUrl=page.url();
- await page.getByRole('button',{name:'Focus search',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Focus search',exact:true}).count(),0);
+ await search.click();
  assert.equal(await search.evaluate(el=>document.activeElement===el),true);
  assert.equal(page.url(),exploreUrl);
  await page.keyboard.press('/');

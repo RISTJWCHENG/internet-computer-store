@@ -12,7 +12,7 @@
       height:auto !important;
       min-height:0 !important;
       max-height:none !important;
-      padding-bottom:15px !important;
+      padding-bottom:14px !important;
     }
     #app .grid > .card.catalog-clean-card > .catalog-card-more-slot {display:none !important;}
     #app .grid > .card.catalog-clean-card .catalog-hidden-fav,

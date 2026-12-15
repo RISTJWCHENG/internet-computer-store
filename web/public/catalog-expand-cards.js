@@ -19,8 +19,8 @@
       display: flex !important;
       flex-direction: column !important;
       gap: 10px;
-      padding: 16px !important;
-      border-radius: 16px;
+      padding: 14px !important;
+      border-radius: 12px;
       overflow: hidden;
     }
     .grid > .catalog-project-card > p.catalog-description-clamped {
