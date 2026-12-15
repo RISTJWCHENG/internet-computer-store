@@ -1,4 +1,4 @@
-name: Temporary borderless sidebar validation
+name: Temporary store UI validation
 on:
   push:
     branches: [sidebar-without-border, main]

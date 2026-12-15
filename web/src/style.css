@@ -837,16 +837,11 @@ select[name*="sort" i]:focus-visible {
   box-sizing: border-box !important;
 }
 
-#mast.mast > h1.catalog-store-title::before {
-  content: "" !important;
+#mast.mast > h1.catalog-store-title > .catalog-brand-mark {
   display: block !important;
   width: 26px !important;
   height: 26px !important;
   flex: 0 0 26px !important;
-  background-image: url("../public/site-logo.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
 }
 
 @media (max-width: 1023px) {
@@ -1121,10 +1116,7 @@ body:has(#app > .page:has(#sub)) #mast {
 
 /* CATALOG_FIVE_PAGE_SEARCH_ALIGNMENT_V2_END */
 
-/* CATALOG_UNIFIED_BLUE_RING_PAGER_V2
-   One border + a soft glow, for category and section pagination.
-   Disabled page links have no href; disabled section buttons remain native disabled.
-*/
+/* Category pagination. */
 #cats .pg.pg-pill {
   gap: 10px;
   margin-top: 28px;
@@ -1137,9 +1129,7 @@ body:has(#app > .page:has(#sub)) #mast {
   color: #697586;
 }
 
-#cats .pg.pg-pill .pg-btn,
-#app.wrap .catalog-section button[data-catalog-section-prev],
-#app.wrap .catalog-section button[data-catalog-section-next] {
+#cats .pg.pg-pill .pg-btn {
   position: relative !important;
   box-sizing: border-box !important;
   display: inline-flex !important;
@@ -1165,8 +1155,6 @@ body:has(#app > .page:has(#sub)) #mast {
   text-decoration: none !important;
   transition: box-shadow .25s ease, border-color .25s ease !important;
 }
-
-/* Neutralized existing pseudo-border effects: there is only one real border. */
 #cats .pg.pg-pill .pg-btn::before {
   content: none !important;
 }
@@ -1175,40 +1163,13 @@ body:has(#app > .page:has(#sub)) #mast {
   opacity: .72 !important;
   pointer-events: auto !important;
 }
-#app.wrap .catalog-section button:disabled[data-catalog-section-prev],
-#app.wrap .catalog-section button:disabled[data-catalog-section-next] {
-  cursor: default !important;
-  opacity: .72 !important;
-}
-
-/* Compact category arrows use real spans. */
 #cats .pg.pg-pill .pg-arrow {
   display: block !important;
   font-size: 22px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
 }
-/* Section arrows already contain glyphs. Hide the originals, animate ::after. */
-#app.wrap .catalog-section button[data-catalog-section-prev],
-#app.wrap .catalog-section button[data-catalog-section-next] {
-  font-size: 0 !important;
-}
-#app.wrap .catalog-section button[data-catalog-section-prev]::after,
-#app.wrap .catalog-section button[data-catalog-section-next]::after {
-  display: block;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1;
-  color: #526987;
-}
-#app.wrap .catalog-section button[data-catalog-section-prev]::after { content: '\2039'; }
-#app.wrap .catalog-section button[data-catalog-section-next]::after { content: '\203a'; }
-
-/* A single animated blue-to-violet border, plus a soft non-solid blue halo. */
-#cats .pg.pg-pill .pg-btn:hover,
-#app.wrap .catalog-section button[data-catalog-section-prev]:hover,
-#app.wrap .catalog-section button[data-catalog-section-next]:hover {
+#cats .pg.pg-pill .pg-btn:hover {
   border: 2px solid transparent !important;
   background:
     linear-gradient(#fff, #fff) padding-box,
@@ -1220,12 +1181,10 @@ body:has(#app > .page:has(#sub)) #mast {
   opacity: 1 !important;
 }
 
-#cats .pg.pg-pill .pg-prev .pg-arrow,
-#app.wrap .catalog-section button[data-catalog-section-prev]::after {
+#cats .pg.pg-pill .pg-prev .pg-arrow {
   animation: catalog-blue-nudge-left 1.7s ease-in-out infinite;
 }
-#cats .pg.pg-pill .pg-next .pg-arrow,
-#app.wrap .catalog-section button[data-catalog-section-next]::after {
+#cats .pg.pg-pill .pg-next .pg-arrow {
   animation: catalog-blue-nudge-right 1.7s ease-in-out infinite;
 }
 
@@ -1244,16 +1203,13 @@ body:has(#app > .page:has(#sub)) #mast {
 
 @media (prefers-reduced-motion: reduce) {
   #cats .pg.pg-pill .pg-btn,
-  #cats .pg.pg-pill .pg-arrow,
-  #app.wrap .catalog-section button[data-catalog-section-prev],
-  #app.wrap .catalog-section button[data-catalog-section-next],
-  #app.wrap .catalog-section button[data-catalog-section-prev]::after,
-  #app.wrap .catalog-section button[data-catalog-section-next]::after {
+  #cats .pg.pg-pill .pg-arrow {
     animation: none !important;
     transition: none !important;
   }
 }
-/* CATALOG_UNIFIED_BLUE_RING_PAGER_V2_END */
+
+
 
 /* CATALOG_SNS_NUMBER_PAGER_V2 */
 .sns-number-pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px auto 0}
@@ -1388,15 +1344,58 @@ body:has(#app > .page:has(#sub)) #mast {
  pointer-events: none;
 }
 
-/* CATALOG_HOME_PAGER_INLINE_LAYOUT_V14
-   Layout is set on the generated controls so unrelated global rules cannot
-   stretch the page input or stack the arrows. */
-.catalog-section .catalog-page-input::-webkit-inner-spin-button,
-.catalog-section .catalog-page-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+/* Compact section pagination with one chevron per button. */
+#app .catalog-section-page-controls {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 3px;
+ border: 1px solid var(--line);
+ border-radius: 11px;
+ background: var(--soft);
+ white-space: nowrap;
+ font-variant-numeric: tabular-nums;
 }
-.catalog-section .catalog-page-arrow:disabled { opacity: .35 !important; cursor: default !important; }
+#app .catalog-section-page-controls .catalog-page-arrow {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex: 0 0 32px;
+ width: 32px;
+ min-width: 32px;
+ height: 32px;
+ padding: 0;
+ border: 0;
+ border-radius: 8px;
+ background: transparent;
+ color: var(--ink);
+ cursor: pointer;
+}
+#app .catalog-section-page-controls .catalog-page-arrow:not(:disabled):hover { background: var(--tint); color: var(--accent); }
+#app .catalog-section-page-controls .catalog-page-arrow:disabled { opacity: .3; cursor: default; }
+#app .catalog-section-page-controls .catalog-page-input {
+ box-sizing: border-box;
+ flex: 0 0 36px;
+ width: 36px;
+ min-width: 36px;
+ height: 30px;
+ padding: 0 2px;
+ border: 1px solid var(--line);
+ border-radius: 7px;
+ background: var(--bg);
+ color: var(--ink);
+ text-align: center;
+ font: 500 13px/1.3 Inter,system-ui,sans-serif;
+ appearance: textfield;
+}
+#app .catalog-section-page-controls .catalog-page-input::-webkit-inner-spin-button,
+#app .catalog-section-page-controls .catalog-page-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+#app .catalog-section-page-controls .catalog-page-total { padding: 0 6px 0 2px; color: var(--mute); font-size: 13px; }
+#app .catalog-section-page-controls :is(button,input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) {
+ #app .catalog-section-page-controls .catalog-page-arrow { width: 44px; min-width: 44px; height: 44px; flex-basis: 44px; }
+ #app .catalog-section-page-controls .catalog-page-input { height: 38px; }
+}
 
 /* Keep both card actions visible and equal in width, including narrow cards. */
 .grid > .card .catalog-card-tags:empty { display: none; }
@@ -1507,8 +1506,8 @@ body.admin-mode #mast.mast > h1.catalog-store-title {
   color: var(--ink);
 }
 body #mast.mast > h1.catalog-store-title a { color: inherit !important; }
-body #mast.mast > h1.catalog-store-title::before,
-body.admin-mode #mast.mast > h1.catalog-store-title::before {
+body #mast.mast > h1.catalog-store-title > .catalog-brand-mark,
+body.admin-mode #mast.mast > h1.catalog-store-title > .catalog-brand-mark {
   width: var(--brand-mark-size) !important;
   height: var(--brand-mark-size) !important;
   flex-basis: var(--brand-mark-size) !important;
@@ -1557,4 +1556,18 @@ html[data-theme="dark"] body.admin-mode .admin-sidebar {
   html[data-theme="dark"] body.admin-mode > header.glass {
     background: linear-gradient(to right, var(--sidebar-bg) 0 308px, var(--bg) 308px) !important;
   }
+}
+
+.catalog-brand-mark { overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+ .catalog-brand-mark circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catalog-brand-dot-glow 5s ease-in-out infinite;
+  animation-delay: calc(5s + var(--dot-step) * .1s);
+ }
+}
+@keyframes catalog-brand-dot-glow {
+ 0%, 6%, 100% { filter: none; transform: scale(1); }
+ 2% { filter: brightness(1.55) drop-shadow(0 0 2px #a78bfa); transform: scale(1.12); }
 }

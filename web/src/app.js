@@ -2,6 +2,7 @@ import {renderPersonalDashboard,mountPersonalDashboard} from './personal-dashboa
 import site from '../../config/site.json'
 import { normalizeCategories } from './catalog-categories.js'
 const SITE_NAME = site.name;
+const brandMark=()=>`<svg class="catalog-brand-mark" width="34" height="34" viewBox="0 0 420 197" aria-hidden="true" focusable="false"><circle cx="22" cy="98" r="21" fill="#b93ccb" style="--dot-step:0"/><circle cx="47" cy="42" r="21" fill="#b23fcb" style="--dot-step:1"/><circle cx="108" cy="22" r="21" fill="#a244c8" style="--dot-step:2"/><circle cx="163" cy="53" r="21" fill="#9248c5" style="--dot-step:3"/><circle cx="210" cy="98" r="21" fill="#844ac3" style="--dot-step:4"/><circle cx="257" cy="144" r="21" fill="#764cc1" style="--dot-step:5"/><circle cx="312" cy="175" r="21" fill="#664dbf" style="--dot-step:6"/><circle cx="373" cy="155" r="21" fill="#524ebc" style="--dot-step:7"/><circle cx="398" cy="98" r="21" fill="#4b4ebb" style="--dot-step:8"/><circle cx="373" cy="42" r="21" fill="#524ebc" style="--dot-step:9"/><circle cx="312" cy="22" r="21" fill="#654dbe" style="--dot-step:10"/><circle cx="257" cy="53" r="21" fill="#764cc0" style="--dot-step:11"/><circle cx="163" cy="144" r="21" fill="#9348c5" style="--dot-step:12"/><circle cx="108" cy="175" r="21" fill="#a244c8" style="--dot-step:13"/><circle cx="47" cy="155" r="21" fill="#b33fcb" style="--dot-step:14"/></svg>`;
 import {searchCatalog} from './catalog-search.js';
 import {readFeaturedIds} from './icp-client.js'
 import { loadPublishedProjects } from './catalog-data.js'
@@ -27,7 +28,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const IDN={discovered:'Automatically discovered',claimed:'Developer claimed',verified:'Verified identity'};
 const safe=u=>{try{return new URL(u).protocol==='https:'}catch(e){return false}};
 const ext=(u,t,p)=>u?`<a class="btn ${p?'p':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">${t} ↗</a>`:`<span class="btn off" title="No verified URL">${t}</span>`;
-const logo=(p,s=48)=>`<div class="logo" style="width:${s}px;height:${s}px" aria-hidden="true">${safe(p.logoUrl)?`<img class="catalog-project-logo" src="${esc(p.logoUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="catalog-logo-initial">${esc(p.name.replace('Demo ','')[0])}</span></div>`;
+const logo=(p,s=36)=>`<div class="logo" style="width:${s}px;height:${s}px" aria-hidden="true">${safe(p.logoUrl)?`<img class="catalog-project-logo" src="${esc(p.logoUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="catalog-logo-initial">${esc(p.name.replace('Demo ','')[0])}</span></div>`;
 document.addEventListener('error',e=>{if(e.target?.classList?.contains('catalog-project-logo'))e.target.remove()},true);
 const card=(p,big)=>p.cats.includes('Infrastructure')?resourceCard(p).replace('<li ' ,'<article ').replace('</li>','</article>'):`<article class="card glass" data-project-id="${esc(p.slug)}">${big?'<div class="cover" aria-hidden="true"></div>':''}<div class="row">${logo(p)}<div><h3><a href="#/app/${p.slug}">${esc(p.name)}</a></h3><p class="mute" style="font-size:12px">${esc(p.cats.includes('Infrastructure')?(RESOURCE_TYPES.find(t=>t.id===p.resourceType)?.label||'Other resources'):p.cats.join(', '))}${p.genre?' · '+p.genre:''}</p></div></div><p class="mute" style="font-size:14px">${esc(p.desc)}</p><div class="row catalog-card-tags" style="flex-wrap:wrap;gap:4px">${[...(p.cats.includes('Infrastructure')?['Infrastructure']:[]),...p.tags.filter(t=>!t.startsWith('resource-type:')&&t!=='Infrastructure'&&t.toLowerCase()!=='sns')].map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}${p.demo?'<span class="tag demo">Demo data</span>':''}</div><div class="acts catalog-card-actions">${ext(p.play||p.url,'Launch application',1)}<a class="btn catalog-app-details" href="#/app/${p.slug}">View App Details</a></div></article>`;
 const grid=(l,big)=>`<div class="grid">${l.map(p=>card(p,big)).join('')}</div>`;
@@ -78,14 +79,10 @@ const catalogSectionWindow=(key)=>{
  catalogSectionPages[key]=page;
  return {items,page,pages};
 };
-// CATALOG_HOME_COMPACT_INPUT_V11
-// CATALOG_HOME_PAGER_INLINE_LAYOUT_V14
-// Explicit inline layout prevents global input/button rules from breaking the control.
 const catalogSectionPager=(key,page,pages)=>{
- // CATALOG_HIDE_SINGLE_PAGE_CONTROLS_V15
  if(pages<=1)return '';
- const arrow=(dir,disabled)=>`<button type="button" class="catalog-page-arrow" data-catalog-section-${dir}="${key}" aria-label="${dir==='prev'?'Previous':'Next'} page" ${disabled?'disabled':''} style="box-sizing:border-box!important;display:inline-flex!important;position:static!important;float:none!important;flex:0 0 24px!important;align-items:center!important;justify-content:center!important;width:24px!important;min-width:24px!important;max-width:24px!important;height:28px!important;min-height:28px!important;max-height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#34455d!important;font:400 22px/1 Arial,sans-serif!important;cursor:pointer">${dir==='prev'?'&#8249;':'&#8250;'}</button>`;
- return `<div class="catalog-section-page-controls" role="group" aria-label="Section pagination" style="box-sizing:border-box!important;display:inline-flex!important;position:static!important;float:none!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:max-content!important;min-width:0!important;max-width:none!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important;white-space:nowrap!important">${arrow('prev',page===0)}<input class="catalog-page-input" type="number" inputmode="numeric" min="1" max="${pages}" value="${page+1}" data-catalog-section-input="${key}" aria-label="Page number" style="box-sizing:border-box!important;display:block!important;position:static!important;float:none!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0!important;padding:0 2px!important;border:1px solid #d9dee7!important;border-radius:8px!important;background:#fff!important;color:#111!important;text-align:center!important;text-indent:0!important;font:500 13px/26px Arial,sans-serif!important;appearance:textfield!important"><span class="catalog-page-total" style="display:inline-block!important;position:static!important;float:none!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;color:#64748b!important;font:400 13px/28px Arial,sans-serif!important;white-space:nowrap!important">of ${pages}</span>${arrow('next',page===pages-1)}</div>`;
+ const arrow=(direction,disabled)=>`<button type="button" class="catalog-page-arrow" data-catalog-section-${direction}="${key}" aria-label="${direction==='prev'?'Previous':'Next'} page" title="${direction==='prev'?'Previous':'Next'} page" ${disabled?'disabled':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction==='prev'?'M14 6l-6 6 6 6':'M10 6l6 6-6 6'}"/></svg></button>`;
+ return `<div class="catalog-section-page-controls" role="group" aria-label="Section pagination">${arrow('prev',page===0)}<input class="catalog-page-input" type="number" inputmode="numeric" min="1" max="${pages}" value="${page+1}" data-catalog-section-input="${key}" aria-label="Page number" aria-describedby="catalog-${key}-page-total" title="Enter a page from 1 to ${pages}"><span class="catalog-page-total" id="catalog-${key}-page-total">/ ${pages}</span>${arrow('next',page===pages-1)}</div>`;
 };
 const catalogPagedSection=(key,title)=>{
  const {items,page,pages}=catalogSectionWindow(key);
@@ -164,7 +161,7 @@ admin(){return `<div class="page" id="admin-dashboard"><p class="mute">Checking 
 const app=document.getElementById('app');
 const mast=document.getElementById('mast');
 (()=>{const C=['#2F6BFF','#E5484D','#E8920C','#12A594','#8E4EC6','#E93D82','#3E63DD','#30A46C','#F76B15','#0091FF','#D6409F','#5B5BD6','#E54D2E','#00A2C7','#46A758','#CE2C31'];let k=0;
-mast.innerHTML=`<h1 class="catalog-store-title"><a href="#/" aria-label="${SITE_NAME}, home">${SITE_NAME}</a></h1><p class="catalog-store-intro">Discover the next generation of apps, games, and decentralized experiences built on the Internet Computer.</p>${sbar()}<div id="quick-explore-matches" class="quick-explore-matches" aria-label="Quick Explore results" role="region" hidden></div><p class="catalog-store-notice">Projects are indexed from public sources. Listing does not imply security verification or endorsement.</p>${navRow()}`})();
+mast.innerHTML=`<h1 class="catalog-store-title">${brandMark()}<a href="#/" aria-label="${SITE_NAME}, home">${SITE_NAME}</a></h1><p class="catalog-store-intro">Discover the next generation of apps, games, and decentralized experiences built on the Internet Computer.</p>${sbar()}<div id="quick-explore-matches" class="quick-explore-matches" aria-label="Quick Explore results" role="region" hidden></div><p class="catalog-store-notice">Projects are indexed from public sources. Listing does not imply security verification or endorsement.</p>${navRow()}`})();
 
 const quickSearch=mast.querySelector('.sbar input');
 const quickMatches=mast.querySelector('#quick-explore-matches');
@@ -226,7 +223,13 @@ function catalogGoSectionPage(section,key,wanted){
  const target=section.querySelector('[data-catalog-section-grid]');
  if(target)target.innerHTML=grid(items.slice(index*4,index*4+4));
  const controls=section.querySelector('[data-catalog-section-controls]');
- if(controls)controls.innerHTML=catalogSectionPager(key,index,pages);
+ if(controls){
+  const active=document.activeElement;
+  const focused=controls.contains(active)?active:null;
+  const focusSelector=focused?.matches('input')?'input':focused?.dataset.catalogSectionNext?'[data-catalog-section-next]':focused?.dataset.catalogSectionPrev?'[data-catalog-section-prev]':null;
+  controls.innerHTML=catalogSectionPager(key,index,pages);
+  if(focusSelector){const replacement=controls.querySelector(focusSelector);(replacement?.disabled?controls.querySelector('input'):replacement)?.focus({preventScroll:true});}
+ }
 }
 app.addEventListener('click',e=>{
  const next=e.target.closest('[data-catalog-section-next]');

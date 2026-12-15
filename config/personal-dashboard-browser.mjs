@@ -24,6 +24,9 @@ try{
  if(width>=1024)assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(245, 246, 248)');
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-vote-panel').waitFor();
+ assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:36,height:36});
+ assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
+
  const launch=gameCard.getByRole('link',{name:'Launch application ↗',exact:true});
  const details=gameCard.getByRole('link',{name:'View App Details',exact:true});
  await launch.waitFor();await details.waitFor();
@@ -107,6 +110,23 @@ try{
 
  await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).click();await page.getByRole('heading',{name:'Explore Websites',exact:true}).waitFor();await page.locator('#app .grid h3').filter({hasText:'Personal Site'}).waitFor();assert.deepEqual(await page.locator('#app .grid h3').allTextContents(),['Personal Site']);assert.equal(await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).getAttribute('aria-current'),'page');assert.equal(await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).getAttribute('aria-current'),null);
  await page.evaluate(()=>{window.__testCatalog=[];dispatchEvent(new Event('catalog:projects-updated'));});await page.getByRole('heading',{name:'No websites listed yet',exact:true}).waitFor();
+ await page.evaluate(()=>{window.__testCatalog=Array.from({length:10},(_,i)=>({id:'pagination-'+i,slug:'pagination-'+i,name:'Pagination App '+i,description:'A test application',categories:['Games'],websiteUrl:'https://example.org',source:'community',status:'published',tags:[],updatedAt:'2026-11-01T12:00:00Z'}));dispatchEvent(new Event('catalog:projects-updated'));});
+ await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+ const recent=page.locator('[data-catalog-section="recent"]');
+ const pageInput=recent.getByRole('spinbutton',{name:'Page number'});
+ await pageInput.waitFor();
+ assert.equal(await recent.getByRole('button',{name:'Previous page'}).isEnabled(),false);
+ assert.equal(await recent.locator('.catalog-page-total').textContent(),'/ 3');
+ const nextPage=recent.getByRole('button',{name:'Next page'});
+ assert.equal(await nextPage.locator('svg').count(),1);
+ assert.equal(await nextPage.evaluate(el=>getComputedStyle(el,'::after').content),'none');
+ await nextPage.click();assert.equal(await pageInput.inputValue(),'2');
+ assert.equal(await recent.locator('.grid h3').first().textContent(),'Pagination App 4');
+ await pageInput.fill('99');await pageInput.press('Enter');
+ assert.equal(await pageInput.inputValue(),'3');
+ assert.equal(await recent.getByRole('button',{name:'Next page'}).isEnabled(),false);
+ assert.equal(await recent.locator('.grid h3').count(),2);
+ await pageInput.fill('0');await pageInput.press('Enter');assert.equal(await pageInput.inputValue(),'1');
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
 
  const assertHeadingAligned=async selector=>{const geometry=await page.locator(selector).evaluate(el=>{const column=el.closest('.admin-main'),style=getComputedStyle(column);return {top:el.getBoundingClientRect().top,expected:column.getBoundingClientRect().top+parseFloat(style.paddingTop),margin:getComputedStyle(column).marginTop};});assert.equal(geometry.margin,'0px');assert.ok(Math.abs(geometry.top-geometry.expected)<1,'Personal heading has an extra top offset');};
