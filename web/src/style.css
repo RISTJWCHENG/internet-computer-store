@@ -1576,3 +1576,12 @@ html[data-theme="dark"] body.admin-mode .admin-sidebar {
 html[data-theme="dark"] #mast.mast > .sbar { background: #292536 !important; border-color: #454053 !important; }
 html[data-theme="dark"] #mast.mast > .sbar input { background: transparent !important; }
 html[data-theme="dark"] #mast.mast > .sbar:focus-within { border-color: #a99abb !important; }
+
+#mast.mast > .navrow { transition: transform .18s ease, opacity .18s ease, visibility .18s; }
+body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
+ transform: translateY(calc(-100% - 24px));
+ opacity: 0;
+ visibility: hidden;
+ pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { #mast.mast > .navrow { transition: none; } }

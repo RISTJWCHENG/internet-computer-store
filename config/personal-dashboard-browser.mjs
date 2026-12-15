@@ -24,6 +24,12 @@ try{
  if(width>=1024)assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(245, 246, 248)');
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-vote-panel').waitFor();
+ await page.mouse.wheel(0,350);
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='hidden');
+ await page.mouse.wheel(0,-200);
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='visible');
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+
  assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:36,height:36});
  assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
 
