@@ -1517,7 +1517,8 @@ html[data-theme="dark"] .featured-rules { --featured-upvotes: #46d4ab; --feature
 }
 
 /* Shared brand sizing keeps navigation changes from resizing the wordmark. */
-body #mast.mast > h1.catalog-store-title {
+body #mast.mast > h1.catalog-store-title,
+body.admin-mode #mast.mast > h1.catalog-store-title {
   --brand-mark-size: 30px;
   font-size: 18px !important;
   line-height: 1.25 !important;
@@ -1525,7 +1526,8 @@ body #mast.mast > h1.catalog-store-title {
   color: var(--ink);
 }
 body #mast.mast > h1.catalog-store-title a { color: inherit !important; }
-body #mast.mast > h1.catalog-store-title::before {
+body #mast.mast > h1.catalog-store-title::before,
+body.admin-mode #mast.mast > h1.catalog-store-title::before {
   width: var(--brand-mark-size) !important;
   height: var(--brand-mark-size) !important;
   flex-basis: var(--brand-mark-size) !important;
@@ -1548,7 +1550,8 @@ html[data-theme="dark"] body { --sidebar-bg: #18212d; }
   body > header {
     background: linear-gradient(to right, var(--sidebar-bg) 0 308px, var(--bg) 308px) !important;
   }
-  body #mast.mast > h1.catalog-store-title {
+  body #mast.mast > h1.catalog-store-title,
+body.admin-mode #mast.mast > h1.catalog-store-title {
     --brand-mark-size: 34px;
     top: 22px !important;
     font-size: 20px !important;
@@ -1558,4 +1561,9 @@ html[data-theme="dark"] body { --sidebar-bg: #18212d; }
 @media (max-width: 1023px) {
   body:not(.admin-mode) #mast.mast { background: var(--sidebar-bg); }
   body.admin-mode .admin-sidebar { background: var(--sidebar-bg) !important; }
+}
+
+body.admin-mode #mast.mast > h1.catalog-store-title {
+  width: max-content !important;
+  max-width: calc(100vw - 76px) !important;
 }
