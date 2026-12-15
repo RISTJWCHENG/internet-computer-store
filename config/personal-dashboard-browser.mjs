@@ -32,8 +32,9 @@ try{
  await launch.waitFor();await details.waitFor();
  assert.equal(await launch.getAttribute('href'),'https://game.example.org');
  assert.equal(await details.getAttribute('href'),'#/app/game-app');
- const left=await launch.boundingBox(),right=await details.boundingBox();
- assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&left.x<right.x,'Card actions must share a row with equal widths');
+ await page.evaluate(()=>document.fonts.ready);
+ const {left,right}=await gameCard.locator('.catalog-card-actions').evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {left:box('.btn.p'),right:box('.catalog-app-details')}});
+ assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&left.x<right.x,'Card actions must share a row with equal widths: '+JSON.stringify({width,left,right}));
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
  assert.equal(await gameCard.getByText('#arcade',{exact:true}).count(),1);
  const up=gameCard.locator('button[data-vote=up]'),down=gameCard.locator('button[data-vote=down]');
