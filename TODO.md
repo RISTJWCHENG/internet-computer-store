@@ -56,4 +56,4 @@
 
 - [x] Remove unused public UI patches and the superseded brand animation.
 - [x] Unify wordmark size and apply a neutral sidebar background.
-- [ ] Deploy the 2026-12-15 frontend after restoring authorized controller signing access.
+- [ ] Deploy the 2026-12-15 frontend after explicit approval of frontend Prepare/Commit upload permissions; controller access is restored.

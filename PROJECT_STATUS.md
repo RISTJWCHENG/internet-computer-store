@@ -139,3 +139,9 @@ Validation: workflow 42833259343 passed desktop and mobile checks for selected l
 - Give the sidebar a neutral gray background, with a dark-theme equivalent.
 - Remove nine unreferenced public patch scripts; keep scripts loaded by the current entry point.
 - This revision requires frontend deployment; no canister data or Git history is removed.
+
+Validation: workflow 49634609068 passed all 30 unit tests, frontend build and four desktop/mobile browser suites. The review was merged into main. Frontend deployment is pending explicit Prepare/Commit authorization; the first upload was rejected before a batch was created. Controllers are now accessible for both canisters. No backend module or user data was changed.
+
+## Production memory inspection — 2026-12-15
+
+The backend reports 201,757,026 bytes total: 201,326,592 bytes Wasm memory and 410,431 bytes installed binary, with 0 bytes stable memory. Runtime uses incremental GC. There are 33 published projects. These figures do not represent 201 MB of obsolete source files. No reinstall, data purge, forced GC or backend upgrade was performed.
