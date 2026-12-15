@@ -132,3 +132,10 @@ Validation: workflow 42833259343 passed desktop and mobile checks for selected l
 - 2026-11-10: The public homepage and unfiltered Explore view omit the desktop sidebar divider. Other views retain their existing separation.
 - 2026-11-10: Quick Explore shows up to six matching published dApps with their icons below the sidebar search field. Selecting a result opens its details; Enter opens the full search results.
 - 2026-11-10: The homepage and default Explore view use a larger wordmark and icon, with two seconds of synchronized color changes every five seconds. Reduced motion disables the effect.
+
+## 2026-12-15 — Sidebar and source cleanup
+
+- Use a static wordmark with consistent sizing across public and account routes.
+- Give the sidebar a neutral gray background, with a dark-theme equivalent.
+- Remove nine unreferenced public patch scripts; keep scripts loaded by the current entry point.
+- This revision requires frontend deployment; no canister data or Git history is removed.

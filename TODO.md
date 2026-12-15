@@ -53,3 +53,7 @@
 - [x] Show immediate dApp icon and name matches below Quick Explore.
 
 - [x] Enlarge the homepage brand and add periodic synchronized color animation.
+
+- [x] Remove unused public UI patches and the superseded brand animation.
+- [x] Unify wordmark size and apply a neutral sidebar background.
+- [ ] Deploy the 2026-12-15 frontend after restoring authorized controller signing access.

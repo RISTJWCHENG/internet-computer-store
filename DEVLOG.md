@@ -208,3 +208,7 @@ GitHub workflow 42837287848 passed Chromium checks at desktop and mobile widths 
 - Both parts animate for the first two seconds of each five-second cycle after a five-second delay. The effect respects reduced motion and provides separate colors for dark mode.
 - `npm test` passed 30 tests. `npm run build:icp` succeeded.
 - GitHub workflow 42854332029 passed desktop and mobile browser regression checks, including desktop brand and navigation alignment. Production asset certification passed. The temporary review branch was removed.
+
+## 2026-12-15 — Static brand and gray sidebar
+
+Removed the homepage-only color animation and unified the wordmark across routes. Added a gray sidebar surface for light and dark themes. Removed nine public scripts with no current entry-point or test references. Active launcher, voting and card scripts remain. The local dependency-free checks passed 18 cases; the launcher test could not load because workspace dependencies were removed during maintenance. Full validation runs in GitHub Actions. Existing deployment receipts describe the previous production version, not this change.

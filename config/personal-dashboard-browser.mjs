@@ -17,7 +17,11 @@ try{
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
  assert.equal(await page.locator('.personal-stats article').first().locator('strong').textContent(),'1');
  const defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
+ const brandSize=await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize);
  await page.goto('http://127.0.0.1:5176/#/explore');await page.getByRole('heading',{name:'Featured Projects',exact:true}).waitFor();
+ assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize),brandSize);
+ assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).animationName),'none');
+ if(width>=1024)assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(245, 246, 248)');
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-vote-panel').waitFor();
  const launch=gameCard.getByRole('link',{name:'Launch application ↗',exact:true});

@@ -331,7 +331,7 @@ async function remoteSearch(q, startedHash) {
     if(target && location.hash===startedHash) target.textContent='Search is temporarily unavailable. Please try again later.';
   }
 }
-// Real data: only records you approved (web/public/projects.json). Falls back to labeled demo data when none exist.
+// Published records come from the ICP backend; no static or demo fallback.
 const fromRecord=r=>({source:String(r.source||''),status:r.status,relationship:r.relationship||'unverified',evidenceUrl:safe(r.evidenceUrl)?r.evidenceUrl:'',resourceType:resourceTypeForTags(r.tags),name:String(r.name||'').slice(0,80),desc:String(r.description||''),cats:normalizeCategories(r.categories, CATALOG_CATEGORIES),tags:(r.tags||[]).filter(t=>!String(t).startsWith('resource-type:')).slice(0,5).map(String),slug:String(r.slug||'').replace(/[^a-z0-9-]/g,''),url:safe(r.websiteUrl)?r.websiteUrl:'',play:'',gh:safe(r.githubUrl)?r.githubUrl:'',genre:'',idn:['claimed','verified'].includes(r.identity)?r.identity:'discovered',ver:r.lastVerifiedAt||'',websiteStatus:r.websiteStatus||'unchecked',logoUrl:safe(r.logoUrl)?r.logoUrl:'',upd:String(r.updatedAt||'').slice(0,10),demo:false,cans:(r.canisters||[]).map(c=>({id:String(c.canisterId),role:String(c.role)})),srcs:(r.sources||[]).map(x=>({t:String(x.sourceType),u:x.sourceUrl,at:String(x.collectedAt)}))});
 const applyCatalog = data => {
  const records=(data?.records || []).filter(r=>r.status==='published' && r.slug).map(fromRecord);
