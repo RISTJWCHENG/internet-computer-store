@@ -8,7 +8,7 @@ permissions:
 jobs:
   validate:
     if: github.ref_name == 'sidebar-cleanup'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
       - run: node config/infrastructure-browser.mjs
   cleanup:
     if: github.ref_name == 'main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
