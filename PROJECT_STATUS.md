@@ -145,3 +145,11 @@ Validation: workflow 49634609068 passed all 30 unit tests, frontend build and fo
 ## Production memory inspection — 2026-12-15
 
 The backend reports 201,757,026 bytes total: 201,326,592 bytes Wasm memory and 410,431 bytes installed binary, with 0 bytes stable memory. Runtime uses incremental GC. There are 33 published projects. These figures do not represent 201 MB of obsolete source files. No reinstall, data purge, forced GC or backend upgrade was performed.
+
+## 2026-12-15 — Production deployment completed
+
+- Published the static, consistently sized wordmark and gray sidebar to the existing frontend canister.
+- Removed the nine unused public patch scripts and obsolete compiled frontend bundles from production.
+- Verified certified v2 responses for the root, HTML, JavaScript and CSS.
+- Temporary Prepare/Commit permissions were granted with explicit user approval, then revoked. Permission lists match their pre-deployment values.
+- The backend module, catalog and personal data were not replaced or cleared. Earlier pending-deployment notes above are superseded by this completion record.

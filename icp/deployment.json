@@ -3,10 +3,10 @@
     "id": "6iwiq-eyaaa-aaaaf-qhb4a-cai",
     "moduleHash": "04e565b3425fe7510ee16b02adcfe3f01abc9a2725c82a21cb08969241debd62",
     "controllers": [
-      "35w5h-sdkk3-c4ngn-skhml-bg3uq-w54ch-dpgmo-6dxaq-eb5zi-b2iw6-cae",
+      "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "2037902929461"
+    "cycles": "1992331239086"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
@@ -18,26 +18,17 @@
     "cycles": "2074306550642"
   },
   "assets": [
-    "/assets/index-2kZhjv5D.js",
-    "/assets/index-B45HRVRv.css",
+    "/assets/index-CKTYtTz0.css",
+    "/assets/index-CSsOumwr.js",
     "/assets/site-logo-CTfcYHAo.png",
     "/catalog-16-dots.js",
-    "/catalog-align-filters.js",
     "/catalog-card-pill-detail.js",
     "/catalog-card-vote-combined.js",
-    "/catalog-centered-notice.js",
     "/catalog-clean-card-final.js",
-    "/catalog-exact-four-titles.js",
     "/catalog-expand-cards.js",
     "/catalog-favorites-login-dialog.js",
-    "/catalog-four-headings-consistent.js",
-    "/catalog-nine-dots.js",
-    "/catalog-profile-menu.js",
     "/catalog-swap-vote-buttons.js",
-    "/catalog-title-geometry-v4.js",
     "/catalog-ui-v2.js",
-    "/catalog-unified-four-titles-v3.js",
-    "/catalog-unify-title-layout.js",
     "/catalog-vote-login-layout.js",
     "/index.html",
     "/projects.json",
@@ -45,5 +36,5 @@
     "/site-logo.png",
     "/"
   ],
-  "deployedAt": "2026-11-10T16:26:11.661Z"
+  "deployedAt": "2026-12-15T20:11:05.040Z"
 }
