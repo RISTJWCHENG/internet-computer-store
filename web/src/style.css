@@ -528,29 +528,10 @@ select[name*="sort" i]:focus-visible {
     text-align: left;
   }
 
-  /* Subtle vertical divider between sidebar and content */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 308px;
-    width: 1px;
-    background: #e5e7eb;
-    pointer-events: none;
-    z-index: 20;
-  }
-  body.catalog-home-view::before { display: none; }
-
-  /* Keep the fixed sidebar divider behind the full-width footer. */
-  body > footer {
-    position: relative;
-    z-index: 21;
-  }
 
 }
 
-/* No divider on tablets and mobile */
+/* Responsive brand width on tablets and mobile. */
 @media (max-width: 1023px) {
   #mast.mast > h1.catalog-store-title {
     white-space: nowrap;
