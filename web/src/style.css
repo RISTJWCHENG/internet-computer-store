@@ -1567,3 +1567,13 @@ body.admin-mode #mast.mast > h1.catalog-store-title {
   width: max-content !important;
   max-width: calc(100vw - 76px) !important;
 }
+
+html[data-theme="dark"] body.admin-mode .admin-sidebar {
+  background: var(--sidebar-bg) !important;
+}
+@media (min-width: 1024px) {
+  html[data-theme="dark"] body > header.glass,
+  html[data-theme="dark"] body.admin-mode > header.glass {
+    background: linear-gradient(to right, var(--sidebar-bg) 0 308px, var(--bg) 308px) !important;
+  }
+}
