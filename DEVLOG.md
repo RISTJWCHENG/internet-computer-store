@@ -240,3 +240,5 @@ Production certification and asset checks passed. The current frontend contains 
 ## 2026-12-16 — Footer UI
 
 Removed duplicate branding and replaced outdated footer navigation with the current public sections. Added named navigation landmarks, a dynamic copyright year, content-column alignment and responsive link groups. Existing account views continue to hide the public footer. All 30 unit tests passed and the production build succeeded.
+
+Validation: workflow 49686115950 passed all 30 unit tests, the production build and four desktop/mobile browser suites, including footer groups, brand count, copyright year and overflow checks. Production certification passed for root, HTML, CSS and JS. Temporary Prepare/Commit roles were revoked and the prior permission lists verified unchanged.

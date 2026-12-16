@@ -175,3 +175,5 @@ Production deployment completed for this UI release. Certified v2 verification p
 ## 2026-12-16 — Footer refinement
 
 The public footer uses a single linked wordmark, a concise description, Discover links matching current navigation, and a Store group for About and Submit Project. Desktop footer content aligns with the main content column; mobile uses a full-width brand row and two link groups. Copyright year updates automatically.
+
+The refined footer is deployed on the existing frontend canister. Workflow 49686115950 and production certification checks passed. Temporary upload permissions have been restored to their original state; no backend data or code was changed.
