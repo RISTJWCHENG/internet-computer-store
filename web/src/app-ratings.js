@@ -1,7 +1,6 @@
 import {currentPrincipal} from './auth.js';
 import {readAppRatings,saveAppRating} from './icp-client.js';
-const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>';
-export const ratingControl=p=>`<button type="button" class="catalog-rating" data-rating-id="${p.slug}" aria-label="Rate this app">${star}<span>Loading…</span></button>`;
+import {ratingStar as star} from './project-card.js';
 export function initAppRatings(){
  const root=document.getElementById('app');if(!root)return;
  const records=new Map(),failures=new Set(),pending=new Set();let epoch=0,scheduled=false,active=null,dirty=false;

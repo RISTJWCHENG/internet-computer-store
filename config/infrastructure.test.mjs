@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderInfrastructure} from '../web/src/infrastructure.js';
+import {renderInfrastructure,resourceDetails} from '../web/src/infrastructure.js';
 import {resourceIconUrl,resourceTypeForTags,withResourceType,newResourceId,resourceUrl,filterResources} from '../web/src/resource-model.js';
 const resource=(changes={})=>({name:'Network Explorer',desc:'Network activity and statistics',slug:'manual-example',url:'https://network.example.org/',source:'manual',status:'published',cats:['Infrastructure'],tags:['resource-type:network'],resourceType:'network',relationship:'protocol',evidenceUrl:'https://source.example.org/',...changes});
 test('resource metadata preserves custom tags while changing only the selected type',()=>{
@@ -20,7 +20,7 @@ test('resource search and type filters use names, descriptions and hostnames',()
 });
 test('resource renderer escapes untrusted metadata and offers safe direct website links',()=>{
  const html=renderInfrastructure([resource({name:'<script>alert(1)</script>',evidenceUrl:'javascript:alert(1)',logoUrl:'javascript:alert(1)'})]);
- assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('href="javascript:'));assert.ok(!html.includes('src="javascript:'));assert.ok(html.includes('rel="noopener noreferrer nofollow"'));assert.ok(!html.includes('data-k="cat"'));assert.ok(!html.includes('class="card'));
+ assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('href="javascript:'));assert.ok(!html.includes('src="javascript:'));assert.ok(html.includes('rel="noopener noreferrer nofollow"'));assert.ok(!html.includes('data-k="cat"'));assert.ok(html.includes('catalog-project-card'));assert.ok(html.includes('href="#/app/manual-example"'));
 });
 test('empty, loading and error states remain distinct and do not invent resources',()=>{
  assert.match(renderInfrastructure([]),/Good resources deserve a place here/);assert.match(renderInfrastructure([],'loading'),/Loading resources/);assert.match(renderInfrastructure([],'error'),/Resources could not be loaded/);assert.match(renderInfrastructure([]),/id="infra-admin-add"[^>]*hidden/);
@@ -28,7 +28,11 @@ test('empty, loading and error states remain distinct and do not invent resource
 
 test('resource cards expose a readable classification instead of reserved metadata',()=>{
  const html=renderInfrastructure([resource()]);
- assert.ok(html.includes('Network &amp; data'));assert.ok(html.includes('#Infrastructure'));assert.ok(!html.includes('#resource-type:'));
+ assert.ok(html.includes('>Infrastructure</span>'));assert.ok(!html.includes('#resource-type:'));
+ const details=resourceDetails(resource());
+ assert.ok(details.includes('Network &amp; data'));assert.ok(details.includes('Protocol service'));
+ assert.ok(details.includes('href="https://source.example.org/"'));
+ assert.ok(!resourceDetails(resource({evidenceUrl:'javascript:alert(1)'})).includes('javascript:'));
 });
 
 test('resource icons derive only from the HTTPS website origin',()=>{

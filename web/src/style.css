@@ -1402,9 +1402,6 @@ body:has(#app > .page:has(#sub)) #mast {
 
 /* Keep both card actions visible and equal in width, including narrow cards. */
 .grid > .card .catalog-card-tags:empty { display: none; }
-.grid > .card .catalog-card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-.grid > .card .catalog-card-actions > .btn { min-width: 0; min-height: 34px; padding: 5px 6px; text-align: center; white-space: normal; }
-.grid > .card .catalog-card-actions > .off { display: grid; place-items: center; }
 
 /* A vote uses color and emphasis; only keyboard focus needs a ring. */
 #app[data-vote-authenticated="true"] {
@@ -1594,22 +1591,36 @@ body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
 }
 @media (prefers-reduced-motion: reduce) { body > header.glass, #mast.mast > .navrow { transition: none; } }
 
-/* Shared app card: identity and social actions above a simple launch row. */
-#app .grid > .catalog-reference-card {height:auto; min-height:164px; max-height:none; padding:12px; border-radius:20px; gap:8px; background:var(--bg); border-color:#e6e8ed; box-shadow:0 2px 8px #182c4a09; overflow:hidden; transition:border-color .18s,box-shadow .18s,transform .18s;}
-#app .catalog-card-header {display:flex; align-items:center; gap:8px; min-width:0;}
-#app .catalog-card-identity {flex:1; min-width:0;}
-#app .catalog-reference-card .logo {border-radius:50%; overflow:hidden; flex-shrink:0;}
-#app .catalog-reference-card .logo img {width:100%; height:100%; object-fit:cover; border-radius:50%;}
-#app .catalog-reference-card h3 {font-size:16px; font-weight:600; line-height:1.35; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#192f53;}
-#app .catalog-card-identity p {font-size:12px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-#app .catalog-reference-card > .catalog-card-description {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.9em; margin:0; font-size:14px; line-height:1.45;}
-#app .catalog-reference-card .catalog-card-social {display:flex; flex:none; align-items:center; gap:8px; margin:0; padding:0; border:0; min-height:0;}
-#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) {display:inline-flex; align-items:center; justify-content:center; width:24px; height:28px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; color:#8b9498; box-shadow:none; cursor:pointer;}
+/* Shared project card: logo and controls, identity, summary, stacked actions. */
+#app .grid > .catalog-reference-card {
+ min-height:264px; padding:16px; border-radius:20px; gap:12px; background:var(--bg);
+ border-color:#e6e8ed; box-shadow:0 2px 8px #182c4a09; overflow:hidden;
+ transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+#app .catalog-card-header {display:flex; align-items:center; justify-content:space-between; gap:8px; height:42px;}
+#app .catalog-reference-card .logo {border-radius:50%;}
+#app .catalog-reference-card .logo img {object-fit:cover;}
+#app .catalog-reference-card h3 {
+ font-size:19px; font-weight:700; line-height:28px; margin:0; color:var(--ink);
+ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.catalog-card-metadata {display:flex; align-items:center; gap:3px; font-size:12px; line-height:16px; color:var(--mute);}
+.catalog-card-metadata > span:first-child {white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#app .catalog-reference-card > .catalog-card-description {
+ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+ min-height:40px; margin:0; font-size:14px; line-height:20px; overflow-wrap:anywhere;
+}
+#app .catalog-reference-card .catalog-card-social {display:flex; align-items:center; gap:8px;}
+#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) {display:inline-flex; align-items:center; justify-content:center; width:26px; height:32px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; box-shadow:none; cursor:pointer;}
 #app .catalog-card-social :is(.catalog-like,.catalog-fav-save) > span {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
 #app .catalog-card-social svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
-#app .catalog-card-social button:hover {background:transparent; color:#566171;}
-#app .catalog-card-social .catalog-like[aria-pressed="true"] {color:#cc6f8e;}
-#app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#315d9e;}
+html:not([data-theme="dark"]) #app .catalog-reference-card {--mute:#6b7280;}
+#app .catalog-card-social .catalog-fav-save svg {transform:scaleX(.8);}
+#app .catalog-card-social .catalog-like {color:#b97b90;}
+#app .catalog-card-social .catalog-fav-save {color:#49678d;}
+#app .catalog-card-social button:hover {background:var(--soft);}
+#app .catalog-card-social .catalog-like[aria-pressed="true"] {color:#c82f65;}
+#app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#1555b9;}
 #app .catalog-card-social [aria-pressed="true"] svg {fill:none;}
 #app .catalog-card-social button:focus-visible {outline:2px solid var(--accent); outline-offset:2px;}
 #app .catalog-card-social button:disabled {opacity:.5; cursor:wait;}
@@ -1620,12 +1631,12 @@ body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
  --card-details-hover-bg:#e0ebfc; --card-details-hover-text:#3565ac;
  --card-details-pressed-bg:#d2e2f7; --card-details-pressed-text:#2b568e;
  --card-launch-bg:#e6ecfa; --card-launch-text:#3565ac;
- display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; margin-top:auto; padding:0; gap:8px;
+ display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; margin-top:auto; padding:0; gap:8px;
 }
 #app .catalog-reference-card .catalog-card-actions > :is(.catalog-app-details,.btn) {
  display:inline-flex; align-items:center; justify-content:center; min-width:0; min-height:28px; padding:4px 5px;
  border:0!important; border-radius:999px; box-shadow:none!important; transform:none;
- font-family:inherit; font-size:12px; font-weight:500; line-height:1.3; gap:3px; white-space:nowrap; text-decoration:none;
+ font-family:inherit; font-size:12px; font-weight:500; line-height:1.3; gap:5px; white-space:nowrap; text-decoration:none;
  transition:background-color .14s ease,color .14s ease;
 }
 #app .catalog-reference-card .catalog-card-actions .catalog-app-details {background:var(--card-details-bg); color:var(--card-details-text);}
@@ -1694,19 +1705,9 @@ html[data-theme="dark"] .sidebar-about-arrow {stroke:#99b9e8;}
 
 /* Five complete cards fit the content column on wide desktop screens. */
 @media(min-width:1360px){#app.wrap .grid:has(> .catalog-project-card) {gap:12px;}}
-@media(min-width:1360px) and (max-width:1599px){
- #app .catalog-reference-card .logo {width:32px!important; height:32px!important;}
- #app .catalog-reference-card h3 {font-size:14px;}
- #app .catalog-reference-card .catalog-card-header {gap:6px;}
- #app .catalog-reference-card .catalog-card-social {gap:0;}
- #app .catalog-reference-card .catalog-card-actions {gap:4px;}
- #app .catalog-reference-card .catalog-card-actions > :is(.btn,.catalog-app-details) {font-size:10.5px; padding-inline:3px;}
- #app .catalog-reference-card .catalog-card-metadata {font-size:10.5px;}
-}
 #mast.mast > .sbar {height:30px; min-height:30px;}
 @media(max-width:1023px){#mast.mast > .sbar {height:32px; min-height:32px;}}
 
-.catalog-card-metadata {display:flex; align-items:center; flex-wrap:wrap; gap:3px; font-size:11px; line-height:1.5; color:var(--mute);}
 #app .catalog-rating {display:inline-flex; align-items:center; gap:3px; padding:2px 0; border:0; background:transparent; color:var(--mute); font:inherit; cursor:pointer; white-space:nowrap;}
 .catalog-rating svg {width:12px; height:12px; fill:#7f8a9b; stroke:none;}
 .catalog-rating.has-ratings svg {fill:#7f8a9b;}
@@ -1740,7 +1741,7 @@ html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions {
  --card-launch-bg:#253e60; --card-launch-text:#bed5ff;
 }
 
-/* Match the Infrastructure card lift without changing the grid footprint. */
+/* Lift pointer-hovered cards without moving adjacent items. */
 @media(hover:hover) and (pointer:fine){
  #app .grid > .catalog-reference-card:hover {border-color:#bdcdeb;box-shadow:0 7px 24px #233f6d0a;transform:translateY(-2px)}
  html[data-theme="dark"] #app .grid > .catalog-reference-card:hover {border-color:#496b9d;box-shadow:0 7px 24px #00000033}

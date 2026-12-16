@@ -30,26 +30,9 @@
 .infra-state p{font-size:12px;color:#8792a5;line-height:1.8;max-width:370px;margin:0}
 .infra-empty-note{font-size:10px;color:#a0a9b8;max-width:420px;line-height:1.7;margin-top:19px}
 .infra-secondary{margin-top:18px;border:1px solid #dde5f2;background:#fff;border-radius:8px;padding:8px 13px;color:#456396;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
-.infra-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding:0;margin:0;list-style:none}
-.infra-resource-card{min-width:0;display:flex;flex-direction:column;padding:21px;border:1px solid #e4e9f0;border-radius:15px;background:#fff;transition:border-color .18s,box-shadow .18s,transform .18s}
-.infra-resource-card:hover{border-color:#bdcdeb;box-shadow:0 7px 24px #233f6d0a;transform:translateY(-2px)}
-.infra-resource-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-.infra-resource-icon{position:relative;display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;overflow:hidden;background:#f0f4fb;color:#6882b0;font-size:18px;font-weight:600}
-.infra-resource-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-.infra-type-label{font-size:9px;color:#7d8da8;background:#f6f8fc;border-radius:5px;padding:4px 6px;max-width:66%;text-align:right}
-.infra-page .infra-resource-card h3{font-size:15px!important;line-height:1.45!important;font-weight:600;margin:0!important;color:#23334c;overflow-wrap:anywhere;letter-spacing:-.015em}
-.infra-resource-card h3 a:hover{color:#3768c3}
-.infra-resource-domain{font-size:10px;color:#99a3b3;margin:3px 0 14px;overflow-wrap:anywhere}
-.infra-resource-description{font-size:12px;color:#7b879a;line-height:1.8;min-height:64px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:18px}
-.infra-resource-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;margin-bottom:14px;padding-top:13px;border-top:1px solid #f0f2f6;font-size:9px;color:#99a4b6}
-.infra-resource-meta a{display:inline-flex;align-items:center;gap:3px;color:#7189b2}
-.infra-visit{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #e4ebf7;border-radius:8px;background:#f7faff;color:#5478b8;font-size:11px;font-weight:500;min-height:35px}
-.infra-visit:hover{background:#eef4ff;border-color:#cbdaf6;color:#315fa7}
 .infra-directory-note{font-size:10px;color:#9aa4b3;margin-top:19px;line-height:1.8}
-@media(min-width:1500px){.infra-resource-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1100px){.infra-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.infra-page{padding-top:22px}.infra-heading{flex-direction:column;gap:12px}.infra-page .infra-heading h1{font-size:25px!important}.infra-heading-copy>p{font-size:12px;max-width:340px}.infra-admin-add{margin-top:0}.infra-toolbar{margin-top:23px;gap:15px}.infra-search{width:100%}.infra-curated{font-size:10px}.infra-type-filters{gap:5px}.infra-type-filters button{padding:7px 9px;font-size:10px}.infra-resource-grid{grid-template-columns:1fr}.infra-state{min-height:290px;padding:32px 20px}.infra-page .infra-state h2{font-size:17px!important}.infra-empty-note{max-width:280px}}
-@media(prefers-reduced-motion:reduce){.infra-resource-card{transition:none}.infra-resource-card:hover{transform:none}}
+@media(max-width:650px){.infra-page{padding-top:22px}.infra-heading{flex-direction:column;gap:12px}.infra-page .infra-heading h1{font-size:25px!important}.infra-heading-copy>p{font-size:12px;max-width:340px}.infra-admin-add{margin-top:0}.infra-toolbar{margin-top:23px;gap:15px}.infra-search{width:100%}.infra-curated{font-size:10px}.infra-type-filters{gap:5px}.infra-type-filters button{padding:7px 9px;font-size:10px}.infra-state{min-height:290px;padding:32px 20px}.infra-page .infra-state h2{font-size:17px!important}.infra-empty-note{max-width:280px}}
+
 
 
 .infra-type-filters button:focus-visible{outline:2px solid #2864cf;outline-offset:3px}

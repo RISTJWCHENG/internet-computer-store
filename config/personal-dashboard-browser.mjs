@@ -52,7 +52,7 @@ try{
  await page.locator('[data-catalog-section=featured] .card').first().waitFor();
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-card-social').waitFor();
- assert.ok((await gameCard.locator('h3').boundingBox()).width>40,'Card identity must keep readable space beside its controls');
+ assert.ok((await gameCard.locator('h3').boundingBox()).width>40,'Card title must retain readable space');
  await page.setViewportSize({width,height:600});
  await page.mouse.wheel(0,350);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='hidden');
@@ -63,18 +63,27 @@ try{
  await page.setViewportSize({width,height:1000});
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
 
- assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:width>=1360&&width<1600?32:44,height:width>=1360&&width<1600?32:44});
+ assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:44,height:44});
  assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
 
  const launch=gameCard.getByRole('link',{name:'Launch app ↗',exact:true});
  const details=gameCard.getByRole('link',{name:'View details',exact:true});
  await launch.waitFor();await details.waitFor();
  assert.equal(await launch.getAttribute('href'),'https://game.example.org');
- const cardBounds=await gameCard.boundingBox(),launchBounds=await launch.boundingBox();assert.ok(launchBounds.x+launchBounds.width<=cardBounds.x+cardBounds.width-8,'Launch button must remain inside its card');
+
  assert.equal(await details.getAttribute('href'),'#/app/game-app');
  await page.evaluate(()=>document.fonts.ready);
- const {left,right}=await gameCard.locator('.catalog-card-actions').evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {left:box('.btn.p'),right:box('.catalog-app-details')}});
- assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&right.x<left.x,'Card actions must share a row with equal widths: '+JSON.stringify({width,left,right}));
+ // Sample all offsets in one frame so the hover lift cannot skew relative distances.
+ const [cardBounds,detailsBox,launchBounds,titleBox,logoBox]=await gameCard.evaluate(card=>
+  [card,...['.catalog-app-details','.btn.p','h3','.logo'].map(selector=>card.querySelector(selector))].map(el=>el.getBoundingClientRect().toJSON())
+ );
+ assert.equal(Math.round(cardBounds.height),264);
+ assert.ok(titleBox.y>logoBox.bottom);
+ for(const box of [detailsBox,launchBounds]){
+  assert.equal(Math.round(box.height),28);
+  assert.ok(Math.abs(box.x-cardBounds.x-17)<1&&Math.abs(box.width-cardBounds.width+34)<1,'Actions must span the card content');
+ }
+ assert.equal(Math.round(launchBounds.y-detailsBox.y-detailsBox.height),8,'Launch must follow details with an 8px gap');
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
  assert.equal(await gameCard.locator('.catalog-card-tags').isVisible(),false);
  const like=gameCard.getByRole('button',{name:'Like',exact:true});
