@@ -400,3 +400,5 @@ Published 71b2661 to the existing frontend. Verified certified HTML, stylesheet 
 ## 2026-12-16 — Navigation and resource toolbar
 
 Added distinct Network, Data, Dev Tools, Cloud and Identity & Security filters plus All. Existing resource tags remain intact. Passed 31 unit tests, Infrastructure and personal browser suites and production build. Verified with the live catalog at 1440, 1024, 390 and 320px, including the empty-category reset.
+
+Published 37bf455 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
