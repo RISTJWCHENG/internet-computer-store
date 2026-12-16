@@ -172,3 +172,5 @@ Deployed the compact reference-card layout and circular app logos to the existin
 ## 2026-12-16 — Three-state Soft Blue Pills
 
 Applied the latest supplied filter specification: default #F1F2F4 background / #68717E text, hover #E0EBFC / #3565AC, selected #3565AC / #FFFFFF. Preserved the existing low-height pill geometry, visually borderless surfaces and no shadows. Shared category/resource tokens keep both filter groups aligned; selected hover remains selected. Dark mode uses adapted rest/hover colors with the same solid-blue/white selected state. Gentle color/background transitions respect reduced-motion preferences. Validation: four-width personal browser checks, Infrastructure filtering/responsive/administrator flows and production frontend build passed. No backend/data changes.
+
+Deployed the three-state Soft Blue Pills specification to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload permissions were revoked and original role lists verified restored. Backend and user data were unchanged.
