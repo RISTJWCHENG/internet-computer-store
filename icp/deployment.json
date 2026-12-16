@@ -6,7 +6,7 @@
       "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "1972712755729"
+    "cycles": "1971300343914"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
@@ -19,8 +19,8 @@
     "upgradedAt": "2026-12-16T15:22:59.221Z"
   },
   "assets": [
-    "/assets/index-DJYz4fns.css",
-    "/assets/index-ZXWt3RIq.js",
+    "/assets/index-fZaSeGcC.js",
+    "/assets/index-y7duCnwy.css",
     "/catalog-16-dots.js",
     "/catalog-favorites-login-dialog.js",
     "/catalog-ui-v2.js",
@@ -30,5 +30,5 @@
     "/site-logo.png",
     "/"
   ],
-  "deployedAt": "2026-12-16T15:50:02.256Z"
+  "deployedAt": "2026-12-16T15:57:29.611Z"
 }

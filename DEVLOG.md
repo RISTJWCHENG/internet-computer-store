@@ -329,3 +329,5 @@ Deployed the soft social icons and solid card-star styling to the existing front
 ## 2026-12-16 — Lighter inactive filters and text-only hover
 
 Lightened inactive filter surfaces to #F6F7F9 while retaining readable gray-blue labels. Hover now shares the exact resting background and changes only the label to the selected brand-blue color. Applied the same no-background-change hover behavior in dark mode, with its appropriate light-blue label. Selected surfaces remain unchanged. Category and resource filters share these tokens, and transitions now affect text color only. Validation: four-width personal browser checks, Infrastructure filtering/responsive/administrator flows and production frontend build passed. No backend/data changes.
+
+Deployed the lighter inactive filter surfaces and text-only hover behavior to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload permissions were revoked and original role lists verified restored. Backend and user data were unchanged.
