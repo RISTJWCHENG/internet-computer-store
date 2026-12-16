@@ -257,3 +257,5 @@ Deployed the shared brand filter palette to the existing frontend canister. Cert
 ## 2026-12-16 — Soft social icons and solid rating stars
 
 Refined card heart and bookmark SVG paths with softer rounded contours, thinner 1.5-unit rounded strokes, a lighter neutral gray and slightly more space between controls. Existing selected fills/colors, accessible labels and press state are retained. Card rating stars now have a uniform solid gold fill and no stroke, including the honest unrated display. The separate rating-selection dialog keeps its selection affordances. Validation: the existing four-width browser suite passed layout, like/unlike, save/unsave, rating create/update/remove, pagination and account flows; production frontend build passed. No backend/data changes.
+
+Deployed the soft social icons and solid card-star styling to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload permissions were revoked and original role lists verified restored. Backend and user data were unchanged.
