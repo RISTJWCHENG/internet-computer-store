@@ -212,3 +212,8 @@ Deployed the sidebar About entry and footer removal to the existing frontend can
 Removed the outer gray pagination frame and the separate current-page input frame. The compact control now uses bare chevrons, an editable page number and a muted total; a subtle blue surface appears only on interaction. Kept clamped page entry, disabled boundaries, keyboard focus and 44px coarse-pointer arrow targets. The existing desktop/mobile browser suite passed pagination next/previous, page entry and bounds together with the account/navigation flows. Production frontend build passed. Styling only; no backend or stored-data change.
 
 Deployed the borderless pagination styling to the existing frontend canister. Certified v2 verification passed for root, index, current stylesheet and JavaScript. Temporary upload permissions were revoked and original role lists verified restored. No backend or user-data changes.
+
+
+## 2026-12-16 — Compact editable page number
+
+Restored a subtle visible border around the current-page number so its editability is clear, without restoring an outer pagination frame. The input is 34px wide and 24px high on desktop, with 28px height for coarse pointers. Existing Enter/change page commits, clamped values, disabled boundaries and keyboard focus are preserved. Desktop/mobile personal browser checks (including manual page entry) and the production frontend build passed. No backend or data changes.
