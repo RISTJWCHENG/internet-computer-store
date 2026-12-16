@@ -20,14 +20,21 @@ try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.route('**/favicon.ico',route=>route.abort());
-  await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Official ICP Resources'}).waitFor();
+  await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure'}).waitFor();
   assert.equal(await page.locator('.catalog-project-card').count(),3);assert.equal(await page.locator('.catalog-vote').count(),0);
   await page.waitForFunction(()=>document.querySelectorAll('.catalog-project-logo').length===0);
   assert.equal(await page.locator('.catalog-logo-initial').count(),3);
   assert.equal(await page.getByRole('link',{name:'Add a resource',exact:true}).count(),0);
-  await page.getByRole('button',{name:'Developer tools',exact:true}).click();assert.equal(await page.locator('.catalog-project-card').count(),1);assert.equal(await page.getByRole('link',{name:'Launch app ↗',exact:true}).getAttribute('href'),'https://sdk.example.org/');
+  assert.equal(await page.locator('[data-infra-type],.infra-type-filters').count(),0);
+  const search=page.getByRole('searchbox',{name:'Search infrastructure resources'});
+  assert.equal((await page.locator('.infra-search').boundingBox()).height,width<=650?36:32);
+  await search.fill('sdk.example');
+  assert.equal(await page.locator('#infra-count').innerText(),'1 resource');
+  assert.equal(await page.locator('.catalog-project-card').count(),1);assert.equal(await page.getByRole('link',{name:'Launch app ↗',exact:true}).getAttribute('href'),'https://sdk.example.org/');
   assert.equal(await page.getByRole('link',{name:'View details'}).getAttribute('href'),'#/app/sdk');
-  await page.getByRole('searchbox',{name:'Search infrastructure resources'}).fill('not-present');await page.getByRole('heading',{name:'No resources found'}).waitFor();await page.getByRole('button',{name:'Clear filters'}).click();assert.equal(await page.locator('.catalog-project-card').count(),3);
+  await search.fill('not-present');await page.getByRole('heading',{name:'No resources found'}).waitFor();await page.getByRole('button',{name:'Clear search'}).click();assert.equal(await page.locator('.catalog-project-card').count(),3);
+  assert.equal(await search.inputValue(),'');
+  assert.equal(await page.locator('#infra-count').innerText(),'3 resources');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Directory overflow at '+width);
   for(const mode of ['empty','loading','error']){await page.goto('http://127.0.0.1:5174/infrastructure-preview.html?mode='+mode);await page.getByRole('heading',{name:mode==='empty'?'Good resources deserve a place here.':mode==='loading'?'Loading resources':'Resources could not be loaded'}).waitFor();assert.equal(await page.locator('.catalog-project-card').count(),0);}
   await page.goto('http://127.0.0.1:5174/resource-admin-preview.html');await page.waitForFunction(()=>document.querySelector('#admin-fields')?.disabled===false);assert.equal(await page.locator('#admin-alert').isVisible(),false);assert.equal(await page.locator('#admin-header-section').textContent(),'Add a Resource');
@@ -44,5 +51,5 @@ try{
   await page.goto('http://127.0.0.1:5174/resource-admin-preview.html?readonly');await page.getByText('Read-only mode',{exact:true}).waitFor();assert.equal(await page.locator('#admin-alert').isVisible(),true);assert.equal(await page.getByPlaceholder('e.g. OpenCloud').isDisabled(),true);assert.equal(await page.locator('#admin-fields').evaluate(el=>el.disabled),true);
   await page.close();
  }
- console.log('Infrastructure UI: public states, filtering, safe links, responsive layout and isolated administrator create/edit/publish flows passed.');
+ console.log('Infrastructure UI: public states, keyword search, safe links, responsive layout and isolated administrator create/edit/publish flows passed.');
 }finally{if(browser)await browser.close();vite.kill();await rm(publicPage,{force:true});await rm(adminPage,{force:true});await rm(config,{force:true});await rm(transport,{force:true});}

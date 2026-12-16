@@ -1344,6 +1344,11 @@ body:has(#app > .page:has(#sub)) #mast {
  pointer-events: none;
 }
 
+.catalog-section-heading {
+ display:flex; align-items:center; justify-content:space-between;
+ flex-wrap:wrap; gap:12px; margin-bottom:14px;
+}
+
 /* Borderless section pagination with one chevron per button. */
 #app .catalog-section-page-controls {
  display: inline-flex;
@@ -1653,22 +1658,22 @@ html[data-theme="dark"] #app .catalog-card-social .catalog-like[aria-pressed="tr
 html[data-theme="dark"] #app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#8ab7ff;}
 
 /* A quiet blue search pill; its boundary appears only during interaction. */
-#mast.mast > .sbar {
+:is(#mast.mast > .sbar, .infra-page .infra-search) {
   background: #eaf1fc !important;
   border: 1px solid transparent !important;
   box-shadow: none;
 }
-#mast.mast > .sbar > svg {color: #3974c5;}
-#mast.mast > .sbar input {color: #254568;}
-#mast.mast > .sbar input::placeholder {color: #5c7595;}
-#mast.mast > .sbar:hover {border-color: #c9d9f1 !important; background: #e4edfc !important;}
-#mast.mast > .sbar:focus-within {border-color: #8eafe0 !important; background: #f0f5ff !important; box-shadow: 0 0 0 3px #487ac414;}
-html[data-theme="dark"] #mast.mast > .sbar {background: #223249 !important; border-color: transparent !important;}
-html[data-theme="dark"] #mast.mast > .sbar > svg {color: #8ab8f5;}
-html[data-theme="dark"] #mast.mast > .sbar input {color: #dce8f8;}
-html[data-theme="dark"] #mast.mast > .sbar input::placeholder {color: #9db2cf;}
-html[data-theme="dark"] #mast.mast > .sbar:hover {border-color: #455f83 !important; background: #263a55 !important;}
-html[data-theme="dark"] #mast.mast > .sbar:focus-within {border-color: #789bd0 !important; box-shadow: 0 0 0 3px #8ab8f514;}
+:is(#mast.mast > .sbar, .infra-page .infra-search) > svg {color: #3974c5;}
+:is(#mast.mast > .sbar, .infra-page .infra-search) input {color: #254568;}
+:is(#mast.mast > .sbar, .infra-page .infra-search) input::placeholder {color: #5c7595;}
+:is(#mast.mast > .sbar, .infra-page .infra-search):hover {border-color: #c9d9f1 !important; background: #e4edfc !important;}
+:is(#mast.mast > .sbar, .infra-page .infra-search):focus-within {border-color: #8eafe0 !important; background: #f0f5ff !important; box-shadow: 0 0 0 3px #487ac414;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search) {background: #223249 !important; border-color: transparent !important;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search) > svg {color: #8ab8f5;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search) input {color: #dce8f8;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search) input::placeholder {color: #9db2cf;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search):hover {border-color: #455f83 !important; background: #263a55 !important;}
+html[data-theme="dark"] :is(#mast.mast > .sbar, .infra-page .infra-search):focus-within {border-color: #789bd0 !important; box-shadow: 0 0 0 3px #8ab8f514;}
 
 /* A single, compact About destination replaces the public page footer. */
 #mast.mast > .catalog-sidebar-about {

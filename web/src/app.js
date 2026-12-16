@@ -10,7 +10,7 @@ import { loadPublishedProjects } from './catalog-data.js'
 import { renderProfile, initProfile } from './profile.js'
 import { getAdministratorAccess } from './auth.js'
 import { startAdminDashboard } from './admin-dashboard.js'
-import {renderInfrastructure,mountInfrastructure,resourceDetails} from './infrastructure.js'
+import {infrastructureTitle,renderInfrastructure,mountInfrastructure,resourceDetails} from './infrastructure.js'
 import {resourceTypeForTags} from './resource-model.js'
 
 const CATS=['Games','Social','Productivity','DeFi','NFT','DAO','Other'];
@@ -85,8 +85,8 @@ const catalogSectionPager=(key,page,pages)=>{
 const catalogPagedSection=(key,title)=>{
  const {items,page,pages}=catalogSectionWindow(key);
  return `<section class="catalog-section" data-catalog-section="${key}">
- <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px">
- <h2 style="margin:0">${title}</h2>
+ <div class="catalog-section-heading">
+ <h2>${title}</h2>
  ${pages>1?`<div data-catalog-section-controls="${key}">${catalogSectionPager(key,page,pages)}</div>`:""}
  </div>
  <div data-catalog-section-grid="${key}">${items.length?grid(items.slice(page*CATALOG_SECTION_SIZE,(page+1)*CATALOG_SECTION_SIZE)):key==='featured'&&featuredState!=='ready'
@@ -196,7 +196,7 @@ if(seg==='explore'&&q.cat==='Infrastructure'&&!q.source){
 }
 if(seg==='search') void remoteSearch(q,location.hash);
 if(seg==='games') void remoteGames(location.hash);
-document.title=personal?`My Dashboard · ${SITE_NAME}`:seg==='admin'?`Admin Dashboard · ${SITE_NAME}`:seg==='explore'&&q.cat==='Infrastructure'&&!q.source?`Official ICP Resources · ${SITE_NAME}`:seg==='home'?`${SITE_NAME} — ${site.tagline}`:SITE_NAME+' · '+seg;window.scrollTo({top:0,left:0,behavior:'instant'});
+document.title=personal?`My Dashboard · ${SITE_NAME}`:seg==='admin'?`Admin Dashboard · ${SITE_NAME}`:seg==='explore'&&q.cat==='Infrastructure'&&!q.source?`${infrastructureTitle} · ${SITE_NAME}`:seg==='home'?`${SITE_NAME} — ${site.tagline}`:SITE_NAME+' · '+seg;window.scrollTo({top:0,left:0,behavior:'instant'});
 document.querySelectorAll('.navrow a').forEach(a=>{
   const target=a.getAttribute('href');
   const current=location.hash||'#/explore';

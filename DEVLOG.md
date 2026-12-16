@@ -378,3 +378,7 @@ Frontend source cc972c2 deployed. Certified v2 checks passed for /, /index.html 
 Used 10px, current-color SVG icons with rounded strokes. Production build and four-width personal browser checks passed. The OpenCloud preview confirmed stacked 270 × 28px buttons at 304px card width, an 8px gap and a working details route.
 
 Published 0a46187 to the existing frontend. Verified certified HTML and both bundles, then verified restoration of the original upload permissions.
+
+## 2026-12-16 — Infrastructure directory layout
+
+Applied the title Explore the Internet Computer Infrastructure to the page and browser tab. Removed public type controls, extra labels and divider; preserved administrator resource types and detail metadata. Verified heading alignment at 1920, 1440, 1360 and 390px. All 30 unit tests, both browser suites and the production build passed.

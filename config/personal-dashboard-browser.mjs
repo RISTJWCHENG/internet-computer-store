@@ -32,6 +32,12 @@ try{
   await page.reload();await page.locator('[data-catalog-section=featured] .card').first().waitFor();
   assert.equal(await page.locator('.navrow a[href="#/explore"]').getAttribute('aria-current'),'page');
  }
+ await page.locator('.navrow').getByRole('link',{name:'Infrastructure',exact:true}).click();
+ const infraTitle=page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true});
+ await infraTitle.waitFor();
+ const infraBox=await infraTitle.boundingBox();
+ assert.deepEqual({top:infraBox.y,left:infraBox.x},entryGeometry,'Infrastructure should align with Explore');
+ assert.equal(await page.locator('.infra-description').innerText(),"Essential links to the Internet Computer's network, tools, and services.");
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
  assert.equal(await page.locator('.personal-stats article').first().locator('strong').textContent(),'1');
  const defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');

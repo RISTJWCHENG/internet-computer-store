@@ -311,3 +311,7 @@ Published to the frontend canister; certified HTML, JavaScript and CSS responses
 ## 2026-12-16 — Card action arrows
 
 Shared card actions now show a right chevron for details and a diagonal arrow for external launches.
+
+## 2026-12-16 — Infrastructure directory layout
+
+Infrastructure shares the Explore heading, section spacing and project grid. The original description and live resource search remain. The search pill uses the Quick Explore palette at 32px on desktop and 36px on phones.
