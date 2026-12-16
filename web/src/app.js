@@ -50,6 +50,7 @@ function find(o){const t=(o.q||'').toLowerCase().split(/\s+/).filter(Boolean);le
 const S=o.sort;r.sort(S==='alpha'?(a,b)=>a.p.name.localeCompare(b.p.name):S==='updated'?(a,b)=>b.p.upd.localeCompare(a.p.upd):(a,b)=>b.s-a.s||a.p.name.localeCompare(b.p.name));return r.map(x=>x.p)}
 function pager(n,pg,size,base,compact){const pages=Math.max(1,Math.ceil(n/size));if(!compact&&pages<2)return'';if(compact)return snsNumberPager(n,pg,size,base);return`<nav class="pg" aria-label="Pagination"><a class="btn ${pg<=1?'off':''}" href="#${base}&page=${pg-1}">‹ Prev</a>Page ${pg} of ${pages}<a class="btn ${pg>=pages?'off':''}" href="#${base}&page=${pg+1}">Next ›</a></nav>`}
 const catalogSectionPages=Object.create(null);
+const CATALOG_SECTION_SIZE=5;
 const viewedStorageKey='catalog:recently-viewed:v1';
 const viewedLimit=12;
 let viewedIds=[];
@@ -74,7 +75,7 @@ const catalogSectionItems=(key)=>{
  return [];
 };
 const catalogSectionWindow=(key)=>{
- const items=catalogSectionItems(key),pages=Math.max(1,Math.ceil(items.length/4));
+ const items=catalogSectionItems(key),pages=Math.max(1,Math.ceil(items.length/CATALOG_SECTION_SIZE));
  const page=Math.max(0,Math.min(catalogSectionPages[key]||0,pages-1));
  catalogSectionPages[key]=page;
  return {items,page,pages};
@@ -82,7 +83,7 @@ const catalogSectionWindow=(key)=>{
 const catalogSectionPager=(key,page,pages)=>{
  if(pages<=1)return '';
  const arrow=(direction,disabled)=>`<button type="button" class="catalog-page-arrow" data-catalog-section-${direction}="${key}" aria-label="${direction==='prev'?'Previous':'Next'} page" title="${direction==='prev'?'Previous':'Next'} page" ${disabled?'disabled':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction==='prev'?'M14 6l-6 6 6 6':'M10 6l6 6-6 6'}"/></svg></button>`;
- return `<div class="catalog-section-page-controls" role="group" aria-label="Section pagination">${arrow('prev',page===0)}<input class="catalog-page-input" type="number" inputmode="numeric" min="1" max="${pages}" value="${page+1}" data-catalog-section-input="${key}" aria-label="Page number" aria-describedby="catalog-${key}-page-total" title="Enter a page from 1 to ${pages}"><span class="catalog-page-total" id="catalog-${key}-page-total">/ ${pages}</span>${arrow('next',page===pages-1)}</div>`;
+ return `<div class="catalog-section-page-controls" role="group" aria-label="Section pagination">${arrow('prev',page===0)}<input class="catalog-page-input" style="--page-digits:${String(page+1).length}" type="number" inputmode="numeric" min="1" max="${pages}" value="${page+1}" data-catalog-section-input="${key}" aria-label="Page number" aria-describedby="catalog-${key}-page-total" title="Enter a page from 1 to ${pages}"><span class="catalog-page-total" id="catalog-${key}-page-total">/ ${pages}</span>${arrow('next',page===pages-1)}</div>`;
 };
 const catalogPagedSection=(key,title)=>{
  const {items,page,pages}=catalogSectionWindow(key);
@@ -91,7 +92,7 @@ const catalogPagedSection=(key,title)=>{
  <h2 style="margin:0">${title}</h2>
  ${pages>1?`<div data-catalog-section-controls="${key}">${catalogSectionPager(key,page,pages)}</div>`:""}
  </div>
- <div data-catalog-section-grid="${key}">${items.length?grid(items.slice(page*4,page*4+4)):key==='featured'&&featuredState!=='ready'
+ <div data-catalog-section-grid="${key}">${items.length?grid(items.slice(page*CATALOG_SECTION_SIZE,(page+1)*CATALOG_SECTION_SIZE)):key==='featured'&&featuredState!=='ready'
   ? featuredState==='loading'?'<p class="mute" role="status">Loading featured projects…</p>':'<p class="mute" role="alert">Featured rankings are unavailable. Please refresh to try again.</p>'
   :emptyCatalogMessage()}</div>
  </section>`;
@@ -225,7 +226,7 @@ function catalogGoSectionPage(section,key,wanted){
  const index=Math.max(0,Math.min(pages-1,Number.isFinite(wanted)?Math.trunc(wanted):0));
  catalogSectionPages[key]=index;
  const target=section.querySelector('[data-catalog-section-grid]');
- if(target)target.innerHTML=grid(items.slice(index*4,index*4+4));
+ if(target)target.innerHTML=grid(items.slice(index*CATALOG_SECTION_SIZE,(index+1)*CATALOG_SECTION_SIZE));
  const controls=section.querySelector('[data-catalog-section-controls]');
  if(controls){
   const active=document.activeElement;
@@ -245,6 +246,10 @@ app.addEventListener('click',e=>{
  const section=button.closest('[data-catalog-section]');
  const {page}=catalogSectionWindow(key);
  catalogGoSectionPage(section,key,page+(next?1:-1));
+});
+app.addEventListener('input',e=>{
+ const input=e.target.closest('[data-catalog-section-input]');
+ if(input)input.style.setProperty('--page-digits',String(Math.max(1,input.value.length)));
 });
 function catalogCommitPageInput(input){
  const section=input.closest('[data-catalog-section]');

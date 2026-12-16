@@ -141,22 +141,29 @@ try{
 
  await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).click();await page.getByRole('heading',{name:'Explore Websites',exact:true}).waitFor();await page.locator('#app .grid h3').filter({hasText:'Personal Site'}).waitFor();assert.deepEqual(await page.locator('#app .grid h3').allTextContents(),['Personal Site']);assert.equal(await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).getAttribute('aria-current'),'page');assert.equal(await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).getAttribute('aria-current'),null);
  await page.evaluate(()=>{window.__testCatalog=[];dispatchEvent(new Event('catalog:projects-updated'));});await page.getByRole('heading',{name:'No websites listed yet',exact:true}).waitFor();
- await page.evaluate(()=>{window.__testCatalog=Array.from({length:10},(_,i)=>({id:'pagination-'+i,slug:'pagination-'+i,name:'Pagination App '+i,description:'A test application',categories:['Games'],websiteUrl:'https://example.org',source:'community',status:'published',tags:[],updatedAt:'2026-11-01T12:00:00Z'}));dispatchEvent(new Event('catalog:projects-updated'));});
+ await page.evaluate(()=>{window.__testCatalog=Array.from({length:11},(_,i)=>({id:'pagination-'+i,slug:'pagination-'+i,name:'Pagination App '+i,description:'A test application',categories:['Games'],websiteUrl:'https://example.org',source:'community',status:'published',tags:[],updatedAt:'2026-11-01T12:00:00Z'}));dispatchEvent(new Event('catalog:projects-updated'));});
  await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
  const recent=page.locator('[data-catalog-section="recent"]');
  const pageInput=recent.getByRole('spinbutton',{name:'Page number'});
  await pageInput.waitFor();
+ assert.equal(await recent.locator('.grid > .card').count(),5);
+ if(width>=1360){const boxes=await recent.locator('.grid > .card').evaluateAll(cards=>cards.map(card=>{const r=card.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right}}));assert.ok(boxes.every(box=>Math.abs(box.y-boxes[0].y)<1),'Five cards must share one row');assert.ok(boxes[4].right<=width,'Fifth card must be fully visible');}
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Catalog must not overflow');
+
  assert.equal(await recent.getByRole('button',{name:'Previous page'}).isEnabled(),false);
  assert.equal(await recent.locator('.catalog-page-total').textContent(),'/ 3');
  const nextPage=recent.getByRole('button',{name:'Next page'});
  assert.equal(await nextPage.locator('svg').count(),1);
  assert.equal(await nextPage.evaluate(el=>getComputedStyle(el,'::after').content),'none');
  await nextPage.click();assert.equal(await pageInput.inputValue(),'2');
- assert.equal(await recent.locator('.grid h3').first().textContent(),'Pagination App 4');
- await pageInput.fill('99');await pageInput.press('Enter');
+ assert.equal(await recent.locator('.grid h3').first().textContent(),'Pagination App 5');
+ const oneDigitWidth=(await pageInput.boundingBox()).width;
+ await pageInput.fill('99');assert.ok((await pageInput.boundingBox()).width>oneDigitWidth,'Input must expand while typing');
+ await pageInput.press('Enter');
+ assert.ok(Math.abs((await pageInput.boundingBox()).width-oneDigitWidth)<1,'Input must shrink after clamping');
  assert.equal(await pageInput.inputValue(),'3');
  assert.equal(await recent.getByRole('button',{name:'Next page'}).isEnabled(),false);
- assert.equal(await recent.locator('.grid h3').count(),2);
+ assert.equal(await recent.locator('.grid h3').count(),1);
  await pageInput.fill('0');await pageInput.press('Enter');assert.equal(await pageInput.inputValue(),'1');
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
 
