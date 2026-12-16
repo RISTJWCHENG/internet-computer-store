@@ -7,13 +7,13 @@
 <nav class="admin-header-breadcrumb" aria-label="Administrator breadcrumb"><button type="button" id="admin-breadcrumb-home">Admin Dashboard</button><span aria-hidden="true">/</span><span id="admin-header-section" aria-current="page" aria-live="polite">Overview</span></nav><a class="admin-header-return" href="#/explore">Back to Store</a><span id="auth" style="margin-left:auto"></span></div></header>
 <div id="mast" class="wrap mast"></div>
 <main id="app" class="wrap" tabindex="-1"></main>
-<footer>
+<footer class="store-footer">
 <div class="wrap fgrid">
-<div class="fbrand"><p class="fname">%SITE_NAME%<span>%SITE_NAME%</span></p><p>A discovery index for apps, games and projects built on the Internet Computer.</p></div>
-<div class="fcol"><h2>Discover</h2><ul><li><a href="#/explore">Explore</a></li><li><a href="#/games">Games</a></li><li><a href="#/categories">Categories</a></li><li><a href="#/search?sort=updated">Newly Indexed</a></li></ul></div>
-<div class="fcol"><h2>Project</h2><ul><li><a href="#/submit">Submit Project</a></li><li><a href="#/about">About</a></li></ul></div>
+<div class="fbrand"><a class="fname" href="#/">%SITE_NAME%</a><p>Discover apps, tools and communities across the Internet Computer ecosystem.</p></div>
+<nav class="fcol" aria-labelledby="footer-discover"><h2 id="footer-discover">Discover</h2><ul><li><a href="#/explore">Explore</a></li><li><a href="#/explore?cat=Infrastructure">Infrastructure</a></li><li><a href="#/explore?source=sns">SNS</a></li><li><a href="#/explore?cat=Community%20Apps">Community Apps</a></li><li><a href="#/explore?cat=Websites">Websites</a></li></ul></nav>
+<nav class="fcol" aria-labelledby="footer-store"><h2 id="footer-store">Store</h2><ul><li><a href="#/about">About</a></li><li><a href="#/submit">Submit Project</a></li></ul></nav>
 </div>
-<div class="wrap"><div class="fbase"><p>© 2026 %SITE_NAME%</p><p>Listings are not endorsements or security audits.</p></div></div>
+<div class="wrap"><div class="fbase"><p>© <span id="footer-year">%SITE_YEAR%</span> %SITE_NAME%</p><p>Listings are not endorsements or security audits.</p></div></div>
 </footer>
 <script type="module" src="/src/main.js"></script>
 <script defer src="./catalog-ui-v2.js"></script>

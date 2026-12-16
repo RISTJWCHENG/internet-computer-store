@@ -22,6 +22,12 @@ try{
  assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize),brandSize);
  assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).animationName),'none');
  if(width>=1024)assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(245, 246, 248)');
+ const footer=page.locator('footer');
+ assert.deepEqual(await footer.getByRole('navigation',{name:'Discover',exact:true}).getByRole('link').allTextContents(),['Explore','Infrastructure','SNS','Community Apps','Websites']);
+ assert.deepEqual(await footer.getByRole('navigation',{name:'Store',exact:true}).getByRole('link').allTextContents(),['About','Submit Project']);
+ assert.equal(await footer.getByRole('link',{name:'Internet Computer Store',exact:true}).count(),1);
+ assert.equal(await footer.locator('#footer-year').textContent(),String(new Date().getFullYear()));
+ assert.ok(await footer.evaluate(el=>el.scrollWidth<=el.clientWidth),'Footer should not overflow');
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-vote-panel').waitFor();
  await page.mouse.wheel(0,350);

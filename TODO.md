@@ -57,3 +57,17 @@
 - [x] Remove unused public UI patches and the superseded brand animation.
 - [x] Unify wordmark size and apply a neutral sidebar background.
 - [x] Deploy the 2026-12-15 frontend and restore the original Prepare/Commit permission lists.
+
+- [x] Remove the sidebar edge line while retaining the gray background.
+
+- [x] Simplify section pagination and retain editable page jumps.
+- [x] Reduce project card icons to 36 px.
+- [x] Add sequential dot-only logo motion with reduced-motion support.
+
+- [x] Remove the search slash badge and use a low-saturation lavender surface.
+- [x] Tighten project card corners and padding without shrinking text or actions.
+
+- [x] Hide/reveal public navigation based on scroll direction.
+- [x] Remove the bottom Join the Ecosystem promotion.
+
+- [x] Simplify footer branding, navigation groups and responsive spacing.

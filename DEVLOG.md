@@ -220,3 +220,23 @@ Memory diagnosis: backend total 201,757,026 bytes, Wasm memory 201,326,592, bina
 ## 2026-12-15 — Approved frontend deployment and permission restoration
 
 The owner explicitly approved temporary Prepare/Commit upload permissions. The deployment identity was verified as an existing controller, granted only those upload roles, and used to publish the tested build. Certified v2 verification passed for /, /index.html and the current JS/CSS bundles. Both temporary roles were revoked in a finally block; readback confirmed the original permission lists were restored. Existing controllers were not changed. The backend was not upgraded or reinstalled, and personal data was preserved. The frontend deployment receipt was updated.
+
+## 2026-12-15 — Borderless gray sidebar
+
+Removed the fixed divider pseudo-element and obsolete border rules instead of adding another visual override. Updated the existing management-layout check to expect no generated divider. All 30 unit tests and the frontend build passed.
+
+## 2026-12-15 — Compact app icons, section pagination and dot animation
+
+Replaced duplicate section-arrow glyphs/pseudo-elements with a single SVG chevron and shared CSS. Kept category pagination separate, retained clamped page entry and preserved control focus when paging. Card icons now use 36 px; large detail icons remain 64 px. The original logo geometry and colors are represented by 15 SVG circles for subtle sequential brightness; text never animates and reduced-motion visitors receive a static mark. All 30 unit tests and the build passed. Existing browser coverage now also checks card size, page navigation, page clamping and absence of duplicate arrows.
+
+The same UI release removes the visible slash shortcut badge and its unused handler/styles, retains keyboard search, and gives Quick Explore a low-saturation lavender surface with an accessible focus treatment. Card padding and corner radius are reduced to 14 px and 12 px. The control-alignment browser assertion reads both action bounds in one frame after fonts settle, avoiding transient font-loading geometry.
+
+Added a passive, animation-frame-throttled scroll handler with direction thresholds and keyboard accessibility. It hides only the public navigation without moving content and restores it at the top or on route changes. Removed the Join the Ecosystem section from the home renderer.
+
+Validation: workflow 49639503404 passed all 30 unit tests, the production build and four browser suites at desktop/mobile sizes. Checks cover card icon dimensions, single-chevron pagination, page jumps and bounds, scroll-direction navigation visibility, sidebar divider removal, search suggestions, equal-width app actions, account isolation and the administrator/resource flows.
+
+Production certification and asset checks passed. The current frontend contains 16 managed assets and no obsolete scripts or superseded JS/CSS bundles. Backend health and 33 published records were verified. Temporary Prepare/Commit roles were revoked and both role lists matched their original values. The temporary review branch was removed.
+
+## 2026-12-16 — Footer UI
+
+Removed duplicate branding and replaced outdated footer navigation with the current public sections. Added named navigation landmarks, a dynamic copyright year, content-column alignment and responsive link groups. Existing account views continue to hide the public footer. All 30 unit tests passed and the production build succeeded.

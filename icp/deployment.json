@@ -6,7 +6,7 @@
       "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "1992331239086"
+    "cycles": "1990608748648"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
@@ -18,9 +18,8 @@
     "cycles": "2074306550642"
   },
   "assets": [
-    "/assets/index-CKTYtTz0.css",
-    "/assets/index-CSsOumwr.js",
-    "/assets/site-logo-CTfcYHAo.png",
+    "/assets/index-B5BF7SNx.css",
+    "/assets/index-CsuFrvI9.js",
     "/catalog-16-dots.js",
     "/catalog-card-pill-detail.js",
     "/catalog-card-vote-combined.js",
@@ -36,5 +35,5 @@
     "/site-logo.png",
     "/"
   ],
-  "deployedAt": "2026-12-15T20:11:05.040Z"
+  "deployedAt": "2026-12-15T20:28:23.899Z"
 }

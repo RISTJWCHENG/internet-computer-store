@@ -153,3 +153,25 @@ The backend reports 201,757,026 bytes total: 201,326,592 bytes Wasm memory and 4
 - Verified certified v2 responses for the root, HTML, JavaScript and CSS.
 - Temporary Prepare/Commit permissions were granted with explicit user approval, then revoked. Permission lists match their pre-deployment values.
 - The backend module, catalog and personal data were not replaced or cleared. Earlier pending-deployment notes above are superseded by this completion record.
+
+## 2026-12-15 — Borderless sidebar
+
+Removed the public and account-mode vertical divider, sidebar right borders and their obsolete dark-theme override. The gray sidebar background is preserved.
+
+## 2026-12-15 — Compact cards, pagination and logo motion
+
+- Project card icons are 36 px; detail-page and Quick Explore icon sizes remain appropriate to their contexts.
+- Section pagination uses a single SVG chevron on each side, editable current page, total pages, native disabled states and keyboard focus preservation.
+- The original infinity-dot logo is rendered as 15 vector dots with sequential brightness animation. Wordmark text is static. Reduced-motion mode leaves the logo static.
+
+Quick Explore now uses a muted lavender surface with a subtle focus ring and no slash badge. Project card frames use 12 px corners and 14 px padding. Search suggestions, Enter submission and the keyboard shortcut remain available.
+
+The public navigation hides after deliberate downward scrolling and reappears on upward scrolling, keyboard navigation, route changes and near the page top. The Join the Ecosystem section was removed from Explore; the main Submit Project entry remains.
+
+Validation: workflow 49639503404 passed the current UI release at desktop and mobile widths, including scroll-direction navigation, pagination and card dimensions. No backend code or user-data schema changes are part of this release.
+
+Production deployment completed for this UI release. Certified v2 verification passed for root, index, CSS and JS. Both temporary upload permissions were revoked and the prior permission lists verified unchanged. The production backend remains healthy with 33 published projects; user data and backend code were preserved.
+
+## 2026-12-16 — Footer refinement
+
+The public footer uses a single linked wordmark, a concise description, Discover links matching current navigation, and a Store group for About and Submit Project. Desktop footer content aligns with the main content column; mobile uses a full-width brand row and two link groups. Copyright year updates automatically.
