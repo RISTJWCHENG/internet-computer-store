@@ -90,3 +90,5 @@ Final browser verification: GitHub Actions run 49696518802 passed all 30 unit/mo
 ## 2026-12-16 — Consistent homepage entry layout
 
 Fixed the mismatch between the legacy root homepage renderer and the Explore page container. Empty URLs, #/ and #/home now canonicalize to #/explore with replaceState, preserving query parameters and avoiding an extra browser-history entry. All entry paths use the same content spacing and active Explore navigation state. Desktop (1440px) and mobile (390px) browser regression checks passed for direct root, #/, #/explore and refresh, including equal section geometry; the existing account/card/theme/navigation checks also passed. All 30 unit/model tests passed and the ICP frontend build passed.
+
+Homepage entry fix deployed to the existing frontend canister. Certified v2 root/index/CSS/JavaScript checks passed, and temporary Prepare/Commit permissions were revoked with original lists restored. Backend and user data were unchanged.
