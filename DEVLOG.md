@@ -390,3 +390,7 @@ Published 8e69565 to the existing frontend. Verified the certified HTML, stylesh
 Mapped identity, services and other resources into one public services group without changing the saved types. Removed the public editor shortcut and its admin lookup. Verified 31 unit tests, Infrastructure and four-width personal browser suites, and production build. Checked the desktop row, mobile two-column filter layout and empty-group reset against the published catalog.
 
 Published dc6b831 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-16 — Public page titles
+
+Updated public headings, synchronized tab labels and adjusted the Websites browser assertion. Production build and personal browser regression suite passed. Verified all four headings, tab titles and horizontal fit at widths 1920, 1440, 1360 and 390.

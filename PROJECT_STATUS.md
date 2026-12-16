@@ -319,3 +319,7 @@ Infrastructure shares the Explore heading, section spacing and project grid. The
 ## 2026-12-16 — Infrastructure categories
 
 Infrastructure now offers All resources, Network & Data, Developer Tools and Apps & Services below search. Public filters use existing resource metadata; the resource editor is available only through the dashboard UI.
+
+## 2026-12-16 — Public page titles
+
+SNS, Community Apps and Websites use the Explore the Internet Computer naming pattern. Submit Project uses the full Internet Computer Ecosystem name.

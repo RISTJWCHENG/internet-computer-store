@@ -213,3 +213,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Infrastructure categories
 
 - [x] Add broad Infrastructure categories, combine them with keyword search, and remove the public editor shortcut.
+
+## 2026-12-16 — Public page titles
+
+- [x] Align the four page headings and their browser tab titles, retaining concise navigation labels.
