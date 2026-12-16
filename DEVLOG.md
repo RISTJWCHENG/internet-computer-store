@@ -394,3 +394,5 @@ Published dc6b831 to the existing frontend. Verified certified HTML, stylesheet 
 ## 2026-12-16 — Public page titles
 
 Updated public headings, synchronized tab labels and adjusted the Websites browser assertion. Production build and personal browser regression suite passed. Verified all four headings, tab titles and horizontal fit at widths 1920, 1440, 1360 and 390.
+
+Published 71b2661 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
