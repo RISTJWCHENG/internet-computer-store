@@ -299,3 +299,5 @@ Deployed the three-state app-card action pills to the existing frontend canister
 ## 2026-12-16 — Matched social icons and card hover
 
 Widened the bookmark outline to match the heart visible width while preserving its 18px canvas, rounded stroke and existing save behavior. App cards now share the Infrastructure 2px lift, soft blue border and shadow on fine-pointer hover, with a dark palette adaptation. Touch remains static and reduced-motion disables movement. Four-width personal browser regression checks and production build passed. Independent browser checks verified the 2px lift, reduced-motion transform removal and touch pointer handling. No backend or data changes.
+
+Deployed matched social icon widths and card hover feedback to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload roles were revoked and original permissions verified restored. Backend and user data were unchanged.
