@@ -1601,10 +1601,10 @@ body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
 #app .catalog-reference-card h3 {font-size:15px; font-weight:600; line-height:1.35; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#192f53;}
 #app .catalog-card-identity p {font-size:12px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 #app .catalog-reference-card > .catalog-card-description {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:3.1em; margin:0; font-size:13px; line-height:1.55;}
-#app .catalog-reference-card .catalog-card-social {display:flex; flex:none; align-items:center; gap:2px; margin:0; padding:0; border:0; min-height:0;}
-#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) {display:inline-flex; align-items:center; justify-content:center; width:24px; height:28px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; color:#7a818c; box-shadow:none; cursor:pointer;}
+#app .catalog-reference-card .catalog-card-social {display:flex; flex:none; align-items:center; gap:4px; margin:0; padding:0; border:0; min-height:0;}
+#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) {display:inline-flex; align-items:center; justify-content:center; width:24px; height:28px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; color:#8a8f97; box-shadow:none; cursor:pointer;}
 #app .catalog-card-social :is(.catalog-like,.catalog-fav-save) > span {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
-#app .catalog-card-social svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+#app .catalog-card-social svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;}
 #app .catalog-card-social button:hover {background:var(--tint); color:#315d9e;}
 #app .catalog-card-social .catalog-like[aria-pressed="true"] {color:#c64b78;}
 #app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#315d9e;}
@@ -1697,7 +1697,7 @@ html[data-theme="dark"] .sidebar-about-arrow {stroke:#99b9e8;}
 
 .catalog-card-metadata {display:flex; align-items:center; flex-wrap:wrap; gap:3px; font-size:11px; line-height:1.5; color:var(--mute);}
 #app .catalog-rating {display:inline-flex; align-items:center; gap:3px; padding:2px 0; border:0; background:transparent; color:var(--mute); font:inherit; cursor:pointer; white-space:nowrap;}
-.catalog-rating svg {width:12px; height:12px; fill:none; stroke:#b78935; stroke-width:1.6;}
+.catalog-rating svg {width:12px; height:12px; fill:#bf913e; stroke:none;}
 .catalog-rating.has-ratings svg {fill:#bf913e;}
 #app .catalog-rating:hover {color:var(--accent);}
 .app-rating-dialog {width:min(380px,calc(100vw - 32px)); padding:26px; border:1px solid var(--line); border-radius:18px; background:var(--bg); color:var(--ink); box-shadow:0 20px 70px #11213d33;}
