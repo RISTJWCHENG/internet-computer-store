@@ -201,3 +201,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 - [x] Apply the OpenCloud layout across project grids and confirm the two stacked actions, Infrastructure filters, links, Like, Save, rating and responsive layout.
 
 - [x] Publish the stacked cards and verify the certified assets and restored permissions.
+
+## 2026-12-16 — Card action arrows
+
+- [x] Match the two compact card action arrows and verify the existing destinations.

@@ -2,7 +2,9 @@ import {resourceIconUrl,resourceUrl} from './resource-model.js';
 
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const safe=u=>{try{return new URL(u).protocol==='https:'}catch(e){return false}};
-const arrow='<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>';
+const actionIcon=path=>`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+const chevron=actionIcon('M3.5 2 6.5 5 3.5 8');
+const arrow=actionIcon('M2.5 7.5 7.5 2.5M3 2.5h4.5V7');
 export const ext=(u,t,p)=>u?`<a class="btn ${p?'p':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${t} ↗">${t} ${arrow}</a>`:`<span class="btn off" title="No verified URL">${t}</span>`;
 export const logo=(p,s=36)=>{
  const src=p.cats.includes('Infrastructure')?resourceIconUrl(p.url):p.logoUrl;
@@ -29,7 +31,7 @@ export function projectCard(p){
   <p class="mute catalog-card-description">${esc(p.desc||'Visit the website for details.')}</p>
   <span class="catalog-like-feedback" role="status"></span>
   <div class="catalog-card-actions">
-   <a class="catalog-app-details" href="#/app/${slug}">View details</a>
+   <a class="catalog-app-details" href="#/app/${slug}">View details ${chevron}</a>
    ${ext(launch,'Launch app',1)}
   </div>
  </article>`;
