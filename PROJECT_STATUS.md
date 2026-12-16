@@ -210,3 +210,5 @@ Deployed the sidebar About entry and footer removal to the existing frontend can
 ## 2026-12-16 — Borderless section pagination
 
 Removed the outer gray pagination frame and the separate current-page input frame. The compact control now uses bare chevrons, an editable page number and a muted total; a subtle blue surface appears only on interaction. Kept clamped page entry, disabled boundaries, keyboard focus and 44px coarse-pointer arrow targets. The existing desktop/mobile browser suite passed pagination next/previous, page entry and bounds together with the account/navigation flows. Production frontend build passed. Styling only; no backend or stored-data change.
+
+Deployed the borderless pagination styling to the existing frontend canister. Certified v2 verification passed for root, index, current stylesheet and JavaScript. Temporary upload permissions were revoked and original role lists verified restored. No backend or user-data changes.
