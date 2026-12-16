@@ -30,9 +30,11 @@ try{
  assert.equal(await footer.locator('#footer-year').textContent(),String(new Date().getFullYear()));
  assert.ok(await footer.evaluate(el=>el.scrollWidth<=el.clientWidth),'Footer should not overflow');
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
- await gameCard.locator('.catalog-vote-panel').waitFor();
+ await gameCard.locator('.catalog-card-social').waitFor();
  await page.mouse.wheel(0,350);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='hidden');
+ assert.equal(await page.locator('body > header').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+ assert.equal(await page.locator('body > header').getAttribute('aria-hidden'),'true');
  await page.mouse.wheel(0,-200);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='visible');
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
@@ -49,20 +51,13 @@ try{
  const {left,right}=await gameCard.locator('.catalog-card-actions').evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {left:box('.btn.p'),right:box('.catalog-app-details')}});
  assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&left.x<right.x,'Card actions must share a row with equal widths: '+JSON.stringify({width,left,right}));
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
- assert.equal(await gameCard.getByText('#arcade',{exact:true}).count(),1);
- const up=gameCard.locator('button[data-vote=up]'),down=gameCard.locator('button[data-vote=down]');
- await gameCard.getByText('No votes yet',{exact:true}).waitFor();
- const normalUp=await up.evaluate(el=>getComputedStyle(el).color),normalDown=await down.evaluate(el=>getComputedStyle(el).color);
- assert.notEqual(normalUp,normalDown);
- await up.click();await gameCard.locator('button[data-vote=up][aria-pressed=true]').waitFor();
- const selected=await up.evaluate(el=>{const s=getComputedStyle(el),icon=el.querySelector('svg');return {color:s.color,stroke:getComputedStyle(icon).stroke,background:s.backgroundColor,outline:s.outlineStyle};});
- assert.notEqual(selected.color,normalUp);assert.equal(selected.stroke,selected.color);assert.equal(selected.background,'rgba(0, 0, 0, 0)');assert.equal(selected.outline,'none');
-
+ assert.equal(await gameCard.locator('.catalog-card-tags').isVisible(),false);
+ const like=gameCard.getByRole('button',{name:'Like',exact:true});
+ assert.equal(await gameCard.locator('[data-vote],.catalog-vote-panel').count(),0);
+ await like.click();await gameCard.locator('.catalog-like[aria-pressed=true]').waitFor();
  assert.equal(await gameCard.getAttribute('data-vote-up-count'),'1');
- await down.click();await gameCard.locator('button[data-vote=down][aria-pressed=true]').waitFor();
- assert.equal(await gameCard.getAttribute('data-vote-up-count'),'0');assert.equal(await gameCard.getAttribute('data-vote-down-count'),'1');
- await down.click();await gameCard.getByText('No votes yet',{exact:true}).waitFor();
-
+ await like.click();await gameCard.locator('.catalog-like[aria-pressed=false]').waitFor();
+ assert.equal(await gameCard.getAttribute('data-vote-up-count'),'0');
 
  const search=page.getByRole('textbox',{name:'Search projects',exact:true});
  const exploreUrl=page.url();
@@ -86,7 +81,7 @@ try{
  const about=page.locator('.navrow').getByRole('link',{name:'About',exact:true});
  await about.click();await page.getByRole('heading',{name:'How Featured Projects are ranked'}).waitFor();
  assert.equal(await about.getAttribute('aria-current'),'page');
- assert.deepEqual(await page.locator('.featured-weights li').allTextContents(),['Upvotes 50%','Saves 50%']);
+ assert.deepEqual(await page.locator('.featured-weights li').allTextContents(),['Likes 50%','Saves 50%']);
  assert.match(await page.locator('.featured-weights-chart').evaluate(el=>getComputedStyle(el).backgroundImage),/conic-gradient/);
  await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
  const viewed=page.locator('[data-catalog-section="viewed"]');

@@ -1585,11 +1585,44 @@ html[data-theme="dark"] #mast.mast > .sbar { background: #292536 !important; bor
 html[data-theme="dark"] #mast.mast > .sbar input { background: transparent !important; }
 html[data-theme="dark"] #mast.mast > .sbar:focus-within { border-color: #a99abb !important; }
 
+body > header.glass,
 #mast.mast > .navrow { transition: transform .18s ease, opacity .18s ease, visibility .18s; }
+body.catalog-nav-hidden:not(.admin-mode) > header.glass,
 body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
  transform: translateY(calc(-100% - 24px));
  opacity: 0;
  visibility: hidden;
  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) { #mast.mast > .navrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { body > header.glass, #mast.mast > .navrow { transition: none; } }
+
+/* Project cards share a simple identity, description, actions and social row. */
+#app .grid > .catalog-reference-card {
+  height: auto; min-height: 240px; max-height: none;
+  padding: 18px; border-radius: 18px; gap: 16px;
+  background: var(--surface, #fff); overflow: hidden;
+}
+#app .catalog-reference-card > .row {gap: 12px; align-items: center;}
+#app .catalog-reference-card > .row > div:last-child {min-width: 0;}
+#app .catalog-reference-card .logo {border-radius: 50%; overflow: hidden; flex-shrink: 0;}
+#app .catalog-reference-card .logo img {width: 100%; height: 100%; object-fit: cover;}
+#app .catalog-reference-card h3 {font-size: 16px; line-height: 1.3; margin: 0 0 4px;}
+#app .catalog-reference-card > p {display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.1em; margin: 0;}
+#app .catalog-reference-card > .cover,
+#app .catalog-reference-card > .catalog-card-tags {display: none;}
+#app .catalog-reference-card .catalog-card-actions {margin-top: auto; gap: 8px; padding: 0;}
+#app .catalog-reference-card .catalog-card-actions > .btn {border-radius: 999px; min-height: 34px; font-size: 12px;}
+#app .catalog-reference-card .catalog-card-actions > .btn.p {background: #eeedfc; border-color: #dcdaf3; color: #4544a5;}
+#app .catalog-card-social {display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; min-height: 34px;}
+#app .catalog-like {display: inline-flex; align-items: center; gap: 7px; color: var(--text, #18202e); border: 0; padding: 6px 0; background: transparent; cursor: pointer; font: 500 13px Inter, sans-serif;}
+#app .catalog-like svg {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round;}
+#app .catalog-like[aria-pressed="true"] {color: #c64b78;}
+#app .catalog-like[aria-pressed="true"] svg {fill: currentColor;}
+#app .catalog-like:focus-visible {outline: 2px solid #7366cc; outline-offset: 4px; border-radius: 4px;}
+#app .catalog-like:disabled {opacity: .6; cursor: wait;}
+.catalog-like-feedback {font-size: 11px; color: var(--mute);}
+.catalog-like-feedback:empty {display: none;}
+html[data-theme="dark"] #app .catalog-reference-card {background: #182332;}
+html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions > .btn.p {background: #30304a; color: #c5bfff; border-color: #4a466b;}
+html[data-theme="dark"] #app .catalog-like {color: #dce3ed;}
+html[data-theme="dark"] #app .catalog-like[aria-pressed="true"] {color: #f394b6;}

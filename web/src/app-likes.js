@@ -1,13 +1,13 @@
 import {currentPrincipal} from './auth.js';
 import {readAppVotes,saveAppVote} from './icp-client.js';
 
-export function initAppVotes(){
+export function initAppLikes(){
   const root=document.getElementById('app');
   if(!root)return;
   const selector='.grid > .card[data-project-id]';
   const records=new Map(),pending=new Set(),errors=new Map();
   let epoch=0,scheduled=false;
-  const cards=()=>[...root.querySelectorAll(selector)].filter(card=>card.querySelector('.catalog-vote-panel'));
+  const cards=()=>[...root.querySelectorAll(selector)].filter(card=>card.querySelector('.catalog-card-social'));
   function render(){
     root.dataset.voteAuthenticated=String(Boolean(currentPrincipal()));
     for(const card of cards()){
@@ -16,11 +16,11 @@ export function initAppVotes(){
         if(value===undefined){if(key in card.dataset)delete card.dataset[key];}
         else if(card.dataset[key]!==String(value))card.dataset[key]=String(value);
       }
-      for(const button of card.querySelectorAll('.catalog-vote-buttons button[data-vote]')){
+      for(const button of card.querySelectorAll('.catalog-like')){
         button.disabled=pending.has(id);
-        button.setAttribute('aria-pressed',String(Number(record?.mine) === (button.dataset.vote==='up'?1:-1)));
+        button.setAttribute('aria-pressed',String(Number(record?.mine) === 1));
       }
-      const status=card.querySelector('.catalog-vote-feedback');
+      const status=card.querySelector('.catalog-like-feedback');
       const message=errors.get(id)||'';
       if(status&&status.textContent!==message)status.textContent=message;
     }
@@ -48,19 +48,19 @@ export function initAppVotes(){
   }
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scan);}}
   new MutationObserver(entries=>{
-    if(entries.some(e=>[...e.addedNodes].some(n=>n.nodeType===1&&(n.matches('.card,.catalog-vote-panel')||n.querySelector('.card,.catalog-vote-panel')))))schedule();
+    if(entries.some(e=>[...e.addedNodes].some(n=>n.nodeType===1&&(n.matches('.card,.catalog-card-social')||n.querySelector('.card,.catalog-card-social')))))schedule();
   }).observe(root,{childList:true,subtree:true});
   const reset=()=>{epoch++;records.clear();pending.clear();errors.clear();scan();};
   window.addEventListener('catalog:auth-changed',reset);
   window.addEventListener('catalog:user-data-deleted',reset);
   root.addEventListener('click',async event=>{
-    const button=event.target.closest('.catalog-vote-buttons button[data-vote]');
+    const button=event.target.closest('.catalog-like');
     const card=button?.closest(selector),principal=currentPrincipal();
-    if(!card||!principal)return;
+    if(!card)return;
+    if(!principal){card.querySelector('.catalog-like-feedback').textContent='Sign in to like this app.';return;}
     const id=card.dataset.projectId;
     if(pending.has(id))return;
-    const vote=button.dataset.vote==='up'?1:-1;
-    const next=Number(records.get(id)?.mine)===vote?0:vote;
+    const next=Number(records.get(id)?.mine)===1?0:1;
     const version=epoch;
     pending.add(id);errors.delete(id);render();
     try{
@@ -68,7 +68,7 @@ export function initAppVotes(){
       if(version===epoch)records.set(id,result);
       window.dispatchEvent(new Event('catalog:ranking-changed'));
     }catch{
-      if(version===epoch)errors.set(id,'Could not save vote. Try again.');
+      if(version===epoch)errors.set(id,'Could not save like. Try again.');
     }finally{
       if(version===epoch){pending.delete(id);render();}
     }

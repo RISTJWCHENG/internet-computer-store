@@ -177,3 +177,8 @@ Production deployment completed for this UI release. Certified v2 verification p
 The public footer uses a single linked wordmark, a concise description, Discover links matching current navigation, and a Store group for About and Submit Project. Desktop footer content aligns with the main content column; mobile uses a full-width brand row and two link groups. Copyright year updates automatically.
 
 The refined footer is deployed on the existing frontend canister. Workflow 49686115950 and production certification checks passed. Temporary upload permissions have been restored to their original state; no backend data or code was changed.
+
+
+## 2026-12-16 — Simplified project cards
+
+Project cards now use circular icons, two equal launch/detail actions and a Like / Save footer. Removed the vote summary, percentage bar and downvote/upvote controls and six obsolete card enhancement scripts. Likes reuse the existing positive preference storage (1 / 0), preserving canister compatibility and historical user data; negative preferences are not displayed or included in featured ranking. About now describes Likes 50% / Saves 50%. Local tests: 30 passed; ICP frontend build passed. Browser verification pending.

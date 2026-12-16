@@ -24,11 +24,11 @@ export function initFavorites(getPrincipal) {
     .catalog-fav-logo img {width:100%;height:100%;object-fit:contain}
     .catalog-fav-name {max-width:100%;font-size:12px;line-height:1.3;font-weight:500;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .catalog-fav-empty {font-size:13px;line-height:1.6;color:#64748b;margin:4px 0 8px}
-    #app .catalog-vote-buttons {justify-content:flex-start!important}
-    #app .catalog-vote-buttons .catalog-vote-up {margin-left:0!important}
-    #app .catalog-vote-buttons .catalog-fav-save {margin-left:auto!important;color:#516078!important;display:inline-flex!important;align-items:center;gap:5px;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 0!important;font-size:12px;font-weight:600;cursor:pointer;opacity:1!important}
-    #app .catalog-vote-buttons .catalog-fav-save[aria-pressed="true"] {color:#315dd0!important}
-    #app .catalog-vote-buttons .catalog-fav-save svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:none!important}
+    #app .catalog-card-social {justify-content:flex-start!important}
+    #app .catalog-card-social .catalog-vote-up {margin-left:0!important}
+    #app .catalog-card-social .catalog-fav-save {margin-left:auto!important;color:#516078!important;display:inline-flex!important;align-items:center;gap:5px;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 0!important;font-size:12px;font-weight:600;cursor:pointer;opacity:1!important}
+    #app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#315dd0!important}
+    #app .catalog-card-social .catalog-fav-save svg {width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:none!important}
     #catalog-save-login {position:fixed;z-index:5000;inset:0;background:rgba(24,31,44,.35);display:grid;place-items:center;padding:18px}
     .catalog-save-login-box {box-sizing:border-box;width:min(360px,100%);background:white;border:2px solid #d1d5db;border-radius:16px;padding:22px;box-shadow:0 15px 35px #0002}
     .catalog-save-login-box h2 {font-size:18px!important;margin:0 0 12px!important}
@@ -141,16 +141,11 @@ export function initFavorites(getPrincipal) {
     try{if(await write(values)) { syncButtons(); if(!panel.hidden) renderPanel(); }}finally{writing=false;}
   }
   function addSave(card) {
-    const row=card.querySelector('.catalog-vote-buttons');
+    const row=card.querySelector('.catalog-card-social');
     if (!row) return;
     const item=appData(card); if (!item) return;
     // Remove the obsolete buttons inserted by catalog-card-buttons.js.
     card.querySelectorAll('.catalog-heart-pill').forEach(n=>n.remove());
-    const old=Array.from(row.querySelectorAll('button'));
-    const down=old.find(n=>/^downvote$/i.test(n.textContent.trim()));
-    const up=old.find(n=>/^upvote$/i.test(n.textContent.trim()));
-    if (down && up && row.firstElementChild!==down) row.prepend(down);
-    if (down && up && down.nextElementSibling!==up) down.after(up);
     let save=row.querySelector('.catalog-fav-save');
     if(!save) {
       save=document.createElement('button'); save.type='button'; save.className='catalog-fav-save';
@@ -195,7 +190,7 @@ export function initFavorites(getPrincipal) {
     syncButtons();if(!panel.hidden) renderPanel();schedule();
   });
   new MutationObserver(records=>{
-    if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1 && (n.matches?.('.card, .catalog-vote-panel, .account-apps-btn') || n.querySelector?.('.card, .catalog-vote-panel, .account-apps-btn'))))) schedule();
+    if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1 && (n.matches?.('.card, .catalog-card-social, .account-apps-btn') || n.querySelector?.('.card, .catalog-card-social, .account-apps-btn'))))) schedule();
   }).observe(document.body,{subtree:true,childList:true});
   schedule();
 }
