@@ -73,6 +73,8 @@ try{
  assert.equal(await search.evaluate(el=>document.activeElement===el),true);
  assert.equal(await search.inputValue(),'');
 
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).transform==='none');
  if(width>=1024){const delta=await page.evaluate(()=>{const center=s=>{const r=document.querySelector(s).getBoundingClientRect();return r.y+r.height/2;};return center('#mast .catalog-store-title')-center('#mast .navrow a');});assert.ok(Math.abs(delta)<1,'Public header centers differ');}
  assert.deepEqual(await page.locator('.navrow a').allTextContents(),['Explore','Infrastructure','SNS','Community Apps','Websites','Submit Project','About']);
  assert.deepEqual((await page.locator('[data-catalog-section] h2').allTextContents()).slice(0,2),['Featured Projects','Newly Indexed']);assert.equal(await page.locator('.chips').getByRole('link',{name:'Websites',exact:true}).count(),0);
