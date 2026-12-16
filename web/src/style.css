@@ -176,9 +176,6 @@ select[name*="sort" i]:focus-visible {
   border-color: #bfcadd !important;
 }
 
-.grid > .card .row:first-child {
-  padding-right: 66px;
-}
 
 .catalog-heart-pill {
   position: absolute;
@@ -1587,37 +1584,40 @@ body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
 }
 @media (prefers-reduced-motion: reduce) { body > header.glass, #mast.mast > .navrow { transition: none; } }
 
-/* Project cards share a simple identity, description, actions and social row. */
-#app .grid > .catalog-reference-card {
-  height: auto; min-height: 224px; max-height: none;
-  padding: 14px; border-radius: 16px; gap: 12px;
-  border-color: #d9dce2;
-  background: var(--surface, #fff); overflow: hidden;
-}
-#app .catalog-reference-card > .row {gap: 12px; align-items: center;}
-#app .catalog-reference-card > .row > div:last-child {min-width: 0;}
-#app .catalog-reference-card .logo {border-radius: 50%; overflow: hidden; flex-shrink: 0;}
-#app .catalog-reference-card .logo img {width: 100%; height: 100%; object-fit: cover;}
-#app .catalog-reference-card h3 {font-size: 15px; line-height: 1.3; margin: 0 0 4px;}
-#app .catalog-reference-card > p {display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.1em; margin: 0;}
-#app .catalog-reference-card > .cover,
-#app .catalog-reference-card > .catalog-card-tags {display: none;}
-#app .catalog-reference-card .catalog-card-actions {margin-top: auto; gap: 8px; padding: 0;}
-#app .catalog-reference-card .catalog-card-actions > .btn {border-radius: 999px; min-height: 34px; font-size: 12px;}
-#app .catalog-reference-card .catalog-card-actions > .btn.p {background: #eeedfc; border-color: #dcdaf3; color: #4544a5;}
-#app .catalog-card-social {display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 2px; min-height: 34px;}
-#app .catalog-like {display: inline-flex; align-items: center; gap: 7px; color: var(--text, #18202e); border: 0; padding: 6px 0; background: transparent; cursor: pointer; font: 500 13px Inter, sans-serif;}
-#app .catalog-like svg {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round;}
-#app .catalog-like[aria-pressed="true"] {color: #c64b78;}
-#app .catalog-like[aria-pressed="true"] svg {fill: currentColor;}
-#app .catalog-like:focus-visible {outline: 2px solid #7366cc; outline-offset: 4px; border-radius: 4px;}
-#app .catalog-like:disabled {opacity: .6; cursor: wait;}
-.catalog-like-feedback {font-size: 11px; color: var(--mute);}
-.catalog-like-feedback:empty {display: none;}
-html[data-theme="dark"] #app .catalog-reference-card {background: #182332;}
-html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions > .btn.p {background: #30304a; color: #c5bfff; border-color: #4a466b;}
-html[data-theme="dark"] #app .catalog-like {color: #dce3ed;}
-html[data-theme="dark"] #app .catalog-like[aria-pressed="true"] {color: #f394b6;}
+/* Shared app card: identity and social actions above a simple launch row. */
+#app .grid > .catalog-reference-card {height:auto; min-height:180px; max-height:none; padding:16px; border-radius:18px; gap:14px; background:var(--bg); border-color:#e0e3e8; overflow:hidden;}
+#app .catalog-card-header {display:flex; align-items:center; gap:8px; min-width:0;}
+#app .catalog-card-identity {flex:1; min-width:0;}
+#app .catalog-reference-card .logo {border-radius:10px; overflow:hidden; flex-shrink:0;}
+#app .catalog-reference-card .logo img {width:100%; height:100%; object-fit:contain;}
+#app .catalog-reference-card h3 {font-size:15px; font-weight:600; line-height:1.35; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#192f53;}
+#app .catalog-card-identity p {font-size:12px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#app .catalog-reference-card > .catalog-card-description {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:3.1em; margin:0; font-size:13px; line-height:1.55;}
+#app .catalog-reference-card .catalog-card-social {display:flex; flex:none; align-items:center; gap:2px; margin:0; padding:0; border:0; min-height:0;}
+#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) {display:inline-flex; align-items:center; justify-content:center; width:24px; height:28px; padding:0; margin:0; border:0; border-radius:6px; background:transparent; color:#7a818c; box-shadow:none; cursor:pointer;}
+#app .catalog-card-social :is(.catalog-like,.catalog-fav-save) > span {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+#app .catalog-card-social svg {width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+#app .catalog-card-social button:hover {background:var(--tint); color:#315d9e;}
+#app .catalog-card-social .catalog-like[aria-pressed="true"] {color:#c64b78;}
+#app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#315d9e;}
+#app .catalog-card-social [aria-pressed="true"] svg {fill:currentColor;}
+#app .catalog-card-social button:focus-visible {outline:2px solid var(--accent); outline-offset:2px;}
+#app .catalog-card-social button:disabled {opacity:.5; cursor:wait;}
+.catalog-like-feedback {font-size:11px; color:var(--mute);}
+.catalog-like-feedback:empty {display:none;}
+#app .catalog-reference-card .catalog-card-actions {display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding:0; gap:8px;}
+#app .catalog-reference-card .catalog-app-details {display:inline-flex; align-items:center; gap:3px; min-width:0; min-height:32px; font-size:12px; color:#274b7e; white-space:nowrap;}
+#app .catalog-app-details svg {width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+#app .catalog-app-details:hover {text-decoration:underline;}
+#app .catalog-reference-card .catalog-card-actions > .btn {flex:none; min-height:32px; padding:6px 10px; border-radius:999px; font-size:12px; gap:4px; white-space:nowrap;}
+#app .catalog-reference-card .catalog-card-actions > .btn.p {background:#192f53!important; color:#fff!important; border-color:#192f53!important; box-shadow:none!important;}
+#app .catalog-reference-card .catalog-card-actions > .btn.p:hover {background:#284870!important; border-color:#284870!important;}
+html[data-theme="dark"] #app .catalog-reference-card {background:#182332; border-color:#304054;}
+html[data-theme="dark"] #app .catalog-reference-card :is(h3,.catalog-app-details) {color:#dce7f8;}
+html[data-theme="dark"] #app .catalog-card-social button {color:#a5b2c5;}
+html[data-theme="dark"] #app .catalog-card-social .catalog-like[aria-pressed="true"] {color:#f394b6;}
+html[data-theme="dark"] #app .catalog-card-social .catalog-fav-save[aria-pressed="true"] {color:#8ab7ff;}
+html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions > .btn.p {background:#9ebcf0!important; border-color:#9ebcf0!important; color:#142540!important;}
 
 /* A quiet blue search pill; its boundary appears only during interaction. */
 #mast.mast > .sbar {
@@ -1673,8 +1673,16 @@ html[data-theme="dark"] .sidebar-about-arrow {stroke:#99b9e8;}
 /* Five complete cards fit the content column on wide desktop screens. */
 @media(min-width:1360px){
  #app.wrap .grid:has(> .catalog-project-card) {gap:12px;}
- #app .catalog-reference-card .catalog-card-actions {gap:6px;}
- #app .catalog-reference-card .catalog-card-actions > .btn {font-size:11px; padding:5px 4px; gap:4px;}
+ #app .catalog-reference-card .catalog-app-details {font-size:11px;}
+ #app .catalog-reference-card .catalog-card-actions > .btn {font-size:11px; padding:6px 9px; gap:4px;}
 }
 #mast.mast > .sbar {height:30px; min-height:30px;}
 @media(max-width:1023px){#mast.mast > .sbar {height:32px; min-height:32px;}}
+
+#app .catalog-reference-card .catalog-card-actions {flex-wrap:nowrap;}
+@media(min-width:1360px) and (max-width:1599px){
+ #app .grid > .catalog-reference-card {padding:12px;}
+ #app .catalog-reference-card .catalog-card-actions {gap:4px;}
+ #app .catalog-reference-card .catalog-card-actions > .btn {padding-inline:5px;}
+ #app .catalog-app-details svg {width:10px; height:10px;}
+}

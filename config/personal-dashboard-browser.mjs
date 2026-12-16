@@ -13,7 +13,7 @@ const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--config',
 try{
  for(let i=0;i<100;i++){try{if((await fetch('http://127.0.0.1:5176/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});
- for(const width of [1440,390]){
+ for(const width of [1920,1440,1360,390]){
  const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
  // Fresh root loads and refreshes must match the explicit Explore route.
  let entryGeometry;
@@ -50,28 +50,39 @@ try{
  await page.locator('[data-catalog-section=featured] .card').first().waitFor();
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-card-social').waitFor();
+ assert.ok((await gameCard.locator('h3').boundingBox()).width>40,'Card identity must keep readable space beside its controls');
+ await page.setViewportSize({width,height:600});
  await page.mouse.wheel(0,350);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='hidden');
  assert.equal(await page.locator('body > header').evaluate(el=>getComputedStyle(el).visibility),'hidden');
  assert.equal(await page.locator('body > header').getAttribute('aria-hidden'),'true');
  await page.mouse.wheel(0,-200);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).visibility==='visible');
+ await page.setViewportSize({width,height:1000});
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
 
  assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:36,height:36});
  assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
 
- const launch=gameCard.getByRole('link',{name:'Launch application ↗',exact:true});
- const details=gameCard.getByRole('link',{name:'View App Details',exact:true});
+ const launch=gameCard.getByRole('link',{name:'Launch app ↗',exact:true});
+ const details=gameCard.getByRole('link',{name:'View details',exact:true});
  await launch.waitFor();await details.waitFor();
  assert.equal(await launch.getAttribute('href'),'https://game.example.org');
+ const cardBounds=await gameCard.boundingBox(),launchBounds=await launch.boundingBox();assert.ok(launchBounds.x+launchBounds.width<=cardBounds.x+cardBounds.width-8,'Launch button must remain inside its card');
  assert.equal(await details.getAttribute('href'),'#/app/game-app');
  await page.evaluate(()=>document.fonts.ready);
  const {left,right}=await gameCard.locator('.catalog-card-actions').evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {left:box('.btn.p'),right:box('.catalog-app-details')}});
- assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&left.x<right.x,'Card actions must share a row with equal widths: '+JSON.stringify({width,left,right}));
+ assert.ok(Math.abs(left.y+left.height/2-right.y-right.height/2)<1&&right.x<left.x,'Details link must precede launch button on the same row: '+JSON.stringify({width,left,right}));
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
  assert.equal(await gameCard.locator('.catalog-card-tags').isVisible(),false);
  const like=gameCard.getByRole('button',{name:'Like',exact:true});
+ const save=gameCard.getByRole('button',{name:'Save',exact:true});await save.waitFor();
+ assert.equal(await gameCard.locator('.catalog-card-header .catalog-like').count(),1);
+ assert.equal(await gameCard.locator('.catalog-card-header .catalog-fav-save').count(),1);
+ await save.click();await gameCard.getByRole('button',{name:'Saved',exact:true}).waitFor();
+ await gameCard.getByRole('button',{name:'Saved',exact:true}).click();await save.waitFor();
+ assert.equal(await launch.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(25, 47, 83)');
+
  assert.equal(await gameCard.locator('[data-vote],.catalog-vote-panel').count(),0);
  await like.click();await gameCard.locator('.catalog-like[aria-pressed=true]').waitFor();
  assert.equal(await gameCard.getAttribute('data-vote-up-count'),'1');
