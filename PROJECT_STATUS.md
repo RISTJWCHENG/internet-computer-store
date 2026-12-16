@@ -305,3 +305,5 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Vertical project cards
 
 All public project grids now use a shared vertical card, including Infrastructure, search, shelves and related projects. At 304px width the card is 264px high, with a circular logo and social controls above the title, category, rating, two lines of copy, and stacked 270 × 28px actions. The grid retains five desktop columns. Resource attribution is available from View details.
+
+Published to the frontend canister; certified HTML, JavaScript and CSS responses verified.

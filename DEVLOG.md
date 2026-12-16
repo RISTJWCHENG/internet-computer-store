@@ -370,3 +370,5 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Vertical project cards
 
 Replaced the separate resource card with the shared project renderer. Kept safe origin-based icons, source links on detail pages, keyboard actions and pointer hover. Verified 30 unit tests, production build, Infrastructure browser checks and the four-width dashboard suite. Inspected the production build using the public OpenCloud record: 304 × 264px at the reference width, 8px action gap and working details link. The preview harness passed through original favicon bytes with a test-only request suffix because Playwright aborts /favicon.ico during routing. No backend changes.
+
+Frontend source cc972c2 deployed. Certified v2 checks passed for /, /index.html and both emitted bundles. Temporary upload permissions were revoked and original role lists verified.
