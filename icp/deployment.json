@@ -6,7 +6,7 @@
       "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "1988721696916"
+    "cycles": "1987157755110"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
@@ -18,22 +18,16 @@
     "cycles": "2074306550642"
   },
   "assets": [
-    "/assets/index-CPqJO9DU.css",
-    "/assets/index-DI2JkWgA.js",
+    "/assets/index--NWGf3mF.css",
+    "/assets/index-C9PXVPxm.js",
     "/catalog-16-dots.js",
-    "/catalog-card-pill-detail.js",
-    "/catalog-card-vote-combined.js",
-    "/catalog-clean-card-final.js",
-    "/catalog-expand-cards.js",
     "/catalog-favorites-login-dialog.js",
-    "/catalog-swap-vote-buttons.js",
     "/catalog-ui-v2.js",
-    "/catalog-vote-login-layout.js",
     "/index.html",
     "/projects.json",
     "/site-favicon.png",
     "/site-logo.png",
     "/"
   ],
-  "deployedAt": "2026-12-16T00:45:14.803Z"
+  "deployedAt": "2026-12-16T01:54:17.830Z"
 }

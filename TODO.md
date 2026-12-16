@@ -76,3 +76,12 @@
 ## 2026-12-16 — Simplified project cards
 
 Project cards now use circular icons, two equal launch/detail actions and a Like / Save footer. Removed the vote summary, percentage bar and downvote/upvote controls and six obsolete card enhancement scripts. Likes reuse the existing positive preference storage (1 / 0), preserving canister compatibility and historical user data; negative preferences are not displayed or included in featured ranking. About now describes Likes 50% / Saves 50%. Local tests: 30 passed; ICP frontend build passed. Browser verification pending.
+
+The public navigation now hides the complete header, including the account/launcher actions and background, while scrolling down. It reveals on upward scroll, returning to the top, keyboard navigation or route changes. Hidden header controls are inert and excluded from accessibility navigation.
+
+The 15-dot brand mark now uses a uniform blue (#2864cf) at rest and a clearly brighter cyan-blue sequential highlight with stronger glow and a small scale increase. Reduced-motion users retain a static blue mark; wordmark color and size do not animate.
+
+Quick Explore now uses a soft blue search pill. The resting border is transparent; hover and keyboard focus reveal a subtle boundary. Dark mode retains the same border behavior.
+Browser verification run 49696290533 passed desktop/mobile personal-account, card interaction, navigation and infrastructure checks. The final search color refinement is undergoing the same checks.
+
+Final browser verification: GitHub Actions run 49696518802 passed all 30 unit/model checks, production build and desktop/mobile personal-account/card/navigation/infrastructure browser checks. Deployed the frontend to 6iwiq-eyaaa-aaaaf-qhb4a-cai; certified v2 root, index, CSS and JavaScript checks passed. Temporary Prepare/Commit upload permissions were revoked and original lists restored. Backend and user data were preserved.
