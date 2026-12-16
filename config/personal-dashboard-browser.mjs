@@ -83,7 +83,7 @@ try{
  assert.equal(await gameCard.locator('.catalog-card-header .catalog-fav-save').count(),1);
  await save.click();await gameCard.getByRole('button',{name:'Saved',exact:true}).waitFor();
  await gameCard.getByRole('button',{name:'Saved',exact:true}).click();await save.waitFor();
- assert.equal(await launch.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(27, 49, 93)');
+ assert.equal(await launch.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(230, 236, 250)');
  if(process.env.CAPTURE_CARD)await gameCard.screenshot({path:resolve(repo,'.icp-build/card-reference-'+width+'.png')});
 
  assert.equal(await gameCard.locator('[data-vote],.catalog-vote-panel').count(),0);
