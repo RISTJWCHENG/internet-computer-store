@@ -217,3 +217,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Public page titles
 
 - [x] Align the four page headings and their browser tab titles, retaining concise navigation labels.
+
+## 2026-12-16 — Navigation and resource toolbar
+
+- [x] Match the Infrastructure reference, add Data and Cloud to the editor, and simplify the top navigation.

@@ -323,3 +323,7 @@ Infrastructure now offers All resources, Network & Data, Developer Tools and App
 ## 2026-12-16 — Public page titles
 
 SNS, Community Apps and Websites use the Explore the Internet Computer naming pattern. Submit Project uses the full Internet Computer Ecosystem name.
+
+## 2026-12-16 — Navigation and resource toolbar
+
+Public navigation now reads All Apps, Infrastructure, SNS Apps, Community Apps, Websites and Submit App. About remains in the sidebar. Infrastructure uses a compact heading, six filter pills, a right-aligned search field and a live count below.

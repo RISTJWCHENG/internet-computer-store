@@ -33,11 +33,11 @@ try{
   assert.equal(await page.locator('.navrow a[href="#/explore"]').getAttribute('aria-current'),'page');
  }
  await page.locator('.navrow').getByRole('link',{name:'Infrastructure',exact:true}).click();
- const infraTitle=page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true});
+ const infraTitle=page.getByRole('heading',{name:'Infrastructure',exact:true});
  await infraTitle.waitFor();
  const infraBox=await infraTitle.boundingBox();
  assert.deepEqual({top:infraBox.y,left:infraBox.x},entryGeometry,'Infrastructure should align with Explore');
- assert.equal(await page.locator('.infra-description').innerText(),"Essential links to the Internet Computer's network, tools, and services.");
+ assert.equal(await page.locator('.infra-description').innerText(),"Explore the network, tools and services powering the Internet Computer.");
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
  assert.equal(await page.locator('.personal-stats article').first().locator('strong').textContent(),'1');
  const defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
@@ -54,7 +54,7 @@ try{
  await page.getByRole('heading',{name:'A directory built for discovery',exact:true}).waitFor();
  await page.getByRole('heading',{name:'How Featured Projects are ranked',exact:true}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'About should not overflow');
- await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+ await page.locator('.navrow').getByRole('link',{name:'All Apps',exact:true}).click();
  await page.locator('[data-catalog-section=featured] .card').first().waitFor();
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-card-social').waitFor();
@@ -133,23 +133,23 @@ try{
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#mast .navrow')).transform==='none');
  if(width>=1024){const delta=await page.evaluate(()=>{const center=s=>{const r=document.querySelector(s).getBoundingClientRect();return r.y+r.height/2;};return center('#mast .catalog-store-title')-center('#mast .navrow a');});assert.ok(Math.abs(delta)<1,'Public header centers differ');}
- assert.deepEqual(await page.locator('.navrow a').allTextContents(),['Explore','Infrastructure','SNS','Community Apps','Websites','Submit Project','About']);
+ assert.deepEqual(await page.locator('.navrow a').allTextContents(),['All Apps','Infrastructure','SNS Apps','Community Apps','Websites','Submit App']);
  assert.deepEqual(await page.locator('.chips').getByRole('link').allTextContents(),['All','Games','Social','Productivity','Finance','NFTs','Other']);
  assert.deepEqual((await page.locator('[data-catalog-section] h2').allTextContents()).slice(0,2),['Featured Projects','Newly Indexed']);assert.equal(await page.locator('.chips').getByRole('link',{name:'Websites',exact:true}).count(),0);
  const featured=page.locator('[data-catalog-section="featured"] .grid h3');
  await featured.first().waitFor();assert.deepEqual(await featured.allTextContents(),['Game App','Personal Site']);
- const about=page.locator('.navrow').getByRole('link',{name:'About',exact:true});
+ const about=sidebarAbout;
  await about.click();await page.getByRole('heading',{name:'How Featured Projects are ranked'}).waitFor();
  assert.equal(await about.getAttribute('aria-current'),'page');
  assert.deepEqual(await page.locator('.featured-weights li').allTextContents(),['Likes 50%','Saves 50%']);
  assert.match(await page.locator('.featured-weights-chart').evaluate(el=>getComputedStyle(el).backgroundImage),/conic-gradient/);
- await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+ await page.locator('.navrow').getByRole('link',{name:'All Apps',exact:true}).click();
  const viewed=page.locator('[data-catalog-section="viewed"]');
  assert.equal(await viewed.count(),0);
  for(const id of ['personal-site','game-app','personal-site']){
   await page.locator(`[data-catalog-section="featured"] [data-project-id="${id}"] .catalog-app-details`).click();
   await page.locator('#app h1').filter({hasText:id==='game-app'?'Game App':'Personal Site'}).waitFor();
-  await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+  await page.locator('.navrow').getByRole('link',{name:'All Apps',exact:true}).click();
  }
  await viewed.getByRole('heading',{name:'Recently Viewed',exact:true}).waitFor();
  assert.deepEqual(await viewed.locator('h3').allTextContents(),['Personal Site','Game App']);
@@ -178,10 +178,10 @@ try{
  await page.waitForURL('**/#/search?q=Game');
  await page.getByRole('heading',{name:'Search',exact:true}).waitFor();
 
- await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).click();await page.getByRole('heading',{name:'Explore the Internet Computer Websites',exact:true}).waitFor();await page.locator('#app .grid h3').filter({hasText:'Personal Site'}).waitFor();assert.deepEqual(await page.locator('#app .grid h3').allTextContents(),['Personal Site']);assert.equal(await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).getAttribute('aria-current'),'page');assert.equal(await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).getAttribute('aria-current'),null);
+ await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).click();await page.getByRole('heading',{name:'Explore the Internet Computer Websites',exact:true}).waitFor();await page.locator('#app .grid h3').filter({hasText:'Personal Site'}).waitFor();assert.deepEqual(await page.locator('#app .grid h3').allTextContents(),['Personal Site']);assert.equal(await page.locator('.navrow').getByRole('link',{name:'Websites',exact:true}).getAttribute('aria-current'),'page');assert.equal(await page.locator('.navrow').getByRole('link',{name:'All Apps',exact:true}).getAttribute('aria-current'),null);
  await page.evaluate(()=>{window.__testCatalog=[];dispatchEvent(new Event('catalog:projects-updated'));});await page.getByRole('heading',{name:'No websites listed yet',exact:true}).waitFor();
  await page.evaluate(()=>{window.__testCatalog=Array.from({length:11},(_,i)=>({id:'pagination-'+i,slug:'pagination-'+i,name:'Pagination App '+i,description:'A test application',categories:['Games'],websiteUrl:'https://example.org',source:'community',status:'published',tags:[],updatedAt:'2026-11-01T12:00:00Z'}));dispatchEvent(new Event('catalog:projects-updated'));});
- await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+ await page.locator('.navrow').getByRole('link',{name:'All Apps',exact:true}).click();
  const recent=page.locator('[data-catalog-section="recent"]');
  const pageInput=recent.getByRole('spinbutton',{name:'Page number'});
  await pageInput.waitFor();

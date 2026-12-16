@@ -18,10 +18,10 @@ test('resource search and type filters use names, descriptions and hostnames',()
  const records=[resource(),resource({name:'SDK Guide',desc:'Build applications',url:'https://docs.example.org',resourceType:'developer'})];
  assert.equal(filterResources(records,'network statistics','network').length,1);assert.equal(filterResources(records,'docs','all')[0].name,'SDK Guide');assert.equal(filterResources(records,'network','developer').length,0);
 });
-test('public service group includes wallets, platforms and uncategorized resources without changing their tags',()=>{
- const records=['network','developer','identity','services','other'].map(resourceType=>resource({name:resourceType,resourceType}));
- assert.deepEqual(filterResources(records,'','services').map(p=>p.resourceType),['identity','other','services']);
- assert.equal(filterResources(records,'','all').length,5);
+test('Data and Cloud can be saved separately while legacy records remain visible under All',()=>{
+ const records=['network','data','cloud','services','other'].map(id=>resource({name:id,resourceType:resourceTypeForTags(withResourceType([],id))}));
+ for(const id of ['network','data','cloud'])assert.deepEqual(filterResources(records,'',id).map(p=>p.name),[id]);
+ assert.equal(filterResources(records).length,5);
 });
 test('resource renderer escapes untrusted metadata and offers safe direct website links',()=>{
  const html=renderInfrastructure([resource({name:'<script>alert(1)</script>',evidenceUrl:'javascript:alert(1)',logoUrl:'javascript:alert(1)'})]);
@@ -35,7 +35,7 @@ test('resource cards expose a readable classification instead of reserved metada
  const html=renderInfrastructure([resource()]);
  assert.ok(html.includes('>Infrastructure</span>'));assert.ok(!html.includes('#resource-type:'));
  const details=resourceDetails(resource());
- assert.ok(details.includes('Network &amp; data'));assert.ok(details.includes('Protocol service'));
+ assert.ok(details.includes('<dd>Network</dd>'));assert.ok(details.includes('Protocol service'));
  assert.ok(details.includes('href="https://source.example.org/"'));
  assert.ok(!resourceDetails(resource({evidenceUrl:'javascript:alert(1)'})).includes('javascript:'));
 });

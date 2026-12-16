@@ -6,7 +6,6 @@ const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 2
  arrow:'<path d="M7 17 17 7M7 7h10v10"/>',
  network:'<rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M12 9v3M6.5 15v-3h11v3"/>',
 }[name]||''}</svg>`;
-export const infrastructureTitle='Explore the Internet Computer Infrastructure';
 const relationshipLabels={protocol:'Protocol service',dfinity:'DFINITY related',ecosystem:'Ecosystem resource',unverified:'Curated link'};
 export function resourceDetails(p){
  if(!p.cats.includes('Infrastructure'))return '';
@@ -30,22 +29,17 @@ export function renderInfrastructure(records,state='ready'){
  const shown=filterResources(records);
  return `<div class="page catalog-explore-sections infra-page" id="infrastructure-directory">
   <section>
-   <h2>${infrastructureTitle}</h2>
-   <p class="mute infra-description">Essential links to the Internet Computer's network, tools, and services.</p>
+   <h2>Infrastructure</h2>
+   <p class="mute infra-description">Explore the network, tools and services powering the Internet Computer.</p>
    <div class="infra-toolbar">
-    <label class="sbar infra-search">${icon('search',16)}
-     <input type="search" id="infra-search" aria-label="Search infrastructure resources" placeholder="Search resources…" autocomplete="off" ${state!=='ready'?'disabled':''}>
-    </label>
     <div class="chips infra-groups" role="group" aria-label="Resource categories">
      ${RESOURCE_GROUPS.map(({id,label})=>`<button type="button" class="btn${id==='all'?' on':''}" data-infra-group="${id}" aria-pressed="${id==='all'}" ${state!=='ready'?'disabled':''}>${esc(label)}</button>`).join('')}
     </div>
+    <label class="sbar infra-search">${icon('search',16)}
+     <input type="search" id="infra-search" aria-label="Search infrastructure resources" placeholder="Search resources…" autocomplete="off" ${state!=='ready'?'disabled':''}>
+    </label>
    </div>
-  </section>
-  <section class="catalog-section">
-   <div class="catalog-section-heading">
-    <h2>Resource Directory</h2>
-    <span class="mute" id="infra-count" role="status">${state==='ready'?countLabel(shown.length):'—'}</span>
-   </div>
+   <p id="infra-count" role="status">${state==='ready'?countLabel(shown.length):'—'}</p>
    <div id="infra-results" aria-busy="${state==='loading'}">${results(shown,state,shown.length>0)}</div>
   </section>
  </div>`;

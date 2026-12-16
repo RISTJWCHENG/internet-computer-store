@@ -396,3 +396,7 @@ Published dc6b831 to the existing frontend. Verified certified HTML, stylesheet 
 Updated public headings, synchronized tab labels and adjusted the Websites browser assertion. Production build and personal browser regression suite passed. Verified all four headings, tab titles and horizontal fit at widths 1920, 1440, 1360 and 390.
 
 Published 71b2661 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-16 — Navigation and resource toolbar
+
+Added distinct Network, Data, Dev Tools, Cloud and Identity & Security filters plus All. Existing resource tags remain intact. Passed 31 unit tests, Infrastructure and personal browser suites and production build. Verified with the live catalog at 1440, 1024, 390 and 320px, including the empty-category reset.
