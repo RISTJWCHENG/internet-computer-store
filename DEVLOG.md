@@ -345,3 +345,8 @@ Deployed the compact reference-card layout and circular app logos to the existin
 Applied the latest supplied filter specification: default #F1F2F4 background / #68717E text, hover #E0EBFC / #3565AC, selected #3565AC / #FFFFFF. Preserved the existing low-height pill geometry, visually borderless surfaces and no shadows. Shared category/resource tokens keep both filter groups aligned; selected hover remains selected. Dark mode uses adapted rest/hover colors with the same solid-blue/white selected state. Gentle color/background transitions respect reduced-motion preferences. Validation: four-width personal browser checks, Infrastructure filtering/responsive/administrator flows and production frontend build passed. No backend/data changes.
 
 Deployed the three-state Soft Blue Pills specification to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload permissions were revoked and original role lists verified restored. Backend and user data were unchanged.
+
+
+## 2026-12-16 — Medium black brand wordmark
+
+Set the shared store wordmark and its link to Medium 500, using pure black in light mode with the existing readable light text in dark mode. Preserved font family, desktop/mobile sizes, single-line layout, SVG geometry and sequential dot-color animation across public and workspace routes. Validation: four-width personal browser and in-place administrator-mode checks passed; production build passed. A production-preview inspection confirmed computed weight 500, rgb(0,0,0), nowrap, 20px desktop / 18px phone text, 34px / 30px mark widths, 15 SVG dots and the unchanged catalog-brand-dot-glow animation. No backend/data changes.

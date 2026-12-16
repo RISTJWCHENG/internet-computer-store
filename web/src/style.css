@@ -1499,16 +1499,18 @@ html[data-theme="dark"] .featured-rules { --featured-upvotes: #46d4ab; --feature
   #mast.mast > .quick-explore-matches { position: fixed; top: 171px; left: 24px; z-index: 109; }
 }
 
-/* Shared brand sizing keeps navigation changes from resizing the wordmark. */
+/* Shared brand typography stays consistent across navigation and workspaces. */
 body #mast.mast > h1.catalog-store-title,
 body.admin-mode #mast.mast > h1.catalog-store-title {
   --brand-mark-size: 30px;
   font-size: 18px !important;
+  font-weight: 500 !important;
   line-height: 1.25 !important;
   animation: none !important;
-  color: var(--ink);
+  color: #000;
 }
-body #mast.mast > h1.catalog-store-title a { color: inherit !important; }
+body #mast.mast > h1.catalog-store-title a { color: inherit !important; font-weight: inherit !important; }
+html[data-theme="dark"] body #mast.mast > h1.catalog-store-title { color: #e3eaf4; }
 body #mast.mast > h1.catalog-store-title > .catalog-brand-mark,
 body.admin-mode #mast.mast > h1.catalog-store-title > .catalog-brand-mark {
   width: var(--brand-mark-size) !important;
