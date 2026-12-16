@@ -376,3 +376,5 @@ Frontend source cc972c2 deployed. Certified v2 checks passed for /, /index.html 
 ## 2026-12-16 — Card action arrows
 
 Used 10px, current-color SVG icons with rounded strokes. Production build and four-width personal browser checks passed. The OpenCloud preview confirmed stacked 270 × 28px buttons at 304px card width, an 8px gap and a working details route.
+
+Published 0a46187 to the existing frontend. Verified certified HTML and both bundles, then verified restoration of the original upload permissions.
