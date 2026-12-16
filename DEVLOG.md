@@ -382,3 +382,5 @@ Published 0a46187 to the existing frontend. Verified certified HTML and both bun
 ## 2026-12-16 — Infrastructure directory layout
 
 Applied the title Explore the Internet Computer Infrastructure to the page and browser tab. Removed public type controls, extra labels and divider; preserved administrator resource types and detail metadata. Verified heading alignment at 1920, 1440, 1360 and 390px. All 30 unit tests, both browser suites and the production build passed.
+
+Published 8e69565 to the existing frontend. Verified the certified HTML, stylesheet and script, then verified restoration of the original upload permissions.
