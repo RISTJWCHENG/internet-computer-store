@@ -1627,3 +1627,21 @@ html[data-theme="dark"] #app .catalog-reference-card {background: #182332;}
 html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions > .btn.p {background: #30304a; color: #c5bfff; border-color: #4a466b;}
 html[data-theme="dark"] #app .catalog-like {color: #dce3ed;}
 html[data-theme="dark"] #app .catalog-like[aria-pressed="true"] {color: #f394b6;}
+
+/* A quiet blue search pill; its boundary appears only during interaction. */
+#mast.mast > .sbar {
+  background: #eaf1fc !important;
+  border: 1px solid transparent !important;
+  box-shadow: none;
+}
+#mast.mast > .sbar > svg {color: #3974c5;}
+#mast.mast > .sbar input {color: #254568;}
+#mast.mast > .sbar input::placeholder {color: #5c7595;}
+#mast.mast > .sbar:hover {border-color: #c9d9f1 !important; background: #e4edfc !important;}
+#mast.mast > .sbar:focus-within {border-color: #8eafe0 !important; background: #f0f5ff !important; box-shadow: 0 0 0 3px #487ac414;}
+html[data-theme="dark"] #mast.mast > .sbar {background: #223249 !important; border-color: transparent !important;}
+html[data-theme="dark"] #mast.mast > .sbar > svg {color: #8ab8f5;}
+html[data-theme="dark"] #mast.mast > .sbar input {color: #dce8f8;}
+html[data-theme="dark"] #mast.mast > .sbar input::placeholder {color: #9db2cf;}
+html[data-theme="dark"] #mast.mast > .sbar:hover {border-color: #455f83 !important; background: #263a55 !important;}
+html[data-theme="dark"] #mast.mast > .sbar:focus-within {border-color: #789bd0 !important; box-shadow: 0 0 0 3px #8ab8f514;}
