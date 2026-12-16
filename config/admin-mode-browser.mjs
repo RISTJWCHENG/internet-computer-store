@@ -16,7 +16,7 @@ try{
   assert.equal(await page.locator('#auth').isVisible(),true);assert.equal(await page.locator('.account-apps-btn').isVisible(),false);assert.equal(await page.locator('.admin-header-breadcrumb').isVisible(),true);
   assert.equal(await page.locator('#mast .navrow').isVisible(),false);
   assert.equal(await page.locator('#mast .sbar').isVisible(),false);
-  assert.equal(await page.locator('footer').isVisible(),false);
+  assert.equal(await page.locator('.catalog-sidebar-about').isVisible(),false);
   assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::before').content),'none');
   assert.equal(await page.locator('body>header').evaluate(el=>getComputedStyle(el).borderBottomWidth),'0px');
   assert.ok(await page.locator('#app').evaluate(el=>el.getBoundingClientRect().width>innerWidth-50));
@@ -25,7 +25,7 @@ try{
   await page.locator('#mast .catalog-store-title a').click();
   await page.waitForFunction(()=>!document.body.classList.contains('admin-mode'));
   assert.equal(await page.locator('#mast .navrow').isVisible(),true);assert.equal(await page.locator('.account-apps-btn').isVisible(),true);assert.equal(await page.locator('.admin-header-breadcrumb').isVisible(),false);
-  assert.equal(await page.locator('footer').isVisible(),true);
+  assert.equal(await page.locator('.catalog-sidebar-about').isVisible(),true);
   assert.equal(await page.evaluate(()=>window.__modeDocument),'retained');
   await context.close();
  }

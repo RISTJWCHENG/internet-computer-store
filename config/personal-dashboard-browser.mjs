@@ -38,12 +38,16 @@ try{
  assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize),brandSize);
  assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).animationName),'none');
  if(width>=1024)assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el,'::after').backgroundColor),'rgb(245, 246, 248)');
- const footer=page.locator('footer');
- assert.deepEqual(await footer.getByRole('navigation',{name:'Discover',exact:true}).getByRole('link').allTextContents(),['Explore','Infrastructure','SNS','Community Apps','Websites']);
- assert.deepEqual(await footer.getByRole('navigation',{name:'Store',exact:true}).getByRole('link').allTextContents(),['About','Submit Project']);
- assert.equal(await footer.getByRole('link',{name:'Internet Computer Store',exact:true}).count(),1);
- assert.equal(await footer.locator('#footer-year').textContent(),String(new Date().getFullYear()));
- assert.ok(await footer.evaluate(el=>el.scrollWidth<=el.clientWidth),'Footer should not overflow');
+ assert.equal(await page.locator('body > footer').count(),0);
+ const sidebarAbout=page.getByRole('link',{name:'About this Store',exact:true});
+ await sidebarAbout.waitFor();
+ if(width>=1024){const rect=await sidebarAbout.boundingBox();assert.ok(Math.abs(rect.y+rect.height-976)<1);assert.ok(rect.x+rect.width<=308);}
+ await sidebarAbout.click();await page.getByRole('heading',{name:'About Internet Computer Store',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'A directory built for discovery',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'How Featured Projects are ranked',exact:true}).waitFor();
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'About should not overflow');
+ await page.locator('.navrow').getByRole('link',{name:'Explore',exact:true}).click();
+ await page.locator('[data-catalog-section=featured] .card').first().waitFor();
  const gameCard=page.locator('[data-catalog-section=featured] .card').filter({hasText:'Game App'});
  await gameCard.locator('.catalog-card-social').waitFor();
  await page.mouse.wheel(0,350);

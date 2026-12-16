@@ -15,7 +15,7 @@ body.admin-mode #mast.mast>:not(.catalog-store-title){display:none!important}
 body.admin-mode #mast.mast>.catalog-store-title{position:fixed!important;left:24px!important;top:24px!important;z-index:110;width:auto!important;max-width:calc(100vw - 260px)!important;margin:0!important;font-size:15px!important;line-height:24px!important}
 body.admin-mode #app.wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:calc(100vh - 72px)}
 body.admin-mode #app.wrap>#admin-dashboard{padding:0!important;max-width:none!important;margin:0!important}
-body.admin-mode>footer{display:none!important}
+
 @media(max-width:650px){body.admin-mode>header>.wrap{padding:0 12px;gap:8px}body.admin-mode .admin-header-return{display:none!important}body.admin-mode #auth{margin-left:auto!important}body.admin-mode #mast.mast>.catalog-store-title{left:12px!important;max-width:calc(100vw - 115px)!important;font-size:13px!important}body.admin-mode #app.wrap{padding:0!important}}
 
 /* The management sidebar and content belong to the page, not a floating panel. */

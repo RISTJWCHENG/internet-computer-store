@@ -198,3 +198,8 @@ Final browser verification: GitHub Actions run 49696518802 passed all 30 unit/mo
 Fixed the mismatch between the legacy root homepage renderer and the Explore page container. Empty URLs, #/ and #/home now canonicalize to #/explore with replaceState, preserving query parameters and avoiding an extra browser-history entry. All entry paths use the same content spacing and active Explore navigation state. Desktop (1440px) and mobile (390px) browser regression checks passed for direct root, #/, #/explore and refresh, including equal section geometry; the existing account/card/theme/navigation checks also passed. All 30 unit/model tests passed and the ICP frontend build passed.
 
 Homepage entry fix deployed to the existing frontend canister. Certified v2 root/index/CSS/JavaScript checks passed, and temporary Prepare/Commit permissions were revoked with original lists restored. Backend and user data were unchanged.
+
+
+## 2026-12-16 — Sidebar About entry
+
+Replaced the public content footer with a compact About this Store entry in the lower left sidebar. It uses an information icon, short explanatory text and a chevron, links to the existing same-document About route, stays fixed on desktop and flows naturally on mobile. Management and personal workspace modes hide the public entry. About now explains discovery, account features, ranking and listing limitations and retains a small copyright line. Removed footer markup, unused footer styling and the footer year initializer. Validation: all 30 unit/model tests and the ICP frontend build passed; desktop/mobile personal-account and same-document administrator mode browser checks passed, including entry placement, About navigation, no public footer, responsive overflow and workspace visibility.
