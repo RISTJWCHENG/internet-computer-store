@@ -1,3 +1,10 @@
+type VoteSummary = 
+ record {
+   down: nat;
+   id: text;
+   mine: int;
+   up: nat;
+ };
 type UserData = 
  record {
    favorites: vec Favorite;
@@ -10,13 +17,16 @@ type Store =
        authenticated: bool;
        writesEnabled: bool;
      }) query;
-   delete_imported_projects: (ids: vec text) -> (Result_2);
+   delete_imported_projects: (ids: vec text) -> (Result_4);
    delete_my_data: () -> (Result);
-   get_my_data: () -> (Result_3) query;
+   featured_project_ids: () -> (vec text) query;
+   get_app_ratings: (ids: vec text) -> (Result_7) query;
+   get_app_votes: (ids: vec text) -> (Result_6) query;
+   get_my_data: () -> (Result_5) query;
    health: () -> (text) query;
-   import_projects: (batch: vec Project) -> (Result_2);
+   import_projects: (batch: vec Project) -> (Result_4);
    is_administrator: () -> (bool) query;
-   list_admin_projects: () -> (Result_1) query;
+   list_admin_projects: () -> (Result_3) query;
    save_my_favorites: (favorites: vec Favorite) -> (Result);
    save_my_profile: (profile: Profile) -> (Result);
    save_project: (p: Project) -> (Result);
@@ -26,6 +36,8 @@ type Store =
        records: vec Project;
      }) query;
    set_administrator: (who: principal, enabled: bool) -> (Result);
+   set_app_rating: (id: text, score: nat) -> (Result_2);
+   set_app_vote: (id: text, vote: int) -> (Result_1);
    set_importer: (who: principal, enabled: bool) -> (Result);
    whoami: () -> (principal) query;
  };
@@ -35,25 +47,52 @@ type Source =
    sourceType: text;
    sourceUrl: text;
  };
-type Result_3 = 
+type Result_7 = 
+ variant {
+   err: text;
+   ok: vec RatingSummary;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: vec VoteSummary;
+ };
+type Result_5 = 
  variant {
    err: text;
    ok: UserData;
  };
-type Result_2 = 
+type Result_4 = 
  variant {
    err: text;
    ok: nat;
  };
-type Result_1 = 
+type Result_3 = 
  variant {
    err: text;
    ok: vec Project;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: RatingSummary;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: VoteSummary;
  };
 type Result = 
  variant {
    err: text;
    ok;
+ };
+type RatingSummary = 
+ record {
+   count: nat;
+   id: text;
+   mine: nat;
+   sum: nat;
  };
 type Project = 
  record {

@@ -1686,3 +1686,27 @@ html[data-theme="dark"] .sidebar-about-arrow {stroke:#99b9e8;}
  #app .catalog-reference-card .catalog-card-actions > .btn {padding-inline:5px;}
  #app .catalog-app-details svg {width:10px; height:10px;}
 }
+
+.catalog-card-metadata {display:flex; align-items:center; flex-wrap:wrap; gap:3px; font-size:11px; line-height:1.5; color:var(--mute);}
+#app .catalog-rating {display:inline-flex; align-items:center; gap:3px; padding:2px 0; border:0; background:transparent; color:var(--mute); font:inherit; cursor:pointer; white-space:nowrap;}
+.catalog-rating svg {width:12px; height:12px; fill:none; stroke:#b78935; stroke-width:1.6;}
+.catalog-rating.has-ratings svg {fill:#bf913e;}
+#app .catalog-rating:hover {color:var(--accent);}
+.app-rating-dialog {width:min(380px,calc(100vw - 32px)); padding:26px; border:1px solid var(--line); border-radius:18px; background:var(--bg); color:var(--ink); box-shadow:0 20px 70px #11213d33;}
+.app-rating-dialog::backdrop {background:#0d1a3055;}
+.app-rating-dialog h2 {font-size:20px; margin:0 28px 8px 0;}
+.rating-app-name {font-weight:600; margin-bottom:8px; overflow-wrap:anywhere;}
+.rating-summary,.rating-signin,.rating-note,.rating-message {font-size:12px; line-height:1.6;}
+.app-rating-dialog fieldset {border:0; padding:0; margin:22px 0 12px;}
+.app-rating-dialog legend {font-size:12px; font-weight:600; margin-bottom:10px;}
+.rating-stars {display:flex; gap:5px;}
+.rating-stars label {position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; cursor:pointer;}
+.rating-stars input {position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;}
+.rating-stars svg {width:32px; height:32px; fill:none; stroke:#b78935; stroke-width:1.5; pointer-events:none;}
+.rating-stars .is-filled svg {fill:#d7a544;}
+.rating-stars label:focus-within {outline:2px solid var(--accent); outline-offset:2px;}
+.rating-stars label:hover {background:var(--tint);}
+.rating-dialog-actions {display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin:20px 0 12px;}
+.rating-close {position:absolute; right:14px; top:12px; width:32px; height:32px; border:0; border-radius:8px; color:var(--mute); background:transparent; font-size:24px; cursor:pointer;}
+.rating-message {color:#b43e54;}
+.app-rating-dialog [hidden] {display:none!important;}

@@ -23,6 +23,9 @@ shared persistent actor class Store(initialAdmin : Principal) = this {
   public type UserData = { profile : Profile; favorites : [Favorite] };
   public type Result<T> = { #ok : T; #err : Text };
   public type VoteSummary = { id : Text; up : Nat; down : Nat; mine : Int };
+  public type RatingSummary = { id : Text; sum : Nat; count : Nat; mine : Nat };
+  type Rating = { sum : Nat; count : Nat; raters : Trie.Trie<Principal, Nat> };
+  var ratings : Trie.Trie<Text, Rating> = Trie.empty();
   type Ballot = { up : Nat; down : Nat; voters : Trie.Trie<Principal, Int> };
   var ballots : Trie.Trie<Text, Ballot> = Trie.empty();
   var projects : [Project] = [];
@@ -105,6 +108,34 @@ shared persistent actor class Store(initialAdmin : Principal) = this {
     if(vote < -1 or vote > 1)return #err("Invalid vote");
     if(not published(id))return #err("Application unavailable");
     #ok(replaceVote(id,caller,vote))
+  };
+  func rating(id : Text) : Rating {
+    switch(Trie.get(ratings,appKey(id),Text.equal)){case (?r) r;case null { {sum=0;count=0;raters=Trie.empty()} }}
+  };
+  func stars(r : Rating, who : Principal) : Nat {
+    switch(Trie.get(r.raters,voterKey(who),Principal.equal)){case (?n) n;case null 0}
+  };
+  func ratingSummary(id : Text, who : Principal) : RatingSummary {
+    let r=rating(id);{id;sum=r.sum;count=r.count;mine=stars(r,who)}
+  };
+  func replaceRating(id : Text, who : Principal, next : Nat) : RatingSummary {
+    let r=rating(id);let old=stars(r,who);
+    if(old==next)return {id;sum=r.sum;count=r.count;mine=next};
+    let raters=if(next==0) Trie.remove(r.raters,voterKey(who),Principal.equal).0 else Trie.put(r.raters,voterKey(who),Principal.equal,next).0;
+    let sum=Nat.sub(r.sum,old)+next;
+    let count=Nat.sub(r.count,if(old > 0) 1 else 0)+(if(next > 0) 1 else 0);
+    ratings:=if(count==0) Trie.remove(ratings,appKey(id),Text.equal).0 else Trie.put(ratings,appKey(id),Text.equal,{sum;count;raters}).0;
+    {id;sum;count;mine=next}
+  };
+  public shared query ({caller}) func get_app_ratings(ids : [Text]) : async Result<[RatingSummary]> {
+    if(ids.size() > 30)return #err("Too many applications");
+    #ok(Array.map<Text,RatingSummary>(Array.filter<Text>(ids,published),func(id){ratingSummary(id,caller)}))
+  };
+  public shared ({caller}) func set_app_rating(id : Text, score : Nat) : async Result<RatingSummary> {
+    if(not authenticated(caller))return #err("Sign in required");
+    if(score > 5)return #err("Invalid rating");
+    if(not published(id))return #err("Application unavailable");
+    #ok(replaceRating(id,caller,score))
   };
   public query func featured_project_ids() : async [Text] {
     let listings=Array.filter<Project>(projects,func(p){p.status=="published"});
@@ -222,6 +253,7 @@ shared persistent actor class Store(initialAdmin : Principal) = this {
   public shared ({caller}) func delete_my_data() : async Result<()>  {
     if(not authenticated(caller)) return #err("Sign in required");
     for((id,value) in Trie.iter(ballots)){if(choice(value,caller)!=0)ignore replaceVote(id,caller,0)};
+    for((id,r) in Trie.iter(ratings)){if(stars(r,caller) > 0)ignore replaceRating(id,caller,0)};
     users:=Array.filter<(Principal,UserData)>(users,func(entry){entry.0!=caller});#ok(())
   };
 }

@@ -1,0 +1,44 @@
+name: Verify community ratings
+on:
+  push:
+    branches: [community-star-ratings]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Compile previous backend
+        run: |
+          git show 82762ed63f9f660d0bd66151181093eff332ce97:icp/backend/main.mo > icp/backend/main.mo
+          npm run build:backend
+          cp .icp-build/backend.wasm .icp-build/pre-ratings.wasm
+          cp .icp-build/backend.most .icp-build/pre-ratings.most
+          git checkout HEAD -- icp/backend/main.mo
+      - name: Compile and check stable upgrade
+        run: |
+          npm run build:backend
+          .icp-tools/compiler/moc --stable-compatible .icp-build/pre-ratings.most .icp-build/backend.most
+      - run: npm test
+      - run: npm run test:icp
+        env:
+          PREVIOUS_BACKEND_WASM: .icp-build/pre-ratings.wasm
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:icp
+      - run: node config/personal-dashboard-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-ratings-backend
+          path: |
+            .icp-build/backend.wasm
+            .icp-build/backend.most
+            .icp-build/backend.did

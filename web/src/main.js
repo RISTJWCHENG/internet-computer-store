@@ -1,3 +1,4 @@
+import {initAppRatings} from './app-ratings.js'
 import {initNavigationScroll} from './nav-scroll.js'
 import {initAppLikes} from './app-likes.js'
 import {initAppearance} from './appearance.js'
@@ -9,6 +10,7 @@ import './app.js'
 import { initAuth } from './auth.js'
 initAppearance()
 initAppLikes()
+initAppRatings()
 initAuth()
 
 initNavigationScroll()

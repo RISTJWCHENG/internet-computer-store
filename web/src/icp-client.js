@@ -25,3 +25,6 @@ export async function readAppVotes(ids,principal){const actor=principal?await si
 export async function saveAppVote(id,vote,principal){return unwrap(await (await signedActor(principal)).set_app_vote(id,BigInt(vote)));}
 
 export async function readFeaturedIds(){return (await actorFor()).featured_project_ids();}
+
+export async function readAppRatings(ids,principal){const actor=principal?await signedActor(principal):await actorFor();return unwrap(await actor.get_app_ratings(ids));}
+export async function saveAppRating(id,score,principal){return unwrap(await (await signedActor(principal)).set_app_rating(id,BigInt(score)));}
