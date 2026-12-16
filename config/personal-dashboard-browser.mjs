@@ -63,7 +63,7 @@ try{
  await page.setViewportSize({width,height:1000});
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
 
- assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:36,height:36});
+ assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:width>=1360&&width<1600?32:44,height:width>=1360&&width<1600?32:44});
  assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
 
  const launch=gameCard.getByRole('link',{name:'Launch app ↗',exact:true});
@@ -74,7 +74,7 @@ try{
  assert.equal(await details.getAttribute('href'),'#/app/game-app');
  await page.evaluate(()=>document.fonts.ready);
  const {left,right}=await gameCard.locator('.catalog-card-actions').evaluate(el=>{const box=s=>{const r=el.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}};return {left:box('.btn.p'),right:box('.catalog-app-details')}});
- assert.ok(Math.abs(left.y+left.height/2-right.y-right.height/2)<1&&right.x<left.x,'Details link must precede launch button on the same row: '+JSON.stringify({width,left,right}));
+ assert.ok(Math.abs(left.y-right.y)<1&&Math.abs(left.width-right.width)<1&&right.x<left.x,'Card actions must share a row with equal widths: '+JSON.stringify({width,left,right}));
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
  assert.equal(await gameCard.locator('.catalog-card-tags').isVisible(),false);
  const like=gameCard.getByRole('button',{name:'Like',exact:true});
@@ -83,7 +83,8 @@ try{
  assert.equal(await gameCard.locator('.catalog-card-header .catalog-fav-save').count(),1);
  await save.click();await gameCard.getByRole('button',{name:'Saved',exact:true}).waitFor();
  await gameCard.getByRole('button',{name:'Saved',exact:true}).click();await save.waitFor();
- assert.equal(await launch.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(25, 47, 83)');
+ assert.equal(await launch.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(27, 49, 93)');
+ if(process.env.CAPTURE_CARD)await gameCard.screenshot({path:resolve(repo,'.icp-build/card-reference-'+width+'.png')});
 
  assert.equal(await gameCard.locator('[data-vote],.catalog-vote-panel').count(),0);
  await like.click();await gameCard.locator('.catalog-like[aria-pressed=true]').waitFor();
