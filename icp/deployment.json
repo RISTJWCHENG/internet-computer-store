@@ -6,20 +6,21 @@
       "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "1978336885165"
+    "cycles": "1976941045333"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
-    "moduleHash": "292bec29da446044be16cd47d42550ec13b5ba32d160665f8cd075a745c25c19",
+    "moduleHash": "7b8c9f5ab20fbc5103cc2701777717d0213720a1421ba5eb7973304edeac8a39",
     "controllers": [
-      "35w5h-sdkk3-c4ngn-skhml-bg3uq-w54ch-dpgmo-6dxaq-eb5zi-b2iw6-cae",
-      "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
+      "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe",
+      "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae"
     ],
-    "cycles": "2074306550642"
+    "catalogCount": "33",
+    "upgradedAt": "2026-12-16T15:22:59.221Z"
   },
   "assets": [
-    "/assets/index-CoJCvQU4.css",
-    "/assets/index-Dk15zvQB.js",
+    "/assets/index-CsNiLNPA.js",
+    "/assets/index-nMV4VCpR.css",
     "/catalog-16-dots.js",
     "/catalog-favorites-login-dialog.js",
     "/catalog-ui-v2.js",
@@ -29,5 +30,5 @@
     "/site-logo.png",
     "/"
   ],
-  "deployedAt": "2026-12-16T15:10:29.975Z"
+  "deployedAt": "2026-12-16T15:24:54.147Z"
 }
