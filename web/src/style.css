@@ -1595,7 +1595,7 @@ body.catalog-nav-hidden:not(.admin-mode) #mast.mast > .navrow {
 @media (prefers-reduced-motion: reduce) { body > header.glass, #mast.mast > .navrow { transition: none; } }
 
 /* Shared app card: identity and social actions above a simple launch row. */
-#app .grid > .catalog-reference-card {height:auto; min-height:164px; max-height:none; padding:12px; border-radius:20px; gap:8px; background:var(--bg); border-color:#e6e8ed; box-shadow:0 2px 8px #182c4a09; overflow:hidden;}
+#app .grid > .catalog-reference-card {height:auto; min-height:164px; max-height:none; padding:12px; border-radius:20px; gap:8px; background:var(--bg); border-color:#e6e8ed; box-shadow:0 2px 8px #182c4a09; overflow:hidden; transition:border-color .18s,box-shadow .18s,transform .18s;}
 #app .catalog-card-header {display:flex; align-items:center; gap:8px; min-width:0;}
 #app .catalog-card-identity {flex:1; min-width:0;}
 #app .catalog-reference-card .logo {border-radius:50%; overflow:hidden; flex-shrink:0;}
@@ -1738,4 +1738,14 @@ html[data-theme="dark"] #app .catalog-reference-card .catalog-card-actions {
  --card-details-hover-bg:#2c4363; --card-details-hover-text:#bed5ff;
  --card-details-pressed-bg:#37567b; --card-details-pressed-text:#d7e5ff;
  --card-launch-bg:#253e60; --card-launch-text:#bed5ff;
+}
+
+/* Match the Infrastructure card lift without changing the grid footprint. */
+@media(hover:hover) and (pointer:fine){
+ #app .grid > .catalog-reference-card:hover {border-color:#bdcdeb;box-shadow:0 7px 24px #233f6d0a;transform:translateY(-2px)}
+ html[data-theme="dark"] #app .grid > .catalog-reference-card:hover {border-color:#496b9d;box-shadow:0 7px 24px #00000033}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .grid > .catalog-reference-card {transition:none}
+ #app .grid > .catalog-reference-card:hover {transform:none}
 }

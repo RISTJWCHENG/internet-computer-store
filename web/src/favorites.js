@@ -73,7 +73,7 @@ export function initFavorites(getPrincipal) {
   dashboardReader=()=>({items:read(),state:!getUser()?'idle':usingIcp?(remoteOwner===getUser()?remoteState:'loading'):'ready'});
   dashboardRefresh=hydrateFavorites;
   dashboardRemove=async href=>{if(!getUser()||(usingIcp&&(remoteState!=='ready'||remoteOwner!==getUser())))return false;const ok=await write(read().filter(item=>item.href!==href));if(ok){syncButtons();if(!panel.hidden)renderPanel();}return ok;};
-  const bookmarkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.5h9.6c.8 0 1.4.6 1.4 1.4v15c0 .4-.5.7-.8.4L12 16.8l-5.4 3.5c-.3.3-.8 0-.8-.4v-15c0-.8.6-1.4 1.4-1.4Z"/></svg>';
+  const bookmarkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 3.5h16.6c.8 0 1.4.6 1.4 1.4v15c0 .4-.5.7-.8.4L12 16.8l-8.9 3.5c-.3.3-.8 0-.8-.4v-15c0-.8.6-1.4 1.4-1.4Z"/></svg>';
   function appData(card) {
     const href = card.querySelector('a[href*="#/app/"]')?.getAttribute('href');
     const name = card.querySelector('h3')?.textContent?.trim();
