@@ -250,3 +250,5 @@ Deployed the DAOs chip removal and filter palette refinement to the existing fro
 ## 2026-12-16 — Brand-aligned filter state colors
 
 Unified category and resource-filter colors through shared CSS variables. Light states are #F3F4F6 / #667085 at rest, #E9EEF6 / #46566F on hover, and #E7EFFF / #245BC1 selected. Selected hover retains its selected surface; borders stay transparent. Added matching dark-theme tokens, a brand-blue keyboard focus ring and restrained color transitions that respect reduced-motion preferences. Removed the old dark filter override so both components use the same palette without drift. Validation: four-width personal browser checks and Infrastructure browser filtering/responsive/administrator flows passed; production frontend build passed. Category labels, data and backend are unchanged.
+
+Deployed the shared brand filter palette to the existing frontend canister. Certified v2 root/index/JS/CSS checks passed. Temporary upload permissions were revoked and original role lists verified restored. Backend, ratings and project/user data were unchanged.
