@@ -33,7 +33,7 @@ try{
   assert.equal(await page.locator('.navrow a[href="#/explore"]').getAttribute('aria-current'),'page');
  }
  await page.locator('.navrow').getByRole('link',{name:'Infrastructure',exact:true}).click();
- const infraTitle=page.getByRole('heading',{name:'Infrastructure',exact:true});
+ const infraTitle=page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true});
  await infraTitle.waitFor();
  const infraBox=await infraTitle.boundingBox();
  assert.deepEqual({top:infraBox.y,left:infraBox.x},entryGeometry,'Infrastructure should align with Explore');
@@ -69,7 +69,7 @@ try{
  await page.setViewportSize({width,height:1000});
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
 
- assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),{width:44,height:44});
+ assert.deepEqual(await gameCard.locator('.logo').evaluate(el=>({width:el.offsetWidth,height:el.offsetHeight})),{width:44,height:44});
  assert.equal(await page.locator('#mast .catalog-brand-mark circle').count(),15);
 
  const launch=gameCard.getByRole('link',{name:'Launch app ↗',exact:true});

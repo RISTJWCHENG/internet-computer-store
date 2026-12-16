@@ -221,3 +221,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Navigation and resource toolbar
 
 - [x] Match the Infrastructure reference, add Data and Cloud to the editor, and simplify the top navigation.
+
+## 2026-12-16 — Infrastructure heading and search alignment
+
+- [x] Align the Infrastructure page heading and keep resource search near the filters.

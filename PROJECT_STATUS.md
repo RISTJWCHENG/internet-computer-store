@@ -327,3 +327,7 @@ SNS, Community Apps and Websites use the Explore the Internet Computer naming pa
 ## 2026-12-16 — Navigation and resource toolbar
 
 Public navigation now reads All Apps, Infrastructure, SNS Apps, Community Apps, Websites and Submit App. About remains in the sidebar. Infrastructure uses a compact heading, six filter pills, a right-aligned search field and a live count below.
+
+## 2026-12-16 — Infrastructure heading and search alignment
+
+The Infrastructure heading follows the Explore naming and typography. Search now sits next to the category pills and wraps below them on narrow screens.

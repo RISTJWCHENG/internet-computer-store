@@ -29,7 +29,7 @@ export function renderInfrastructure(records,state='ready'){
  const shown=filterResources(records);
  return `<div class="page catalog-explore-sections infra-page" id="infrastructure-directory">
   <section>
-   <h2>Infrastructure</h2>
+   <h2>Explore the Internet Computer Infrastructure</h2>
    <p class="mute infra-description">Explore the network, tools and services powering the Internet Computer.</p>
    <div class="infra-toolbar">
     <div class="chips infra-groups" role="group" aria-label="Resource categories">

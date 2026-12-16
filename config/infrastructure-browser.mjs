@@ -20,7 +20,7 @@ try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.route('**/favicon.ico',route=>route.abort());
-  await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Infrastructure'}).waitFor();
+  await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true}).waitFor();
   assert.equal(await page.locator('.catalog-project-card').count(),5);assert.equal(await page.locator('.catalog-vote').count(),0);
   await page.waitForFunction(()=>document.querySelectorAll('.catalog-project-logo').length===0);
   assert.equal(await page.locator('.catalog-logo-initial').count(),5);
