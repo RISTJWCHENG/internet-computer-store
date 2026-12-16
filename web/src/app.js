@@ -191,8 +191,6 @@ if(personal)mountPersonalDashboard();
 if(seg==='admin') { const target=document.getElementById('admin-dashboard'); void getAdministratorAccess().then(access=>startAdminDashboard(target,access,{initialPanel:q.tab==='editor'?'editor':'overview'})).catch(()=>{if(target?.isConnected)target.textContent='Administrator access is unavailable.'}); }
 if(seg==='explore'&&q.cat==='Infrastructure'&&!q.source){
  const directory=app.querySelector('#infrastructure-directory');mountInfrastructure(directory,P,catalogState);
- const add=directory?.querySelector('#infra-admin-add');
- void getAdministratorAccess().then(access=>{if(add?.isConnected&&access?.transport==='icp')add.hidden=false;}).catch(()=>{});
 }
 if(seg==='search') void remoteSearch(q,location.hash);
 if(seg==='games') void remoteGames(location.hash);
@@ -278,7 +276,7 @@ const r=document.getElementById('res');if(Object.keys(x).length){r.hidden=true;r
 r.hidden=false;r.textContent='Submission is not connected yet. Nothing was saved. Please do not assume your project was submitted.'}});
 addEventListener('hashchange',route);
 addEventListener('catalog:profile-loaded',()=>{if(/^#\/(profile|dashboard)(?:[/?]|$)/.test(location.hash))route();});
-addEventListener('catalog:auth-changed', () => { if (location.hash.startsWith('#/profile') || location.hash.startsWith('#/dashboard') || location.hash.startsWith('#/admin') || location.hash.includes('cat=Infrastructure')) route() });
+addEventListener('catalog:auth-changed', () => { if (location.hash.startsWith('#/profile') || location.hash.startsWith('#/dashboard') || location.hash.startsWith('#/admin')) route() });
 addEventListener('catalog:favorites-updated',()=>{if(location.hash.startsWith('#/dashboard')&&!location.hash.includes('tab=profile'))route();});
 initProfile();
 async function remoteGames(startedHash) {

@@ -209,3 +209,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Infrastructure directory layout
 
 - [x] Align Infrastructure with Explore, remove public resource type chips and verify search, clear and count updates.
+
+## 2026-12-16 — Infrastructure categories
+
+- [x] Add broad Infrastructure categories, combine them with keyword search, and remove the public editor shortcut.

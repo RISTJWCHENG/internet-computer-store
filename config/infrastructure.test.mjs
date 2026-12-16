@@ -18,12 +18,17 @@ test('resource search and type filters use names, descriptions and hostnames',()
  const records=[resource(),resource({name:'SDK Guide',desc:'Build applications',url:'https://docs.example.org',resourceType:'developer'})];
  assert.equal(filterResources(records,'network statistics','network').length,1);assert.equal(filterResources(records,'docs','all')[0].name,'SDK Guide');assert.equal(filterResources(records,'network','developer').length,0);
 });
+test('public service group includes wallets, platforms and uncategorized resources without changing their tags',()=>{
+ const records=['network','developer','identity','services','other'].map(resourceType=>resource({name:resourceType,resourceType}));
+ assert.deepEqual(filterResources(records,'','services').map(p=>p.resourceType),['identity','other','services']);
+ assert.equal(filterResources(records,'','all').length,5);
+});
 test('resource renderer escapes untrusted metadata and offers safe direct website links',()=>{
  const html=renderInfrastructure([resource({name:'<script>alert(1)</script>',evidenceUrl:'javascript:alert(1)',logoUrl:'javascript:alert(1)'})]);
  assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('href="javascript:'));assert.ok(!html.includes('src="javascript:'));assert.ok(html.includes('rel="noopener noreferrer nofollow"'));assert.ok(!html.includes('data-k="cat"'));assert.ok(html.includes('catalog-project-card'));assert.ok(html.includes('href="#/app/manual-example"'));
 });
 test('empty, loading and error states remain distinct and do not invent resources',()=>{
- assert.match(renderInfrastructure([]),/Good resources deserve a place here/);assert.match(renderInfrastructure([],'loading'),/Loading resources/);assert.match(renderInfrastructure([],'error'),/Resources could not be loaded/);assert.match(renderInfrastructure([]),/id="infra-admin-add"[^>]*hidden/);
+ assert.match(renderInfrastructure([]),/Good resources deserve a place here/);assert.match(renderInfrastructure([],'loading'),/Loading resources/);assert.match(renderInfrastructure([],'error'),/Resources could not be loaded/);assert.doesNotMatch(renderInfrastructure([]),/infra-admin-add|#\/admin\?tab=editor/);
 });
 
 test('resource cards expose a readable classification instead of reserved metadata',()=>{
