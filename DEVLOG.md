@@ -388,3 +388,5 @@ Published 8e69565 to the existing frontend. Verified the certified HTML, stylesh
 ## 2026-12-16 — Infrastructure categories
 
 Mapped identity, services and other resources into one public services group without changing the saved types. Removed the public editor shortcut and its admin lookup. Verified 31 unit tests, Infrastructure and four-width personal browser suites, and production build. Checked the desktop row, mobile two-column filter layout and empty-group reset against the published catalog.
+
+Published dc6b831 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
