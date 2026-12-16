@@ -113,7 +113,7 @@ try{
  assert.equal(await quickResults.isVisible(),false);
  await search.fill('Game');
  await quickGame.click();
- await page.getByRole('heading',{name:'Game App',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'Game App',exact:true,level:1}).waitFor();
  assert.equal(await quickResults.isVisible(),false);
  await search.fill('Game');
  await search.press('Enter');

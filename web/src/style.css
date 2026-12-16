@@ -1567,17 +1567,18 @@ html[data-theme="dark"] body.admin-mode .admin-sidebar {
 }
 
 .catalog-brand-mark { overflow: visible; }
+.catalog-brand-mark circle { fill: #2864cf; }
 @media (prefers-reduced-motion: no-preference) {
  .catalog-brand-mark circle {
   transform-box: fill-box;
   transform-origin: center;
   animation: catalog-brand-dot-glow 5s ease-in-out infinite;
-  animation-delay: calc(5s + var(--dot-step) * .1s);
+  animation-delay: calc(var(--dot-step) * .12s);
  }
 }
 @keyframes catalog-brand-dot-glow {
- 0%, 6%, 100% { filter: none; transform: scale(1); }
- 2% { filter: brightness(1.55) drop-shadow(0 0 2px #a78bfa); transform: scale(1.12); }
+ 0%, 8%, 100% { fill: #2864cf; filter: none; transform: scale(1); }
+ 2%, 4% { fill: #8de5ff; filter: brightness(1.35) drop-shadow(0 0 8px #149dff); transform: scale(1.24); }
 }
 
 #mast.mast > .sbar > svg { color: #9486a6; }
