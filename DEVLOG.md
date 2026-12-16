@@ -256,3 +256,8 @@ Quick Explore now uses a soft blue search pill. The resting border is transparen
 Browser verification run 49696290533 passed desktop/mobile personal-account, card interaction, navigation and infrastructure checks. The final search color refinement is undergoing the same checks.
 
 Final browser verification: GitHub Actions run 49696518802 passed all 30 unit/model checks, production build and desktop/mobile personal-account/card/navigation/infrastructure browser checks. Deployed the frontend to 6iwiq-eyaaa-aaaaf-qhb4a-cai; certified v2 root, index, CSS and JavaScript checks passed. Temporary Prepare/Commit upload permissions were revoked and original lists restored. Backend and user data were preserved.
+
+
+## 2026-12-16 — Consistent homepage entry layout
+
+Fixed the mismatch between the legacy root homepage renderer and the Explore page container. Empty URLs, #/ and #/home now canonicalize to #/explore with replaceState, preserving query parameters and avoiding an extra browser-history entry. All entry paths use the same content spacing and active Explore navigation state. Desktop (1440px) and mobile (390px) browser regression checks passed for direct root, #/, #/explore and refresh, including equal section geometry; the existing account/card/theme/navigation checks also passed. All 30 unit/model tests passed and the ICP frontend build passed.

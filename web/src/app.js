@@ -176,7 +176,12 @@ function renderQuickMatches(){
  if(html!==quickMatchesHtml){quickMatchesHtml=html;quickMatches.innerHTML=html;}
 }
 
-function route(){const h=location.hash.slice(1)||'/',path=h.split('?')[0],q=query(h),seg=path.split('/')[1]||'home';
+function route(){
+// Every homepage entry uses the same Explore renderer and navigation state.
+const raw=location.hash.slice(1)||'/';
+const h=raw.replace(/^\/(?:home)?(?=\?|$)/,'/explore');
+if(h!==raw||!location.hash)history.replaceState(history.state,'','#'+h);
+const path=h.split('?')[0],q=query(h),seg=path.split('/')[1]||'explore';
 document.body.classList.toggle('catalog-home-view',seg==='home'||(seg==='explore'&&!q.cat&&!q.source));
 const personal=seg==='dashboard'||seg==='profile';
 document.body.classList.toggle('admin-mode',seg==='admin'||personal);document.body.classList.toggle('dashboard-mode',personal);

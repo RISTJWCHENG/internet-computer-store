@@ -15,6 +15,21 @@ try{
  browser=await chromium.launch({headless:true});
  for(const width of [1440,390]){
  const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
+ // Fresh root loads and refreshes must match the explicit Explore route.
+ let entryGeometry;
+ for(const entry of ['', '#/', '#/explore']){
+  await page.goto('http://127.0.0.1:5176/'+entry);
+  await page.locator('[data-catalog-section=featured] .card').first().waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  assert.equal(new URL(page.url()).hash,'#/explore');
+  assert.equal(await page.locator('.navrow a[href="#/explore"]').getAttribute('aria-current'),'page');
+  assert.equal(await page.locator('#app > .page.catalog-explore-sections').count(),1);
+  const geometry=await page.locator('#app > .page > section').first().evaluate(el=>({top:el.getBoundingClientRect().top,left:el.getBoundingClientRect().left}));
+  if(entryGeometry)assert.deepEqual(geometry,entryGeometry,'All entry URLs must have identical layout');
+  entryGeometry=geometry;
+  await page.reload();await page.locator('[data-catalog-section=featured] .card').first().waitFor();
+  assert.equal(await page.locator('.navrow a[href="#/explore"]').getAttribute('aria-current'),'page');
+ }
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
  assert.equal(await page.locator('.personal-stats article').first().locator('strong').textContent(),'1');
  const defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
