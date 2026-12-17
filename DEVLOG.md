@@ -430,3 +430,5 @@ Published db55934 to the existing frontend. Verified certified HTML, stylesheet 
 ## 2026-12-17 — Mobile home pages
 
 Mapped existing per-account shortcut slots to stable 24-cell pages. Added a one-turn-per-edge guard, swipes and tappable dots. Production build and responsive browser tests passed. Chromium touch emulation with isolated favorites verified edge creation, no repeated turns, nonempty page retention, removal after dragging back, cancellation, swapping, and ordinary tap launch.
+
+Published ac2213f to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
