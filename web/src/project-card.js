@@ -21,14 +21,14 @@ export function projectCard(p){
  return `<article class="card glass catalog-project-card catalog-reference-card" data-project-id="${slug}">
   <div class="catalog-card-header">
    ${logo(p,44)}
-   <div class="catalog-card-social">${likeButton}</div>
-  </div>
-  <div class="catalog-card-identity">
-   <h3><a href="#/app/${slug}" title="${esc(p.name)}">${esc(p.name)}</a></h3>
-   <div class="catalog-card-metadata">
-    <span title="${category}">${category}</span><span aria-hidden="true">·</span>
-    <button type="button" class="catalog-rating" data-rating-id="${slug}" aria-label="Rate this app">${ratingStar}<span>Loading…</span></button>
+   <div class="catalog-card-identity">
+    <h3><a href="#/app/${slug}" title="${esc(p.name)}">${esc(p.name)}</a></h3>
+    <div class="catalog-card-metadata">
+     <span title="${category}">${category}</span><span aria-hidden="true">·</span>
+     <button type="button" class="catalog-rating" data-rating-id="${slug}" aria-label="Rate this app">${ratingStar}<span>Loading…</span></button>
+    </div>
    </div>
+   <div class="catalog-card-social">${likeButton}</div>
   </div>
   <p class="mute catalog-card-description">${esc(p.desc||'Visit the website for details.')}</p>
   <span class="catalog-like-feedback" role="status"></span>

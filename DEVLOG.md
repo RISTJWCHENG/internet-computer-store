@@ -414,3 +414,7 @@ Published d68ec98 to the existing frontend. Verified certified HTML, stylesheet 
 Reused catalog, account, Like, Save and rating flows. Implemented eight categories, four sorting options, a touch edge handle and safe-area-aware bottom tabs. Verified 31 unit tests, production build and the responsive personal browser suite. Used isolated account fixtures for writes, checked widths 320/390/430 and desktop layouts, and visually inspected home, Spotlight and Discover using live catalog reads. No backend changes.
 
 Published 6bc6a54 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-17 — DApp card alignment
+
+Moved the identity inside the shared header and paired existing actions. Verified 28px single-line actions at 320, 390, 1360, 1440, 1600 and 1920px. Inspected OpenChat with real catalog content. Personal and Infrastructure browser suites and production build passed. No backend changes.

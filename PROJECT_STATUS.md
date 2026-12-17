@@ -335,3 +335,7 @@ The Infrastructure heading follows the Explore naming and typography. Search now
 ## 2026-12-17 — Mobile store
 
 At widths up to 700px, public pages use a mobile store header, search, five bottom destinations and a Discover drawer. The home view includes a navy hero, ranked rows, new app tiles, category links and Spotlight cards resolved from published slugs. Desktop, profile and admin views retain their existing layouts.
+
+## 2026-12-17 — DApp card alignment
+
+Standard DApp cards place the identity beside the round logo, social controls at top right, and equal actions in one row. Mobile lists and horizontal discovery shelves reuse the shared card; Spotlight retains its editorial design.

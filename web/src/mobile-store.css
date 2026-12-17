@@ -52,46 +52,28 @@
  .ms-note{padding:20px 12px;color:var(--ms-muted);background:var(--ms-card);border-radius:16px;text-align:center}
  .ms-page .ms-primary{background:#193363;color:white;margin-top:12px;padding:0 18px;font-size:13px}
  #app .ms-page .grid{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
- #app .ms-page .grid>.card{background:var(--ms-card);border:0;box-shadow:none;padding:0;gap:0;position:relative;color:var(--ms-ink);border-radius:0}
- #app .ms-page .grid.ms-list{border-radius:16px;overflow:hidden}
- #app .ms-page .grid.ms-featured{overflow-x:auto;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:91%;grid-template-rows:repeat(3,auto);column-gap:10px;background:transparent;scroll-snap-type:x mandatory;scrollbar-width:none}
- #app .ms-page .ms-list>.ms-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:43px 27px;align-items:center;padding:5px 10px;scroll-snap-align:start}
- .ms-row:not(:last-child)::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:1px;background:var(--line);opacity:.65}
- #app .ms-page .ms-featured>.ms-row:nth-child(3n+1){border-radius:16px 16px 0 0}
- #app .ms-page .ms-featured>.ms-row:nth-child(3n),#app .ms-page .ms-featured>.ms-row:last-child{border-radius:0 0 16px 16px}
- .ms-featured>.ms-row:nth-child(3n)::after{display:none}
- #app .ms-page .ms-featured>.ms-row:nth-child(3n+1):last-child{border-radius:16px}
- #app .ms-page .ms-featured:not(:has(>.ms-row:nth-child(4))){grid-auto-columns:100%;grid-template-rows:auto}
+ #app .ms-page .grid>.ms-story{background:var(--ms-card);border:0;box-shadow:none;padding:0;gap:0;position:relative;color:var(--ms-ink);border-radius:0}
+ #app .ms-page .grid.ms-list{gap:12px}
+ #app .ms-page .grid:is(.ms-featured,.ms-recent){overflow-x:auto;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;scroll-snap-type:x mandatory;scrollbar-width:none}
+ #app .ms-page .ms-list>.catalog-reference-card{scroll-snap-align:start}
  .ms-identity{display:flex;min-width:0;align-items:center;gap:10px}
  .ms-identity>div:last-child{min-width:0}
  .ms-identity .logo{border-radius:13px;overflow:hidden;background:var(--tint)}
  .ms-identity h3,.ms-identity small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #app .ms-identity h3{font-size:14px;line-height:1.35;font-weight:650;letter-spacing:-.015em}
  .ms-identity small{color:var(--ms-muted);font-size:11px;line-height:1.4;margin-top:2px}
- .ms-row .ms-identity{grid-area:1/1/3/2;align-self:start;padding-top:10px;align-items:flex-start}
- .ms-row .ms-identity>div:last-child{margin-top:-3px}
  .ms-launch{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;line-height:1;min-height:32px;padding:0 13px;border-radius:22px;background:#e6edf8;color:#23426a}
- .ms-row .ms-launch{grid-area:1/2/3/3;margin-left:4px}
- #app .ms-page .catalog-card-social{display:flex;align-items:center;gap:2px}
- #app .ms-page .ms-row .catalog-card-social{grid-area:2/1/3/2;margin-left:50px;align-self:start}
- #app .ms-page .catalog-card-social :is(a,button){color:var(--ms-muted);width:30px;height:30px;display:flex;align-items:center;justify-content:center}
- #app .ms-page .catalog-card-social svg{width:15px;height:15px}
- #app .ms-page .catalog-card-social a{color:var(--ms-blue)}
- #app .ms-page .catalog-like[aria-pressed=true]{color:#ce4b78}
- #app .ms-page .catalog-fav-save[aria-pressed=true]{color:#3074c8}
- #app .ms-page .catalog-card-social [aria-pressed=true] svg{fill:currentColor}
- .ms-page .catalog-like-feedback:not(:empty){grid-column:1/-1;color:var(--ms-muted);line-height:1.35;font-size:11px;padding:4px 0}
+ #app .ms-page .ms-story .catalog-card-social{display:flex;align-items:center;gap:2px}
+ #app .ms-page :where(.ms-story) .catalog-card-social :is(a,button){color:var(--ms-muted);width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+ #app .ms-page .ms-story .catalog-card-social svg{width:15px;height:15px}
+ #app .ms-page :where(.ms-story) .catalog-card-social a{color:var(--ms-blue)}
+ #app .ms-page .ms-story .catalog-like[aria-pressed=true]{color:#ce4b78}
+ #app .ms-page .ms-story .catalog-fav-save[aria-pressed=true]{color:#3074c8}
+ #app .ms-page .ms-story .catalog-card-social [aria-pressed=true] svg{fill:currentColor}
+ .ms-page .ms-story .catalog-like-feedback:not(:empty){grid-column:1/-1;color:var(--ms-muted);line-height:1.35;font-size:11px;padding:4px 0}
  .ms-page :is(a,button){scroll-margin-bottom:96px}
 
- #app .ms-page .grid:is(.ms-mini-strip,.ms-stories){grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:31.5%;gap:9px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
- #app .ms-page .grid>.ms-mini{display:flex;flex-direction:column;min-height:116px;padding:9px 8px 1px;border-radius:14px;scroll-snap-align:start}
- .ms-mini .ms-identity{flex-direction:column;align-items:stretch;gap:4px}
- .ms-mini .ms-identity .logo{border-radius:11px}
- #app .ms-mini .ms-identity h3{font-size:12px}
- .ms-mini .ms-identity small{font-size:10px;margin:0}
- .ms-mini .ms-launch{position:absolute;right:2px;top:7px;min-height:30px;padding:0 7px;background:transparent;color:var(--ms-blue)}
- #app .ms-page .ms-mini .catalog-card-social{margin:auto -5px 0;justify-content:space-between}
- #app .ms-page .grid.ms-stories{grid-auto-columns:82%;gap:12px}
+ #app .ms-page .grid.ms-stories{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
  #app .ms-page .grid.ms-stories.all{grid-auto-columns:auto;grid-auto-flow:row;grid-template-columns:1fr}
  #app .ms-page .grid>.ms-story{border-radius:17px;padding:14px;background:var(--tone)!important;scroll-snap-align:start;color:#192f54!important}
  .ms-story>small{color:var(--pigment)}
@@ -155,7 +137,6 @@
  .ms-tile strong{font-size:13px}
  .ms-tiles .ms-tile{padding:10px}
  .ms-hero p{font-size:11px}
- #app .ms-page .grid.ms-mini-strip{grid-auto-columns:36%}
  .ms-head h2{font-size:17px}
  .ms-head a{font-size:11px}
  .ms-launch{padding-inline:9px}

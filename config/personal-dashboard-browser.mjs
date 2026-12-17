@@ -23,16 +23,19 @@ try{
   await page.goto('http://127.0.0.1:5176/#/');
   const tabs=page.getByRole('navigation',{name:'Mobile navigation'});
   const tab=name=>tabs.getByRole('link',{name,exact:true}).click();
-  const game=page.locator('#ms-featured .ms-row').filter({hasText:'Game App'});
+  const game=page.locator('#ms-featured .catalog-reference-card').filter({hasText:'Game App'});
   await game.waitFor();
+  const mobileBoxes=await game.evaluate(el=>['.logo','h3','.catalog-app-details','.btn.p'].map(s=>el.querySelector(s).getBoundingClientRect().toJSON()));
+  assert.ok(mobileBoxes[1].left>mobileBoxes[0].right&&mobileBoxes[1].top<mobileBoxes[0].bottom);
+  assert.ok(mobileBoxes[2].top===mobileBoxes[3].top&&mobileBoxes[2].right<mobileBoxes[3].left);
   defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
   assert.deepEqual(await tabs.locator('a').allTextContents(),['Explore','Apps','Websites','Saved','Search']);
-  assert.equal(await game.locator('.ms-launch').getAttribute('href'),'https://game.example.org');
+  assert.equal(await game.locator('.catalog-card-actions .btn.p').getAttribute('href'),'https://game.example.org');
   await game.getByRole('button',{name:'Save',exact:true}).click();
   await game.getByRole('button',{name:'Saved',exact:true}).waitFor();
   await tab('Saved');
   await page.locator('#ms-results .catalog-fav-save[aria-pressed=true]').click();
-  await page.locator('#ms-results .ms-row').waitFor({state:'detached'});
+  await page.locator('#ms-results .catalog-reference-card').waitFor({state:'detached'});
   await tab('Explore');
   await game.getByRole('button',{name:'Like'}).click();
   await game.locator('.catalog-like[aria-pressed=true]').waitFor();
@@ -47,7 +50,7 @@ try{
   await panel.getByRole('button',{name:/Gaming/}).click();
   await panel.getByRole('button',{name:'Most liked'}).click();
   await panel.getByRole('button',{name:'Apply filters'}).click();
-  await page.locator('#ms-results .ms-row').waitFor();
+  await page.locator('#ms-results .catalog-reference-card').waitFor();
   assert.deepEqual(await page.locator('#ms-results h3').allTextContents(),['Game App']);
   await tab('Websites');
   await page.locator('#ms-results h3').getByText('Personal Site').waitFor();
@@ -148,13 +151,11 @@ try{
  const [cardBounds,detailsBox,launchBounds,titleBox,logoBox]=await gameCard.evaluate(card=>
   [card,...['.catalog-app-details','.btn.p','h3','.logo'].map(selector=>card.querySelector(selector))].map(el=>el.getBoundingClientRect().toJSON())
  );
- assert.equal(Math.round(cardBounds.height),264);
- assert.ok(titleBox.y>logoBox.bottom);
- for(const box of [detailsBox,launchBounds]){
-  assert.equal(Math.round(box.height),28);
-  assert.ok(Math.abs(box.x-cardBounds.x-17)<1&&Math.abs(box.width-cardBounds.width+34)<1,'Actions must span the card content');
- }
- assert.equal(Math.round(launchBounds.y-detailsBox.y-detailsBox.height),8,'Launch must follow details with an 8px gap');
+ assert.ok(titleBox.x>logoBox.right&&titleBox.top<logoBox.bottom,'Title belongs next to the logo');
+ assert.equal(Math.round(detailsBox.height),28);
+ assert.equal(Math.round(launchBounds.y-detailsBox.y),0);
+ assert.ok(launchBounds.left>detailsBox.right,'The two actions must not overlap');
+ assert.ok(Math.abs(launchBounds.width-detailsBox.width)<1&&launchBounds.right<cardBounds.right,'Both actions must fit in one row');
  assert.equal(await gameCard.getByText('#sns',{exact:true}).count(),0);
  assert.equal(await gameCard.locator('.catalog-card-tags').isVisible(),false);
  const like=gameCard.getByRole('button',{name:'Like',exact:true});

@@ -1,4 +1,4 @@
-import {esc,logo,safe,likeButton,ratingStar} from './project-card.js';
+import {esc,logo,safe,likeButton,ratingStar,projectCard} from './project-card.js';
 import {currentPrincipal} from './auth.js';
 import {favoritesSnapshot,refreshDashboardFavorites} from './favorites.js';
 import {readAppVotes} from './icp-client.js';
@@ -46,8 +46,6 @@ const sectionHead=(name,view,hint='')=>`<div class="ms-head"><h2>${name}</h2><a 
 const social=p=>`<div class="catalog-card-social"><a aria-label="View details" href="#/app/${p.slug}">${icon('info',15)}</a>${likeButton}</div><span class="catalog-like-feedback" role="status"></span>`;
 const launch=(p,content)=>safe(p.play||p.url)?`<a class="ms-launch" href="${esc(p.play||p.url)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="Open ${esc(p.name)}">${content}</a>`:'';
 const identity=(p,size)=>`<a class="ms-identity" title="${esc(p.name)}" href="#/app/${p.slug}">${logo(p,size)}<div><h3>${esc(p.name)}</h3><small>${esc(p.cats[0]||'App')}</small></div></a>`;
-const row=p=>`<article class="card ms-row" data-project-id="${p.slug}">${identity(p,48)}${social(p)}${launch(p,'OPEN')}</article>`;
-const mini=p=>`<article class="card ms-mini" data-project-id="${p.slug}">${identity(p,39)}${launch(p,icon('out',14))}${social(p)}</article>`;
 const editorials=[
  ['icpswap-com','Explore DeFi','A new way<br>to trade.',0],
  ['oc-app','Stay connected','Connect without<br>limits.',1],
@@ -160,10 +158,10 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
   const indexed=new Map(find({}).map(p=>[p.slug,p]));
   return editorials.filter(([id])=>indexed.has(id)).map(([id,...copy])=>[indexed.get(id),...copy]);
  };
- const listing=items=>items.length?`<div class="grid ms-list">${items.map(row).join('')}</div>`:empty();
+ const listing=items=>items.length?`<div class="grid ms-list">${items.map(projectCard).join('')}</div>`:empty();
  const featured=()=>{
   const items=section('featured').slice(0,9);
-  return items.length?`<div class="grid ms-list ms-featured">${items.map(row).join('')}</div>`:notice(state().featuredState==='loading'?'Loading featured apps…':'No featured apps available.');
+  return items.length?`<div class="grid ms-list ms-featured">${items.map(projectCard).join('')}</div>`:notice(state().featuredState==='loading'?'Loading featured apps…':'No featured apps available.');
  };
  function home(){
   const recent=section('recent').filter(p=>!p.cats.includes('Infrastructure')).slice(0,10);
@@ -173,7 +171,7 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
    ${sectionHead('Featured projects','featured','Discover the best of the ecosystem')}
    <div id="ms-featured">${featured()}</div>
    ${sectionHead('Newly indexed','recent','New to the ecosystem')}
-   ${recent.length?`<div class="grid ms-mini-strip">${recent.map(mini).join('')}</div>`:empty()}
+   ${recent.length?`<div class="grid ms-list ms-recent">${recent.map(projectCard).join('')}</div>`:empty()}
    <div class="ms-head"><h2>Explore by category</h2><button aria-label="Discover all categories" data-discover>${icon('next')}</button></div>
    <div class="ms-tiles">${tiles(false)}</div>
    ${picks.length?sectionHead('Spotlight','spotlight')+`<div class="grid ms-stories">${picks.map(spotlight).join('')}</div>`:''}
