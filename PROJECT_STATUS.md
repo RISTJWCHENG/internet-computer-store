@@ -343,3 +343,7 @@ Standard DApp cards place the identity beside the round logo, social controls at
 ## 2026-12-17 — Personal mobile DApp home
 
 On phones, the default store URL opens the DApp home for authenticated users and Explore for guests. Saved apps launch from a four-column grid. The lower-right account menu opens Explore IC Apps Store, with My DApp Home available from the store. Positions persist per account in local browser storage.
+
+## 2026-12-17 — Mobile home pages
+
+Signed-in mobile home now supports swipeable pages with four columns and six rows. Holding a dragged shortcut near either edge for 480 ms turns one page. Only populated secondary pages persist; a single page has no page controls.

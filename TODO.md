@@ -237,3 +237,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-17 — Personal mobile DApp home
 
 - [x] Add an uncluttered signed-in phone home with saved shortcuts, long-press placement, account switch isolation and store navigation.
+
+## 2026-12-17 — Mobile home pages
+
+- [x] Support edge dragging, new page preview, cancellation, page indicators and removal of empty secondary pages.

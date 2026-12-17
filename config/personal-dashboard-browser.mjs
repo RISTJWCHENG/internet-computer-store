@@ -75,6 +75,27 @@ try{
   assert.equal(await shortcut.getAttribute('href'),'https://game.example.org');
   assert.equal(await home.locator('.home-icon').count(),2);
   assert.equal((await savedIcon.boundingBox()).x,moved.x);
+  // The permanent first page stays reachable even when its last app moves.
+  const dragAcross=async(icon,direction,drop)=>{
+   await icon.evaluate(el=>Promise.allSettled(el.getAnimations().map(a=>a.finished)));
+   const rect=await icon.boundingBox();
+   await page.mouse.move(rect.x+rect.width/2,rect.y+32);
+   await page.mouse.down();
+   await page.locator('.home-icon.moving').waitFor();
+   await page.mouse.move(direction>0?width-5:5,rect.y+32,{steps:5});
+   await home.locator('.home-pages [aria-current][aria-label="Page '+(direction>0?2:1)+' of 2"]').waitFor();
+   await page.mouse.move(drop.x,drop.y,{steps:5});
+   await page.mouse.up();
+  };
+  await dragAcross(shortcut,1,{x,y});
+  assert.equal(await savedIcon.isVisible(),false);
+  assert.equal(await shortcut.isVisible(),true);
+  await home.getByRole('button',{name:'Page 1 of 2'}).click();
+  await savedIcon.waitFor();
+  await home.getByRole('button',{name:'Page 2 of 2'}).click();
+  await dragAcross(shortcut,-1,{x,y});
+  assert.equal(await home.locator('.home-pages').isVisible(),false);
+  assert.equal(await home.locator('.home-icon:visible').count(),2);
   await openStore();
   await tab('Saved');
   await page.locator('#ms-results .catalog-fav-save[aria-pressed=true]').click();
