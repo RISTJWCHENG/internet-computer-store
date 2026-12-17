@@ -424,3 +424,5 @@ Published 08943b3 to the existing frontend. Verified certified HTML, stylesheet 
 ## 2026-12-17 — Personal mobile DApp home
 
 Wait for session resolution at the mobile root and use existing authenticated favorites and public project links. Hold 420ms to place or swap icons. Defer catalog refresh during dragging. Verified 31 unit tests, production build and responsive browser tests. In Chromium touch emulation with isolated test accounts, checked guest access, empty home, occupied and free drops, tap launch, no accidental launch, in-drag catalog update and profile menu navigation. No backend changes.
+
+Published db55934 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
