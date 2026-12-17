@@ -1,6 +1,7 @@
 import {currentPrincipal} from './auth.js';
 import {favoritesSnapshot,refreshDashboardFavorites} from './favorites.js';
 import {esc,logo,safe} from './project-card.js';
+import {launchShortcut,closeViewer} from './mobile-launch.js';
 
 const columns=4;
 const storageKey=owner=>'store:home-slots:v1:'+owner;
@@ -61,6 +62,7 @@ export function createMobileHome({app,find,active,route}){
   detach=()=>{};
   const entry=active()&&h==='/explore';
   const nextOwner=entry&&ready?currentPrincipal():'';
+  if(!nextOwner||nextOwner!==owner)closeViewer();
   if(nextOwner!==owner)current=0;
   owner=nextOwner;
   document.body.classList.toggle('dapp-pending',entry&&!ready&&!owner);
@@ -257,7 +259,10 @@ export function createMobileHome({app,find,active,route}){
   for(const event of ['pointercancel','lostpointercapture'])surface.addEventListener(event,e=>{
    if(drag?.id===e.pointerId)finish(false);
   });
-  grid.addEventListener('click',e=>{if(blockClick&&e.detail!==0)e.preventDefault()});
+  grid.addEventListener('click',e=>{
+   if(blockClick&&e.detail!==0){e.preventDefault();return}
+   launchShortcut(e);
+  });
   grid.addEventListener('contextmenu',e=>{if(e.target.closest('.home-icon'))e.preventDefault()});
   grid.addEventListener('keydown',e=>{
    if(e.key==='Escape')finish(false);

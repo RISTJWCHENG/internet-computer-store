@@ -347,3 +347,7 @@ On phones, the default store URL opens the DApp home for authenticated users and
 ## 2026-12-17 — Mobile home pages
 
 Signed-in mobile home now supports swipeable pages with four columns and six rows. Holding a dragged shortcut near either edge for 480 ms turns one page. Only populated secondary pages persist; a single page has no page controls.
+
+## 2026-12-17 — Standalone mobile launcher
+
+The mobile launcher supports standalone installation. Reviewed landing pages for ICP Status, Cecil DAO and Nuance open in a sandboxed viewer with an original-site link and a return button. Other sites continue to use normal links.

@@ -1,8 +1,35 @@
-.catalog-profile-clean .account-menu-item:is(.home-open-store,.home-return){display:none}
+.catalog-profile-clean .account-menu-item:is(.home-open-store,.home-install,.home-return){display:none}
+.home-viewer{
+ position:fixed;inset:0;box-sizing:border-box;width:100%;height:100dvh;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ margin:0;border:0;background:var(--ms-card,#fff);overflow:hidden;
+}
+.home-viewer iframe{display:block;width:100%;height:100%;border:0;background:white}
+.viewer-actions{
+ position:absolute;z-index:1;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));
+ display:flex;align-items:center;background:var(--ms-card,#fff);border:1px solid var(--line);border-radius:24px;
+ color:var(--ms-ink,#192f54);box-shadow:0 3px 14px #10244425;
+}
+.viewer-actions :is(a,button){
+ display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;
+ color:inherit;height:42px;width:42px;padding:0;cursor:pointer;border-radius:22px;
+}
+.viewer-actions a{width:auto;padding:0 10px 0 14px;font-size:12px}
+.viewer-actions button{position:relative}
+.viewer-actions button:before{content:'';position:absolute;left:0;height:18px;border-left:1px solid var(--line)}
+.viewer-actions svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.viewer-actions a svg{width:13px;height:13px}
+.home-install-guide{box-sizing:border-box;width:min(350px,calc(100vw - 32px));margin:auto;background:var(--ms-card);color:var(--ms-ink);padding:22px;border:none;border-radius:22px;font-size:14px;line-height:1.5}
+.home-install-guide::backdrop{background:#10244459}
+.home-install-guide h2{margin:0;font-size:20px}
+.home-install-guide p{font-size:13px;color:var(--ms-muted)}
+.home-install-guide ol{padding-left:20px}
+.home-install-guide li{margin-bottom:10px}
+.home-install-guide button.ms-primary{width:100%;height:42px;border:0;border-radius:22px;background:#193363;color:white;justify-content:center;cursor:pointer}
 @media(max-width:700px){
  body.dapp-pending>:is(header,#app,.ms-shell){visibility:hidden}
  body:not(.admin-mode,.dapp-home) .catalog-profile-clean .home-return,
- body.dapp-home .catalog-profile-clean .home-open-store{display:flex}
+ body.dapp-home .catalog-profile-clean :is(.home-open-store,.home-install){display:flex}
  body.dapp-home:not(.admin-mode) :is(.ms-brand,.ms-shell){display:none}
  html:has(body.dapp-home){overflow:hidden;scrollbar-gutter:auto}
  body.dapp-home:not(.admin-mode){height:100dvh;padding:0;overflow:hidden}

@@ -74,6 +74,27 @@ try{
   await shortcut.waitFor();
   assert.equal(await shortcut.getAttribute('href'),'https://game.example.org');
   assert.equal(await home.locator('.home-icon').count(),2);
+  await profile.click();
+  await page.getByRole('button',{name:'Add to Home Screen',exact:true}).click();
+  await page.getByRole('dialog',{name:'Add to Home Screen'}).getByRole('button',{name:'Got it'}).click();
+  // Use a local fixture for the cross-origin landing page; no real user data.
+  await page.route('https://status.internetcomputer.org/',r=>r.fulfill({contentType:'text/html',body:'<p>Service status</p>'}));
+  for(const standalone of [true,false]){
+   await shortcut.evaluate((node,installed)=>{
+    Object.defineProperty(navigator,'standalone',{configurable:true,value:installed});
+    node.href='https://status.internetcomputer.org/';
+   },standalone);
+   await shortcut.click();
+   const viewer=page.locator('.home-viewer');
+   await viewer.frameLocator('iframe').getByText('Service status').waitFor();
+   if(!standalone)await page.waitForFunction(()=>!!document.fullscreenElement);
+   else assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+   assert.equal(await viewer.getByRole('link').getAttribute('href'),'https://status.internetcomputer.org/');
+   await viewer.getByRole('button',{name:'Back to My DApp Home'}).click();
+   await viewer.waitFor({state:'detached'});
+   await page.waitForFunction(()=>!document.fullscreenElement);
+  }
+  await shortcut.evaluate(node=>{delete navigator.standalone;node.href='https://game.example.org'});
   assert.equal((await savedIcon.boundingBox()).x,moved.x);
   // The permanent first page stays reachable even when its last app moves.
   const dragAcross=async(icon,direction,drop)=>{
