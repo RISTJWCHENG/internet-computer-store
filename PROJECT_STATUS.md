@@ -331,3 +331,7 @@ Public navigation now reads All Apps, Infrastructure, SNS Apps, Community Apps, 
 ## 2026-12-16 — Infrastructure heading and search alignment
 
 The Infrastructure heading follows the Explore naming and typography. Search now sits next to the category pills and wraps below them on narrow screens.
+
+## 2026-12-17 — Mobile store
+
+At widths up to 700px, public pages use a mobile store header, search, five bottom destinations and a Discover drawer. The home view includes a navy hero, ranked rows, new app tiles, category links and Spotlight cards resolved from published slugs. Desktop, profile and admin views retain their existing layouts.

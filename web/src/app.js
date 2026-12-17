@@ -1,3 +1,4 @@
+import {createMobileStore} from './mobile-store.js'
 import {esc,safe,ext,logo,projectCard} from './project-card.js'
 import {renderPersonalDashboard,mountPersonalDashboard} from './personal-dashboard.js'
 import site from '../../config/site.json'
@@ -175,6 +176,11 @@ function renderQuickMatches(){
  if(html!==quickMatchesHtml){quickMatchesHtml=html;quickMatches.innerHTML=html;}
 }
 
+const mobile=createMobileStore({
+ app,siteName:SITE_NAME,brandMark,find,section:catalogSectionItems,
+ state:()=>({catalogState,featuredState}),route
+});
+
 function route(){
 // Every homepage entry uses the same Explore renderer and navigation state.
 const raw=location.hash.slice(1)||'/';
@@ -187,16 +193,18 @@ document.body.classList.toggle('admin-mode',seg==='admin'||personal);document.bo
 const dashboardHome=document.getElementById('admin-breadcrumb-home');if(dashboardHome){dashboardHome.textContent=personal?'My Dashboard':'Admin Dashboard';dashboardHome.onclick=()=>{location.hash=personal?'/dashboard?tab=overview':'/admin';};}
 const headerSection=document.getElementById('admin-header-section');if(headerSection)headerSection.textContent=personal?({profile:'Profile Settings',favorites:'My Favorites'}[seg==='profile'?'profile':q.tab]||'Overview'):q.tab==='editor'?'Add a Resource':'Overview';
 if(quickRoute!==h){quickRoute=h;quickSearch.value=seg==='search'?(q.q||''):'';}renderQuickMatches();
-app.innerHTML=(seg==='app'?V.app(path.split('/')[2]):(V[seg]||(()=>'<p style="padding:80px 0;text-align:center">Nothing here. <a href="#/" style="text-decoration:underline">Back home</a></p>'))(q));
+const phone=mobile.prepare(seg,q,h);
+app.innerHTML=phone??(seg==='app'?V.app(path.split('/')[2]):(V[seg]||(()=>'<p style="padding:80px 0;text-align:center">Nothing here. <a href="#/" style="text-decoration:underline">Back home</a></p>'))(q));
+if(mobile.active()&&seg==='app')mobile.addRating(path.split('/')[2]);
 if(personal)mountPersonalDashboard();
 if(seg==='admin') { const target=document.getElementById('admin-dashboard'); void getAdministratorAccess().then(access=>startAdminDashboard(target,access,{initialPanel:q.tab==='editor'?'editor':'overview'})).catch(()=>{if(target?.isConnected)target.textContent='Administrator access is unavailable.'}); }
 if(seg==='explore'&&q.cat==='Infrastructure'&&!q.source){
  const directory=app.querySelector('#infrastructure-directory');mountInfrastructure(directory,P,catalogState);
 }
-if(seg==='search') void remoteSearch(q,location.hash);
+if(seg==='search'&&phone==null) void remoteSearch(q,location.hash);
 if(seg==='games') void remoteGames(location.hash);
 const pageHeading=seg==='explore'||seg==='submit'?app.querySelector('.page > h1, .page > section:first-of-type > h2')?.textContent:null;
-document.title=personal?`My Dashboard · ${SITE_NAME}`:seg==='admin'?`Admin Dashboard · ${SITE_NAME}`:pageHeading?`${pageHeading} · ${SITE_NAME}`:seg==='home'?`${SITE_NAME} — ${site.tagline}`:SITE_NAME+' · '+seg;window.scrollTo({top:0,left:0,behavior:'instant'});
+document.title=phone!=null?mobile.title():personal?`My Dashboard · ${SITE_NAME}`:seg==='admin'?`Admin Dashboard · ${SITE_NAME}`:pageHeading?`${pageHeading} · ${SITE_NAME}`:seg==='home'?`${SITE_NAME} — ${site.tagline}`:SITE_NAME+' · '+seg;window.scrollTo({top:0,left:0,behavior:'instant'});
 document.querySelectorAll('.navrow a, .catalog-sidebar-about').forEach(a=>{
   const target=a.getAttribute('href');
   const current=location.hash||'#/explore';
@@ -356,6 +364,7 @@ async function refreshFeatured(){
  if(request!==featuredRequest)return;
  const changed=featuredState!==state||ids.length!==featuredIds.length||ids.some((id,i)=>id!==featuredIds[i]);
  featuredIds=ids;featuredState=state;
+ if(changed&&mobile.active()){mobile.updateRanking();return;}
  if(changed)app.querySelector('[data-catalog-section="featured"]')?.replaceWith(
   document.createRange().createContextualFragment(catalogPagedSection('featured','Featured Projects'))
  );

@@ -17,6 +17,71 @@ try{
  browser=await chromium.launch({headless:true});
  for(const width of [1920,1440,1360,390]){
  const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
+ let defaultGradient;
+ if(width<=700){
+  page.setDefaultTimeout(7500);
+  await page.goto('http://127.0.0.1:5176/#/');
+  const tabs=page.getByRole('navigation',{name:'Mobile navigation'});
+  const tab=name=>tabs.getByRole('link',{name,exact:true}).click();
+  const game=page.locator('#ms-featured .ms-row').filter({hasText:'Game App'});
+  await game.waitFor();
+  defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
+  assert.deepEqual(await tabs.locator('a').allTextContents(),['Explore','Apps','Websites','Saved','Search']);
+  assert.equal(await game.locator('.ms-launch').getAttribute('href'),'https://game.example.org');
+  await game.getByRole('button',{name:'Save',exact:true}).click();
+  await game.getByRole('button',{name:'Saved',exact:true}).waitFor();
+  await tab('Saved');
+  await page.locator('#ms-results .catalog-fav-save[aria-pressed=true]').click();
+  await page.locator('#ms-results .ms-row').waitFor({state:'detached'});
+  await tab('Explore');
+  await game.getByRole('button',{name:'Like'}).click();
+  await game.locator('.catalog-like[aria-pressed=true]').waitFor();
+  await game.getByRole('link',{name:'View details'}).click();
+  await page.locator('.ms-rating .catalog-rating').click();
+  await page.getByRole('radio',{name:'5 stars',exact:true}).check();
+  await page.getByRole('button',{name:'Save rating',exact:true}).click();
+  await page.locator('.ms-rating').getByText('5.0 (1)').waitFor();
+  await tab('Explore');
+  await page.getByRole('button',{name:'Discover filters'}).click();
+  const panel=page.getByRole('dialog',{name:'Discover.'});
+  await panel.getByRole('button',{name:/Gaming/}).click();
+  await panel.getByRole('button',{name:'Most liked'}).click();
+  await panel.getByRole('button',{name:'Apply filters'}).click();
+  await page.locator('#ms-results .ms-row').waitFor();
+  assert.deepEqual(await page.locator('#ms-results h3').allTextContents(),['Game App']);
+  await tab('Websites');
+  await page.locator('#ms-results h3').getByText('Personal Site').waitFor();
+  await tab('Search');
+  const field=page.getByRole('searchbox',{name:'Search apps'});
+  await field.fill('Game');
+  await page.locator('#ms-results h3').getByText('Game App').waitFor();
+  await tab('Apps');
+  await page.locator('.ms-list-title h1').getByText('All apps').waitFor();
+  await tab('Explore');
+  await page.getByRole('link',{name:'Infrastructure',exact:true}).click();
+  await page.locator('#infrastructure-directory').waitFor();
+  await tab('Explore');
+  for(const size of [320,390,430]){
+   await page.setViewportSize({width:size,height:820});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile overflow at '+size);
+  }
+  await page.setViewportSize({width,height:1000});
+  await page.locator('.ms-hero').waitFor();
+  await page.locator('.ms-edge').evaluate(el=>el.getAnimations().forEach(a=>a.finish()));
+  const handle=await page.locator('.ms-edge').boundingBox();
+  await page.mouse.move(handle.x+2,handle.y+20);
+  await page.mouse.down();
+  await page.mouse.move(handle.x-60,handle.y+20,{steps:5});
+  await page.mouse.up();
+  await panel.waitFor();
+  await panel.getByRole('button',{name:'Reset filters'}).click();
+  await panel.getByRole('button',{name:'Close Discover'}).click();
+  await page.setViewportSize({width:1100,height:820});
+  await page.locator('[data-catalog-section=featured] .card').first().waitFor();
+  await page.setViewportSize({width,height:1000});
+  await page.locator('.ms-hero').waitFor();
+  page.setDefaultTimeout(30000);
+ }else{
  // Fresh root loads and refreshes must match the explicit Explore route.
  let entryGeometry;
  for(const entry of ['', '#/', '#/explore']){
@@ -40,7 +105,7 @@ try{
  assert.equal(await page.locator('.infra-description').innerText(),"Explore the network, tools and services powering the Internet Computer.");
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
  assert.equal(await page.locator('.personal-stats article').first().locator('strong').textContent(),'1');
- const defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
+ defaultGradient=await page.locator('#auth .account-avatar-surface').first().getAttribute('style');
  const brandSize=await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize);
  await page.goto('http://127.0.0.1:5176/#/explore');await page.getByRole('heading',{name:'Featured Projects',exact:true}).waitFor();
  assert.equal(await page.locator('#mast .catalog-store-title').evaluate(el=>getComputedStyle(el).fontSize),brandSize);
@@ -204,6 +269,7 @@ try{
  assert.equal(await recent.getByRole('button',{name:'Next page'}).isEnabled(),false);
  assert.equal(await recent.locator('.grid h3').count(),1);
  await pageInput.fill('0');await pageInput.press('Enter');assert.equal(await pageInput.inputValue(),'1');
+ }
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
 
  const assertHeadingAligned=async selector=>{const geometry=await page.locator(selector).evaluate(el=>{const column=el.closest('.admin-main'),style=getComputedStyle(column);return {top:el.getBoundingClientRect().top,expected:column.getBoundingClientRect().top+parseFloat(style.paddingTop),margin:getComputedStyle(column).marginTop};});assert.equal(geometry.margin,'0px');assert.ok(Math.abs(geometry.top-geometry.expected)<1,'Personal heading has an extra top offset');};
@@ -221,9 +287,14 @@ try{
  assert.equal(await page.evaluate(()=>window.__testSavedProfile.profile.name),'Alice Updated');assert.equal(await page.evaluate(()=>window.__testSavedProfile.owner),'user-alpha');
  const photo=await page.evaluate(()=>window.__testSavedProfile.profile.avatar);assert.ok(photo.startsWith('data:image/jpeg;base64,'));assert.ok(photo.length<=21871);assert.equal(await page.locator('#auth .account-avatar-btn img').getAttribute('src'),photo);
  await page.goto('http://127.0.0.1:5176/#/explore');
+ if(width>700){
  await page.locator('#auth .account-apps-btn svg.catalog-dots16').waitFor();
  const iconCenters=await page.evaluate(()=>['#auth .account-apps-btn svg','#auth .account-avatar-btn img'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top+r.height/2;}));
  assert.ok(Math.abs(iconCenters[0]-iconCenters[1])<1,'Launcher and photo centers differ');
+ }else{
+  await page.locator('#auth .account-avatar-btn img').waitFor();
+  assert.equal(await page.locator('#auth .account-apps-btn').isVisible(),false);
+ }
  await page.goto('http://127.0.0.1:5176/#/dashboard?tab=profile');
  await page.getByRole('button',{name:'Remove photo',exact:true}).click();await page.getByRole('button',{name:'Save Profile',exact:true}).click();await page.waitForFunction(()=>window.__testSavedProfile.profile.avatar==='');assert.equal(await page.locator('#auth .account-avatar-surface').first().getAttribute('style'),defaultGradient);
  await page.locator('.personal-dashboard nav').getByRole('link',{name:'My Favorites',exact:false}).click();await page.getByRole('link',{name:'Saved App',exact:true}).waitFor();await assertHeadingAligned('.personal-heading');

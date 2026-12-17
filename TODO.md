@@ -225,3 +225,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-16 — Infrastructure heading and search alignment
 
 - [x] Align the Infrastructure page heading and keep resource search near the filters.
+
+## 2026-12-17 — Mobile store
+
+- [x] Deliver the mobile store and verify navigation, search, Discover, saved apps, ratings and desktop transitions.

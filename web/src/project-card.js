@@ -12,6 +12,8 @@ export const logo=(p,s=36)=>{
 };
 export const ratingStar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>';
 
+export const likeButton=`<button type="button" class="catalog-like" aria-label="Like" title="Like this app" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 5.2c-2-2-5.3-1.9-7.3.2L12 6.4l-.9-1c-2-2.1-5.3-2.2-7.3-.2-2.1 2.1-2 5.4.1 7.5l7.2 7c.5.5 1.3.5 1.8 0l7.2-7c2.1-2.1 2.2-5.4.1-7.5Z"/></svg><span>Like</span></button>`;
+
 export function projectCard(p){
  const slug=esc(p.slug);
  const launch=p.cats.includes('Infrastructure')?resourceUrl(p.url):p.play||p.url;
@@ -19,7 +21,7 @@ export function projectCard(p){
  return `<article class="card glass catalog-project-card catalog-reference-card" data-project-id="${slug}">
   <div class="catalog-card-header">
    ${logo(p,44)}
-   <div class="catalog-card-social"><button type="button" class="catalog-like" aria-label="Like" title="Like this app" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 5.2c-2-2-5.3-1.9-7.3.2L12 6.4l-.9-1c-2-2.1-5.3-2.2-7.3-.2-2.1 2.1-2 5.4.1 7.5l7.2 7c.5.5 1.3.5 1.8 0l7.2-7c2.1-2.1 2.2-5.4.1-7.5Z"/></svg><span>Like</span></button></div>
+   <div class="catalog-card-social">${likeButton}</div>
   </div>
   <div class="catalog-card-identity">
    <h3><a href="#/app/${slug}" title="${esc(p.name)}">${esc(p.name)}</a></h3>

@@ -408,3 +408,7 @@ Published 37bf455 to the existing frontend. Verified certified HTML, stylesheet 
 Removed space-between from the resource toolbar and inherited the Explore heading size. Production build and both browser suites passed. Measured a 16px gap and aligned centers at 1024, 1440 and 1920px. Search wraps with a 12px vertical gap and aligned left edge at 320 and 390px. The logo size assertion uses layout dimensions to avoid fractional hover transform rounding.
 
 Published d68ec98 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-17 — Mobile store
+
+Reused catalog, account, Like, Save and rating flows. Implemented eight categories, four sorting options, a touch edge handle and safe-area-aware bottom tabs. Verified 31 unit tests, production build and the responsive personal browser suite. Used isolated account fixtures for writes, checked widths 320/390/430 and desktop layouts, and visually inspected home, Spotlight and Discover using live catalog reads. No backend changes.
