@@ -420,3 +420,7 @@ Published 6bc6a54 to the existing frontend. Verified certified HTML, stylesheet 
 Moved the identity inside the shared header and paired existing actions. Verified 28px single-line actions at 320, 390, 1360, 1440, 1600 and 1920px. Inspected OpenChat with real catalog content. Personal and Infrastructure browser suites and production build passed. No backend changes.
 
 Published 08943b3 to the existing frontend. Verified certified HTML, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-17 — Personal mobile DApp home
+
+Wait for session resolution at the mobile root and use existing authenticated favorites and public project links. Hold 420ms to place or swap icons. Defer catalog refresh during dragging. Verified 31 unit tests, production build and responsive browser tests. In Chromium touch emulation with isolated test accounts, checked guest access, empty home, occupied and free drops, tap launch, no accidental launch, in-drag catalog update and profile menu navigation. No backend changes.

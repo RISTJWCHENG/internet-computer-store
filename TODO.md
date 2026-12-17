@@ -233,3 +233,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-17 — DApp card alignment
 
 - [x] Align DApp card elements with the OpenChat reference and check narrow desktop and phone layouts.
+
+## 2026-12-17 — Personal mobile DApp home
+
+- [x] Add an uncluttered signed-in phone home with saved shortcuts, long-press placement, account switch isolation and store navigation.

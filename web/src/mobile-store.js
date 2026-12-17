@@ -1,3 +1,4 @@
+import {createMobileHome} from './mobile-home.js';
 import {esc,logo,safe,likeButton,ratingStar,projectCard} from './project-card.js';
 import {currentPrincipal} from './auth.js';
 import {favoritesSnapshot,refreshDashboardFavorites} from './favorites.js';
@@ -61,13 +62,14 @@ function spotlight([p,tag,headline,tone]){
 export function createMobileStore({app,siteName,brandMark,find,section,state,route}){
  const screen=matchMedia('(max-width: 700px)');
  const active=()=>screen.matches&&!document.body.classList.contains('admin-mode');
+ const desktop=createMobileHome({app,find,route,active});
  const brand=`${brandMark()}<span>${esc(siteName)}</span>`;
  const header=document.querySelector('body>header .wrap');
- header.insertAdjacentHTML('afterbegin',`<a class="ms-brand" href="#/explore">${brand}</a>`);
+ header.insertAdjacentHTML('afterbegin',`<a class="ms-brand" href="#/explore?view=explore">${brand}</a>`);
  const tools=document.createElement('div');
  tools.className='ms-shell';
  tools.innerHTML=`<form class="ms-search" role="search">${icon('search',16)}<input type="search" enterkeyhint="search" aria-label="Search apps" placeholder="Find your next favorite app" maxlength="150" autocomplete="off"><button type="button" aria-label="Discover filters" data-discover>${icon('sliders')}</button></form>
- <nav class="ms-tabs" aria-label="Mobile navigation">${tabs.map(([id,text,glyph])=>`<a href="${id==='explore'?'#/explore':href(id)}" data-tab="${id}">${icon(glyph,20)}${text}</a>`).join('')}</nav>
+ <nav class="ms-tabs" aria-label="Mobile navigation">${tabs.map(([id,text,glyph])=>`<a href="${href(id)}" data-tab="${id}">${icon(glyph,20)}${text}</a>`).join('')}</nav>
  <button class="ms-edge" type="button" aria-label="Open Discover" data-discover>${icon('left',14)}${icon('sliders',16)}<i></i></button>`;
  app.before(tools);
  const panel=document.createElement('dialog');
@@ -84,7 +86,7 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
  const input=tools.querySelector('input'),edge=tools.querySelector('.ms-edge');
  let view='',cat='',sort='',draftCat='',draftSort='',previous='',timer,version=0;
  const names={explore:'Explore',apps:'All apps',websites:'Websites',saved:'Saved',search:'Search',featured:'Featured projects',recent:'Newly indexed',spotlight:'Spotlight'};
- const title=()=>names[view]+' · '+siteName;
+ const title=()=>view==='home'?'My DApp Home · '+siteName:names[view]+' · '+siteName;
  function go(url){
   if(location.hash!==url)location.hash=url;
   else route();
@@ -227,6 +229,11 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
  }
  function prepare(seg,q,h){
   version++;
+  if(desktop.prepare(h)){
+   if(panel.open)panel.close();
+   view='home';previous=h;
+   return desktop.markup();
+  }
   if(!active()){if(panel.open)panel.close();view='';previous='';return null;}
   const old=view,changed=previous!==h;
   const root=seg==='explore'&&!q.cat&&!q.source;
@@ -265,5 +272,5 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
  }
  screen.addEventListener('change',route);
  for(const name of ['catalog:auth-changed','catalog:favorites-updated'])window.addEventListener(name,()=>{if(view==='saved')renderList()});
- return {active,prepare,updateRanking,addRating,title};
+ return {active,prepare,updateRanking,addRating,title,mountHome:desktop.mount,deferCatalog:desktop.deferCatalog};
 }

@@ -195,6 +195,7 @@ const headerSection=document.getElementById('admin-header-section');if(headerSec
 if(quickRoute!==h){quickRoute=h;quickSearch.value=seg==='search'?(q.q||''):'';}renderQuickMatches();
 const phone=mobile.prepare(seg,q,h);
 app.innerHTML=phone??(seg==='app'?V.app(path.split('/')[2]):(V[seg]||(()=>'<p style="padding:80px 0;text-align:center">Nothing here. <a href="#/" style="text-decoration:underline">Back home</a></p>'))(q));
+if(document.body.classList.contains('dapp-home'))mobile.mountHome();
 if(mobile.active()&&seg==='app')mobile.addRating(path.split('/')[2]);
 if(personal)mountPersonalDashboard();
 if(seg==='admin') { const target=document.getElementById('admin-dashboard'); void getAdministratorAccess().then(access=>startAdminDashboard(target,access,{initialPanel:q.tab==='editor'?'editor':'overview'})).catch(()=>{if(target?.isConnected)target.textContent='Administrator access is unavailable.'}); }
@@ -355,7 +356,7 @@ const applyCatalog = data => {
  P=records;
 };
 let catalogLoadVersion=0;
-const renderCatalogRoute=()=>{if(!/^#\/(admin|profile|dashboard)(?:[/?]|$)/.test(location.hash))route();};
+const renderCatalogRoute=()=>{if(!mobile.deferCatalog()&&!/^#\/(admin|profile|dashboard)(?:[/?]|$)/.test(location.hash))route();};
 async function refreshFeatured(){
  const request=++featuredRequest;
  let ids,state;

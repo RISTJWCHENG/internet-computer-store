@@ -339,3 +339,7 @@ At widths up to 700px, public pages use a mobile store header, search, five bott
 ## 2026-12-17 — DApp card alignment
 
 Standard DApp cards place the identity beside the round logo, social controls at top right, and equal actions in one row. Mobile lists and horizontal discovery shelves reuse the shared card; Spotlight retains its editorial design.
+
+## 2026-12-17 — Personal mobile DApp home
+
+On phones, the default store URL opens the DApp home for authenticated users and Explore for guests. Saved apps launch from a four-column grid. The lower-right account menu opens Explore IC Apps Store, with My DApp Home available from the store. Positions persist per account in local browser storage.
