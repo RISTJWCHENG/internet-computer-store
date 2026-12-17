@@ -436,3 +436,5 @@ Published ac2213f to the existing frontend. Verified certified HTML, stylesheet 
 ## 2026-12-17 — Standalone mobile launcher
 
 Generated the standalone manifest from the site configuration. Shared the exact HTTPS origin list with the deployment policy. Tested public landing pages in isolated mobile frames; did not test third-party sign-in. Production build, 31 unit tests, the responsive browser suite and Chromium installability checks passed. Touch emulation verified a 390x844 viewer, no popup, return, drag and paging. The isolated suite exercised standalone and fullscreen paths. External websites can change their framing policy; the original-site link remains available. No backend changes.
+
+Published 8a6e763 to the existing frontend. Verified certified HTML, standalone manifest, icon, stylesheet and script responses and restoration of the original upload permissions.

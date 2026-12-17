@@ -6,7 +6,7 @@
       "j55bm-ozmq4-76k7v-kfbtd-2etxi-ejpg2-x5t2h-cfpmr-cqqoy-btyud-bae",
       "2up5l-veujr-dgwm2-3dmjr-pr5hv-hoiah-57y6p-sjh2n-oqaep-uissi-mqe"
     ],
-    "cycles": "1948315476694"
+    "cycles": "1946227199842"
   },
   "backend": {
     "id": "ufzkd-paaaa-aaaab-ahcqq-cai",
@@ -19,8 +19,8 @@
     "upgradedAt": "2026-12-16T15:22:59.221Z"
   },
   "assets": [
-    "/assets/index-C26HbEyg.css",
-    "/assets/index-DZpeslNv.js",
+    "/assets/index-C2xDhuDY.js",
+    "/assets/index-jdVWG1yo.css",
     "/catalog-16-dots.js",
     "/catalog-favorites-login-dialog.js",
     "/catalog-ui-v2.js",
@@ -28,7 +28,8 @@
     "/projects.json",
     "/site-favicon.png",
     "/site-logo.png",
+    "/store-manifest.json",
     "/"
   ],
-  "deployedAt": "2026-12-17T01:28:08.725Z"
+  "deployedAt": "2026-12-17T16:42:57.188Z"
 }
