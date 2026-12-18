@@ -371,3 +371,7 @@ At 1360px and wider, SNS Apps now shows four rows of five per page. Other direct
 ## 2026-12-18 — App card corners
 
 Shared app cards now use 16px corners and 6px corners on both bottom actions. Button height remains 28px.
+
+## 2026-12-18 — Infrastructure icon discovery
+
+All 13 current Infrastructure cards resolve to bundled icons. Other HTTPS origins try ICO, SVG, PNG and Apple touch icons in sequence before the generic network symbol.

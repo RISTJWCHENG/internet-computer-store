@@ -1,5 +1,5 @@
 import {RESOURCE_GROUPS,RESOURCE_TYPES,filterResources,isResource,selectResources,resourceUrl} from './resource-model.js';
-import {esc,projectCard} from './project-card.js';
+import {esc,projectCard,handleLogoError} from './project-card.js';
 const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${{
  link:'<path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
@@ -47,7 +47,7 @@ export function renderInfrastructure(records,state='ready'){
 
 export function mountInfrastructure(root,records,state='ready'){
  if(!root)return;
- root.addEventListener('error',event=>{if(event.target?.classList?.contains('catalog-project-logo'))event.target.remove();},true);
+ root.ownerDocument.addEventListener('error',handleLogoError,true);
  const input=root.querySelector('#infra-search'),target=root.querySelector('#infra-results'),count=root.querySelector('#infra-count');
  const hasResources=selectResources(records).length>0;
  const buttons=root.querySelectorAll('[data-infra-group]');

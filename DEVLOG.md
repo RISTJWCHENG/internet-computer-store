@@ -468,3 +468,7 @@ Published be9a022 to the existing frontend and verified certified HTML and asset
 Changed only the shared card and paired action radii. Production build passed. Verified computed sizes on ICPSwap at 1920, 1360, 390 and 320px with the live catalog. Both buttons measured 28px high at every width, and desktop and mobile captures showed the new corners.
 
 Published 5a836f0 to the existing frontend and verified certified HTML and assets. Original upload permissions restored and verified.
+
+## 2026-12-18 — Infrastructure icon discovery
+
+MULTI/DEX returned HTML for /favicon.ico and advertised /favicon.svg. Included the official SVG, caffeine.ai/favicons/favicon.svg and oisy.com/favicon.ico. Added bounded same-origin fallback for unknown resource icons. Production build, 34 unit checks and the Infrastructure browser suite passed. Verified 13/13 icons at 1920 and 390px using live directory data with external images blocked, and visually checked MULTI/DEX at both widths.

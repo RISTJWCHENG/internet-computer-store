@@ -266,3 +266,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-18 — App card corners
 
 - [x] Soften card rounding and change paired pill actions to slightly rounded rectangles.
+
+## 2026-12-18 — Infrastructure icon discovery
+
+- [x] Restore MULTI/DEX and Caffeine.AI marks and support alternative favicon formats for new resources.

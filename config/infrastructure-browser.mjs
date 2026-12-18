@@ -19,11 +19,22 @@ try{
  browser=await chromium.launch({headless:true});
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
-  await page.route('**/favicon.ico',route=>route.abort());
+  const iconRequests=[];
+  await page.route(/^https:\/\/[^/]+\.example\.org\//,route=>{
+   const url=new URL(route.request().url());
+   if(url.hostname==='cloud.example.org'){
+    iconRequests.push(url.pathname);
+    // Playwright may suppress /favicon.ico before the request reaches this handler.
+    if(url.pathname==='/favicon.ico')return route.fulfill({contentType:'text/html',body:'<html>Not an image</html>'});
+    if(url.pathname==='/favicon.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="16"/></svg>'});
+   }
+   return route.abort();
+  });
   await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true}).waitFor();
   assert.equal(await page.locator('.catalog-project-card').count(),5);assert.equal(await page.locator('.catalog-vote').count(),0);
-  await page.waitForFunction(()=>document.querySelectorAll('.catalog-project-logo').length===0);
-  assert.equal(await page.locator('.catalog-reference-card .logo > svg:visible').count(),5);
+  await page.waitForFunction(()=>document.querySelectorAll('.catalog-project-logo').length===1&&document.querySelector('.catalog-project-logo').naturalWidth===32);
+  assert.deepEqual(iconRequests.filter(path=>path!=='/favicon.ico'),['/favicon.svg']);
+  assert.equal(await page.locator('.catalog-reference-card .logo:not(:has(img)) > svg:visible').count(),4);
   assert.equal(await page.getByRole('link',{name:'Add a resource',exact:true}).count(),0);
   const groups=page.getByRole('group',{name:'Resource categories'});
   assert.deepEqual(await groups.getByRole('button').allTextContents(),['All','Network','Data','Dev Tools','Cloud','Identity & Security']);

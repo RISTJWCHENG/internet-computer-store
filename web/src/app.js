@@ -1,5 +1,5 @@
 import {createMobileStore} from './mobile-store.js'
-import {esc,safe,ext,logo,projectCard} from './project-card.js'
+import {esc,safe,ext,logo,projectCard,handleLogoError} from './project-card.js'
 import {renderPersonalDashboard,mountPersonalDashboard} from './personal-dashboard.js'
 import site from '../../config/site.json'
 import { normalizeCategories } from './catalog-categories.js'
@@ -28,7 +28,7 @@ const emptyCatalogMessage=()=>catalogState==='loading'
  ? '<p class="mute" role="alert">The dApp catalog could not be loaded. Please refresh to try again.</p>'
  : '<p class="mute">No projects in this section yet.</p>';
 const IDN={discovered:'Automatically discovered',claimed:'Developer claimed',verified:'Verified identity'};
-document.addEventListener('error',e=>{if(e.target?.classList?.contains('catalog-project-logo'))e.target.remove()},true);
+document.addEventListener('error',handleLogoError,true);
 const grid=items=>`<div class="grid">${items.map(projectCard).join('')}</div>`;
 /* CATALOG_CATEGORY_NAMES_V1: visible labels only, canonical data unchanged. */
   const catalogCategoryLabel=(category)=>({

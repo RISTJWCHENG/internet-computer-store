@@ -37,11 +37,23 @@ const resourceMarks=new Map([
  ['https://icp.ninja','ninja.ico'],
  ['https://opencloud.org','opencloud.ico'],
  ['https://github.com','github.ico'],
+ ['https://multidex.ai','multidex.svg'],
+ ['https://caffeine.ai','caffeine.svg'],
+ ['https://oisy.com','oisy.ico'],
 ]);
 
+const iconPaths=['/favicon.ico','/favicon.svg','/favicon.png','/apple-touch-icon.png'];
 export function resourceIconUrl(website){
  const url=resourceUrl(website);
  if(!url)return '';
  const mark=resourceMarks.get(new URL(url).origin);
- return mark?'./resource-icons/'+mark:new URL('/favicon.ico',url).href;
+ return mark?'./resource-icons/'+mark:new URL(iconPaths[0],url).href;
+}
+
+export function nextResourceIcon(src){
+ const current=resourceUrl(src);
+ if(!current)return '';
+ const url=new URL(current);
+ const index=iconPaths.indexOf(url.pathname);
+ return index>=0&&index+1<iconPaths.length?url.origin+iconPaths[index+1]:'';
 }
