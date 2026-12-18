@@ -367,3 +367,7 @@ Only manually curated infrastructure resources use bundled marks and resource me
 ## 2026-12-18 — Four SNS rows per wide page
 
 At 1360px and wider, SNS Apps now shows four rows of five per page. Other directories and smaller layouts retain their previous page sizes.
+
+## 2026-12-18 — App card corners
+
+Shared app cards now use 16px corners and 6px corners on both bottom actions. Button height remains 28px.

@@ -462,3 +462,7 @@ Published 182c1c9 to the existing frontend and verified certified HTML and asset
 Production build and responsive browser tests passed, including narrowing the grid and returning from an obsolete third page. Verified the live SNS catalog in Chromium at 1920px: 5+5+5+5 and 5+5+2 across two pages, all 32 distinct projects accounted for.
 
 Published be9a022 to the existing frontend and verified certified HTML and assets. Original upload permissions restored and verified.
+
+## 2026-12-18 — App card corners
+
+Changed only the shared card and paired action radii. Production build passed. Verified computed sizes on ICPSwap at 1920, 1360, 390 and 320px with the live catalog. Both buttons measured 28px high at every width, and desktop and mobile captures showed the new corners.

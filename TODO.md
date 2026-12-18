@@ -262,3 +262,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-18 — Four SNS rows per wide page
 
 - [x] Increase the five-column SNS page from three to four rows.
+
+## 2026-12-18 — App card corners
+
+- [x] Soften card rounding and change paired pill actions to slightly rounded rectangles.
