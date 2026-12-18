@@ -355,3 +355,7 @@ The mobile launcher supports standalone installation. Reviewed landing pages for
 ## 2026-12-18 — Infrastructure icons
 
 The ten published Infrastructure entries now use six local icon assets selected by exact HTTPS origin. Unmapped resources still try the origin favicon and display a network symbol on failure. The project logo field remains unused for Infrastructure.
+
+## 2026-12-18 — Full rows on SNS Apps
+
+Paginated Explore directories use 15 results at the five-column breakpoint and 12 on smaller grids. Final pages show only remaining records.

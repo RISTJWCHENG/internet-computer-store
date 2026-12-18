@@ -129,6 +129,10 @@ document.addEventListener('click',event=>{
  field.addEventListener('blur',reset);
 });
 
+const wideCatalog=matchMedia('(min-width: 1360px)');
+wideCatalog.addEventListener('change',()=>{
+ if(document.getElementById('cats'))route();
+});
 const exploreTitle=topic=>`Explore the Internet Computer ${topic}`;
 const V={
 profile(){return renderPersonalDashboard('profile')},
@@ -141,7 +145,31 @@ catalogPagedSection('more','More Projects')+
 (catalogSectionItems('viewed').length?catalogPagedSection('viewed','Recently Viewed'):'')},
 search(q){const pg=+q.page||1,sort=q.sort||'relevance',all=find({...q,sort}),sl=all.slice((pg-1)*6,pg*6),b=`/search?q=${encodeURIComponent(q.q||'')}&cat=${encodeURIComponent(q.cat||'')}&sort=${sort}`;
 return`<div class="page"><h1>${!q.q && q.sort==="updated"?"Discover Newly Indexed Projects":"Search"}</h1><div class="row" style="margin-top:20px;flex-wrap:wrap;gap:16px">${chips(BROWSE_CATS,q.cat,'cat')}<label style="margin-left:auto;display:flex;gap:8px;align-items:center;margin:0">Sort <select id="sort" style="width:auto"><option value="relevance">Relevance</option><option value="alpha"${sort==='alpha'?' selected':''}>A–Z</option><option value="updated"${sort==='updated'?' selected':''}>Recently updated</option></select></label></div><div style="margin-top:24px" aria-live="polite" id="remote-search-results"><p class="mute" style="font-size:14px;margin-bottom:12px">${all.length} result${all.length===1?'':'s'}${q.q?` for “${esc(q.q)}”`:''}</p>${all.length?grid(sl)+pager(all.length,pg,6,b):'<p class="glass card mute" style="padding:40px;text-align:center">No projects match yet. Try a different keyword or clear the filters.</p>'}</div></div>`},
-explore(q){if(q.cat==='Websites'&&!q.source){const all=find({cat:'Websites',sort:'alpha'}),pageSize=12,pg=Math.min(Math.max(1,Math.floor(Number(q.page)||1)),Math.max(1,Math.ceil(all.length/pageSize)));return `<div class="page catalog-explore-sections" id="cats"><h1>${exploreTitle('Websites')}</h1><p class="mute" style="margin:12px 0 24px">Personal sites, portfolios and independent websites on the Internet Computer.</p>${all.length?grid(all.slice((pg-1)*pageSize,pg*pageSize))+pager(all.length,pg,pageSize,'/explore?cat=Websites'):catalogState==='loading'?'<p class="mute" role="status">Loading websites…</p>':catalogState==='error'?'<p class="mute" role="alert">Websites could not be loaded. Please refresh to try again.</p>':'<div class="websites-empty" style="padding:32px;border:1px solid var(--line);border-radius:14px"><h2>No websites listed yet</h2><p class="mute">Personal websites and portfolios will appear here once they are listed.</p></div>'}</div>`;}if(q.cat==='Infrastructure'&&!q.source)return renderInfrastructure(P,catalogState);if(!q.cat&&!q.source){return '<div class="page catalog-explore-sections">'+V.home()+'</div>';}const pg=+q.page||1,all=find({cat:q.cat,source:q.source,sort:'alpha'}),pageSize=(q.source==='sns'||q.cat==='Community Apps')?12:9;return`<div class="page catalog-explore-sections" id="cats"><h1>${exploreTitle(q.source==='sns'?'Community DAOs':q.cat==='Community Apps'?'Community Apps':'Ecosystem')}</h1>${noteHTML()}${chips(BROWSE_CATS,q.cat,'cat')}<div style="margin-top:24px">${all.length?grid(all.slice((pg-1)*pageSize,pg*pageSize))+(q.source==='sns'?snsNumberPager(all.length,pg,pageSize,`/explore?cat=${encodeURIComponent(q.cat||'')}&source=${encodeURIComponent(q.source||'')}`):pager(all.length,pg,pageSize,`/explore?cat=${encodeURIComponent(q.cat||'')}&source=${encodeURIComponent(q.source||'')}`,1)):'<p class="glass card mute" style="padding:40px;text-align:center">No projects in this category yet.</p>'}</div></div>`},
+explore(q){
+ if(q.cat==='Infrastructure'&&!q.source)return renderInfrastructure(P,catalogState);
+ if(!q.cat&&!q.source)return '<div class="page catalog-explore-sections">'+V.home()+'</div>';
+
+ const all=find({cat:q.cat,source:q.source,sort:'alpha'});
+ // Three rows on five-column screens. Twelve divides evenly into every narrower grid.
+ const pageSize=wideCatalog.matches?15:12;
+ const pages=Math.max(1,Math.ceil(all.length/pageSize));
+ const pg=Math.max(1,Math.min(pages,Math.floor(Number(q.page)||1)));
+ // Do not discard deep links while additional catalog batches are loading.
+ if(catalogState==='ready'&&q.page&&String(pg)!==q.page){
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  params.set('page',String(pg));
+  history.replaceState(history.state,'','#/explore?'+params.toString().replaceAll('+','%20'));
+ }
+ const cards=grid(all.slice((pg-1)*pageSize,pg*pageSize));
+ if(q.cat==='Websites'&&!q.source){
+  return `<div class="page catalog-explore-sections" id="cats"><h1>${exploreTitle('Websites')}</h1><p class="mute" style="margin:12px 0 24px">Personal sites, portfolios and independent websites on the Internet Computer.</p>${all.length?cards+pager(all.length,pg,pageSize,'/explore?cat=Websites'):catalogState==='loading'?'<p class="mute" role="status">Loading websites…</p>':catalogState==='error'?'<p class="mute" role="alert">Websites could not be loaded. Please refresh to try again.</p>':'<div class="websites-empty" style="padding:32px;border:1px solid var(--line);border-radius:14px"><h2>No websites listed yet</h2><p class="mute">Personal websites and portfolios will appear here once they are listed.</p></div>'}</div>`;
+ }
+ const topic=q.source==='sns'?'Community DAOs':q.cat==='Community Apps'?'Community Apps':'Ecosystem';
+ const base=`/explore?cat=${encodeURIComponent(q.cat||'')}&source=${encodeURIComponent(q.source||'')}`;
+ const content=all.length?cards+pager(all.length,pg,pageSize,base,true)
+  :'<p class="glass card mute" style="padding:40px;text-align:center">No projects in this category yet.</p>';
+ return `<div class="page catalog-explore-sections" id="cats"><h1>${exploreTitle(topic)}</h1>${noteHTML()}${chips(BROWSE_CATS,q.cat,'cat')}<div style="margin-top:24px">${content}</div></div>`;
+},
 games(q){return`<div class="page"><h1>ICP Games</h1><p class="mute" style="margin:12px 0 20px">Published ICP games from the live search index. Listings are not security endorsements.</p><div id="catalog-live-games" aria-live="polite"><p class="mute">Loading published games...</p></div></div>`},
 app(slug){const p=P.find(x=>x.slug===slug);if(!p)return'<p style="padding:80px 0;text-align:center">Project not found. <a href="#/explore" style="text-decoration:underline">Browse all projects</a></p>';rememberViewed(p.slug);const rel=P.filter(x=>x!==p&&x.cats.some(c=>p.cats.includes(c))).slice(0,3);
 return`<div class="page catalog-app-detail"><div class="row" style="flex-wrap:wrap;gap:16px">${logo(p,64)}<div><h1 style="font-size:26px;font-weight:600">${esc(p.name)}</h1><div class="row" style="gap:6px;margin-top:6px"><span class="tag">${IDN[p.idn]}</span>${p.demo?'<span class="tag demo">Demo data</span>':''}</div></div><div class="row" style="margin-left:auto">${ext(p.play||p.url,'Launch application',1)}${ext(p.gh,'GitHub')}</div></div><p class="mute" style="max-width:760px;margin-top:24px">${esc(p.desc)}</p><p class="note" style="max-width:760px;margin:24px 0">Being listed does not mean this project is safe, audited, or endorsed. “Verified identity” only means ownership was proven.</p><dl>${resourceDetails(p)}<div><dt>Category & tags</dt><dd>${esc(p.cats.join(', '))} · ${p.tags.map(t=>'#'+esc(t)).join(' ')}</dd></div><div><dt>Official website</dt><dd>${esc(p.url)}</dd></div><div><dt>Related canister IDs</dt><dd>${p.cans.length?p.cans.map(c=>esc(c.id)+' ('+esc(c.role)+')').join(', '):'None recorded'}</dd></div><div><dt>Data sources</dt><dd>${p.srcs.map(x=>esc(x.t)+', collected '+esc(String(x.at).slice(0,10))).join('; ')||'None'}</dd></div><div><dt>Last website check</dt><dd>${p.ver?esc(p.ver.slice(0,10))+' ('+esc(p.websiteStatus||'up')+')':'Not checked'}</dd></div><div><dt>Developer claim</dt><dd>${{discovered:'Unclaimed',claimed:'Claimed, pending proof review',verified:'Claimed and verified'}[p.idn]}</dd></div></dl>${rel.length?sec('Related projects',grid(rel)):''}</div>`},

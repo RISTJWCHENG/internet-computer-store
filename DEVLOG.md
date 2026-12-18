@@ -444,3 +444,7 @@ Published 8a6e763 to the existing frontend. Verified certified HTML, standalone 
 Bundled icons from internetcomputer.org/favicon.svg (shared ICP mark for the Dashboard API, Dashboard, JS SDK and CLI), id.ai/favicon.svg, the linked status.internetcomputer.org shortcut icon and the original GitHub, OpenCloud and ICP Ninja favicons. Icons remain part of the frontend; no changes to project records. Chromium decoded all 10 icons at 1880px and 390px with external images blocked. Production build, 32 unit tests, Infrastructure and personal dashboard browser suites passed.
 
 Published 8e811eb to the existing frontend. Verified certified responses for all six bundled marks, HTML, manifest, app icon, stylesheet and script, and verified restoration of original upload permissions.
+
+## 2026-12-18 — Full rows on SNS Apps
+
+The previous 12-item SNS slice left three empty cells even with results on the next page. Switched to 15 at 1360px, kept the smaller layouts divisible by their column counts and synchronized invalid page numbers after the catalog loads. Verified the production build, 32 unit checks and the responsive browser suite (including resize from page three to a two-page layout). Chromium with live catalog data at 1920px showed 5+5+5, 5+5+5 and 2, covering all 32 distinct SNS projects once.

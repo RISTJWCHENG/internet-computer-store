@@ -355,6 +355,33 @@ try{
  assert.equal(await recent.getByRole('button',{name:'Next page'}).isEnabled(),false);
  assert.equal(await recent.locator('.grid h3').count(),1);
  await pageInput.fill('0');await pageInput.press('Enter');assert.equal(await pageInput.inputValue(),'1');
+ if(width===1920){
+  await page.evaluate(()=>{
+   window.__testCatalog=Array.from({length:29},(_,i)=>({
+    ...window.__testCatalog[0],id:'sns-'+i,slug:'sns-'+i,name:'SNS '+String(i).padStart(2,'0'),sources:[{sourceType:'sns'}]
+   }));
+   dispatchEvent(new Event('catalog:projects-updated'));
+  });
+  await page.locator('.navrow').getByRole('link',{name:'SNS Apps'}).click();
+  const snsCards=page.locator('#cats .catalog-reference-card');
+  await snsCards.nth(14).waitFor();
+  const rows=await snsCards.evaluateAll(nodes=>nodes.map(el=>el.offsetTop));
+  assert.deepEqual([...new Set(rows)].map(y=>rows.filter(top=>top===y).length),[5,5,5]);
+  const names=await snsCards.locator('h3').allTextContents();
+  await page.getByRole('link',{name:'Next page'}).click();
+  await page.locator('.sns-number-page.selected[aria-label="Page 2"]').waitFor();
+  assert.equal(await snsCards.count(),14);
+  assert.equal(new Set([...names,...await snsCards.locator('h3').allTextContents()]).size,29);
+  await page.setViewportSize({width:1280,height:1000});
+  await page.waitForFunction(()=>document.querySelectorAll('#cats .catalog-reference-card').length===12);
+  await page.getByRole('link',{name:'Page 3',exact:true}).click();
+  await page.locator('.sns-number-page.selected[aria-label="Page 3"]').waitFor();
+  assert.equal(await snsCards.count(),5);
+  await page.setViewportSize({width,height:1000});
+  await page.locator('.sns-number-page.selected[aria-label="Page 2"]').waitFor();
+  assert.equal(await snsCards.count(),14);
+  assert.ok(page.url().endsWith('&page=2'));
+ }
  }
  await page.goto('http://127.0.0.1:5176/#/dashboard');await page.getByRole('heading',{name:'Welcome, Alice',exact:true}).waitFor();
 

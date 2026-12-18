@@ -250,3 +250,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-18 — Infrastructure icons
 
 - [x] Replace missing Infrastructure initials with locally served marks and verify current cards with third-party image requests blocked.
+
+## 2026-12-18 — Full rows on SNS Apps
+
+- [x] Align SNS Apps and related Explore directory page sizes with the grid and clamp obsolete page links.
