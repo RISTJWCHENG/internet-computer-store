@@ -456,3 +456,7 @@ Published 4de1b5e to the existing frontend. Verified certified HTML, assets and 
 The original SNS category caused the card to discard its supplied logo and request a non-image favicon. Scoped resource handling by provenance, made the payment rule shared between discovery and old SNS records, and recovered 10px of title space in medium cards. Compared current screened projects: only Menese Privacy changed. Verified live 512px SNS logo, full title at 1920px, Finance filtering at 1920/390, app detail, production build, 34 unit checks and the Infrastructure and personal dashboard suites. Existing stored data remains under scheduled importer control.
 
 Published 182c1c9 to the existing frontend and verified certified HTML and assets. Original upload permissions restored and verified.
+
+## 2026-12-18 — Four SNS rows per wide page
+
+Production build and responsive browser tests passed, including narrowing the grid and returning from an obsolete third page. Verified the live SNS catalog in Chromium at 1920px: 5+5+5+5 and 5+5+2 across two pages, all 32 distinct projects accounted for.

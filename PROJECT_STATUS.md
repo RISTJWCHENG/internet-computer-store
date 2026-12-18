@@ -363,3 +363,7 @@ Paginated Explore directories use 15 results at the five-column breakpoint and 1
 ## 2026-12-18 — SNS app identity and payment classification
 
 Only manually curated infrastructure resources use bundled marks and resource metadata. SNS projects retain their own logos. Shielded ledger payments are categorized as DeFi when generic infrastructure wording would otherwise win.
+
+## 2026-12-18 — Four SNS rows per wide page
+
+At 1360px and wider, SNS Apps now shows four rows of five per page. Other directories and smaller layouts retain their previous page sizes.

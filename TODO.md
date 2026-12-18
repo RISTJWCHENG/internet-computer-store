@@ -258,3 +258,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-18 — SNS app identity and payment classification
 
 - [x] Correct Menese Privacy in SNS cards, Finance filters and app details. Apply the same rule to subsequent crawler imports.
+
+## 2026-12-18 — Four SNS rows per wide page
+
+- [x] Increase the five-column SNS page from three to four rows.

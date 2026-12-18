@@ -364,13 +364,13 @@ try{
   });
   await page.locator('.navrow').getByRole('link',{name:'SNS Apps'}).click();
   const snsCards=page.locator('#cats .catalog-reference-card');
-  await snsCards.nth(14).waitFor();
+  await snsCards.nth(19).waitFor();
   const rows=await snsCards.evaluateAll(nodes=>nodes.map(el=>el.offsetTop));
-  assert.deepEqual([...new Set(rows)].map(y=>rows.filter(top=>top===y).length),[5,5,5]);
+  assert.deepEqual([...new Set(rows)].map(y=>rows.filter(top=>top===y).length),[5,5,5,5]);
   const names=await snsCards.locator('h3').allTextContents();
   await page.getByRole('link',{name:'Next page'}).click();
   await page.locator('.sns-number-page.selected[aria-label="Page 2"]').waitFor();
-  assert.equal(await snsCards.count(),14);
+  assert.equal(await snsCards.count(),9);
   assert.equal(new Set([...names,...await snsCards.locator('h3').allTextContents()]).size,29);
   await page.setViewportSize({width:1280,height:1000});
   await page.waitForFunction(()=>document.querySelectorAll('#cats .catalog-reference-card').length===12);
@@ -379,7 +379,7 @@ try{
   assert.equal(await snsCards.count(),5);
   await page.setViewportSize({width,height:1000});
   await page.locator('.sns-number-page.selected[aria-label="Page 2"]').waitFor();
-  assert.equal(await snsCards.count(),14);
+  assert.equal(await snsCards.count(),9);
   assert.ok(page.url().endsWith('&page=2'));
  }
  }

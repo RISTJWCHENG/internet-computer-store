@@ -150,8 +150,9 @@ explore(q){
  if(!q.cat&&!q.source)return '<div class="page catalog-explore-sections">'+V.home()+'</div>';
 
  const all=find({cat:q.cat,source:q.source,sort:'alpha'});
- // Three rows on five-column screens. Twelve divides evenly into every narrower grid.
- const pageSize=wideCatalog.matches?15:12;
+ // Five cards per wide row; narrower grids share a 12-card page.
+ const wideRows=q.source==='sns'?4:3;
+ const pageSize=wideCatalog.matches?5*wideRows:12;
  const pages=Math.max(1,Math.ceil(all.length/pageSize));
  const pg=Math.max(1,Math.min(pages,Math.floor(Number(q.page)||1)));
  // Do not discard deep links while additional catalog batches are loading.
