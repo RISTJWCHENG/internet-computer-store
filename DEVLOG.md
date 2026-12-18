@@ -460,3 +460,5 @@ Published 182c1c9 to the existing frontend and verified certified HTML and asset
 ## 2026-12-18 — Four SNS rows per wide page
 
 Production build and responsive browser tests passed, including narrowing the grid and returning from an obsolete third page. Verified the live SNS catalog in Chromium at 1920px: 5+5+5+5 and 5+5+2 across two pages, all 32 distinct projects accounted for.
+
+Published be9a022 to the existing frontend and verified certified HTML and assets. Original upload permissions restored and verified.
