@@ -448,3 +448,5 @@ Published 8e811eb to the existing frontend. Verified certified responses for all
 ## 2026-12-18 — Full rows on SNS Apps
 
 The previous 12-item SNS slice left three empty cells even with results on the next page. Switched to 15 at 1360px, kept the smaller layouts divisible by their column counts and synchronized invalid page numbers after the catalog loads. Verified the production build, 32 unit checks and the responsive browser suite (including resize from page three to a two-page layout). Chromium with live catalog data at 1920px showed 5+5+5, 5+5+5 and 2, covering all 32 distinct SNS projects once.
+
+Published 4de1b5e to the existing frontend. Verified certified HTML, assets and restoration of the original upload permissions.
