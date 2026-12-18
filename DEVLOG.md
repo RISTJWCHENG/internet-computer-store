@@ -442,3 +442,5 @@ Published 8a6e763 to the existing frontend. Verified certified HTML, standalone 
 ## 2026-12-18 — Infrastructure icons
 
 Bundled icons from internetcomputer.org/favicon.svg (shared ICP mark for the Dashboard API, Dashboard, JS SDK and CLI), id.ai/favicon.svg, the linked status.internetcomputer.org shortcut icon and the original GitHub, OpenCloud and ICP Ninja favicons. Icons remain part of the frontend; no changes to project records. Chromium decoded all 10 icons at 1880px and 390px with external images blocked. Production build, 32 unit tests, Infrastructure and personal dashboard browser suites passed.
+
+Published 8e811eb to the existing frontend. Verified certified responses for all six bundled marks, HTML, manifest, app icon, stylesheet and script, and verified restoration of original upload permissions.
