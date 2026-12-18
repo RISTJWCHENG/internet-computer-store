@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T09:59:10.550Z",
+  "generatedAt": "2026-12-18T09:46:13.159Z",
   "records": [
     {
       "id": "app-sonic-ooo",
@@ -32,7 +32,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -100,7 +100,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -134,7 +134,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -202,7 +202,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -236,7 +236,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -270,7 +270,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -304,7 +304,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -372,7 +372,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -406,7 +406,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -440,7 +440,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -474,7 +474,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -508,7 +508,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -542,7 +542,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -576,7 +576,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -610,7 +610,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -618,7 +618,7 @@
       "id": "meneseprotocol-io",
       "name": "Menese Privacy",
       "description": "The Menese privacy infrastructure: shielded ledgers on the Internet Computer that let people hold and send ICP and ckBTC privately, with every payment checked by a zero-knowledge proof inside the canister, and a key directory that gives each person their viewing keys through vetKeys. The DAO owns it, and stakers earn from its fees.",
-      "category": "Infrastructure",
+      "category": "DeFi",
       "websiteUrl": "https://www.meneseprotocol.io/",
       "logoUrl": "https://dfinity-dashboard-assets.dashboard.internetcomputer.org/snses/cwoow-saaaa-aaaaq-aafiq-cai/logo_1794953089",
       "githubUrl": "",
@@ -644,7 +644,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -678,7 +678,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -712,7 +712,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -746,7 +746,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -780,7 +780,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -814,7 +814,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -848,7 +848,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -882,7 +882,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -916,7 +916,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -950,7 +950,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -984,7 +984,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     },
@@ -1018,41 +1018,7 @@
         {
           "sourceType": "sns",
           "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
-        }
-      ]
-    },
-    {
-      "id": "yuku-app",
-      "name": "Yuku AI",
-      "description": "Yuku AI is a groundbreaking platform at the intersection of AI and Web3, empowering users with decentralized AI agents, immersive 3D spaces, and a dynamic marketplace for AI assets. By combining AI Agent DID, Social and Payment on-chain Protocols, Yuku AI enables seamless collaboration and innovation across digital and real-world ecosystems. It's not just a platform—it's a launchpad for the next e",
-      "category": "AI",
-      "websiteUrl": "https://yuku.app/",
-      "logoUrl": "https://dfinity-dashboard-assets.dashboard.internetcomputer.org/snses/cj5nf-5yaaa-aaaaq-aacxq-cai/logo_1750088078",
-      "githubUrl": "",
-      "source": "sns",
-      "status": "published",
-      "relationship": "unverified",
-      "evidenceUrl": "",
-      "updatedAt": "",
-      "tags": [
-        "sns"
-      ],
-      "canisters": [
-        {
-          "canisterId": "cj5nf-5yaaa-aaaaq-aacxq-cai",
-          "role": "sns-root"
-        },
-        {
-          "canisterId": "atbfz-diaaa-aaaaq-aacyq-cai",
-          "role": "ledger"
-        }
-      ],
-      "sources": [
-        {
-          "sourceType": "sns",
-          "sourceUrl": "https://sns-api.internetcomputer.org/api/v2/snses",
-          "collectedAt": "2026-12-17T09:58:56.976Z"
+          "collectedAt": "2026-12-18T09:46:00.515Z"
         }
       ]
     }
