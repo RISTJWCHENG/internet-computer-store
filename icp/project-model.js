@@ -1,3 +1,5 @@
+import {isPrivatePaymentApp} from '../config/payment-category.js';
+
 export function toCanisterProject(record, source='manual') {
   return {
     id:String(record.id||''),name:String(record.name||''),description:String(record.description||''),
@@ -13,5 +15,8 @@ export function toCanisterProject(record, source='manual') {
 export function fromCanisterProject(record) {
   let updatedAt=record.updatedAt;
   if(/^\d+$/.test(updatedAt)){const date=new Date(Number(BigInt(updatedAt)/1_000_000n));updatedAt=Number.isNaN(+date)?'':date.toISOString();}
-  return {...record,slug:record.id,categories:[record.category],updatedAt,websiteStatus:'unchecked',lastVerifiedAt:'',categorySource:record.source};
+  // Previously indexed SNS records may still have the older heuristic category.
+  const category=record.source==='sns'&&record.category==='Infrastructure'&&isPrivatePaymentApp(record.description)
+    ? 'DeFi' : record.category;
+  return {...record,category,slug:record.id,categories:[category],updatedAt,websiteStatus:'unchecked',lastVerifiedAt:'',categorySource:record.source};
 }

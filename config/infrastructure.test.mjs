@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {renderInfrastructure,resourceDetails} from '../web/src/infrastructure.js';
+import {projectCard} from '../web/src/project-card.js';
 import {resourceIconUrl,resourceTypeForTags,withResourceType,newResourceId,resourceUrl,filterResources} from '../web/src/resource-model.js';
 const resource=(changes={})=>({name:'Network Explorer',desc:'Network activity and statistics',slug:'manual-example',url:'https://network.example.org/',source:'manual',status:'published',cats:['Infrastructure'],tags:['resource-type:network'],resourceType:'network',relationship:'protocol',evidenceUrl:'https://source.example.org/',...changes});
 test('resource metadata preserves custom tags while changing only the selected type',()=>{
@@ -13,6 +14,13 @@ test('resource identifiers and external URLs match native backend contracts',()=
 });
 test('resource directory excludes drafts, crawler listings and unsafe external URLs',()=>{
  const records=[resource(),resource({source:'sns'}),resource({status:'draft'}),resource({url:'javascript:alert(1)'}),resource({cats:['Games']})];assert.equal(filterResources(records).length,1);
+});
+test('SNS apps in the infrastructure category keep their SNS logo and app details',()=>{
+ const app=resource({source:'sns',logoUrl:'https://assets.example.org/sns-logo.png'});
+ const card=projectCard(app);
+ assert.match(card,/src="https:\/\/assets\.example\.org\/sns-logo\.png"/);
+ assert.doesNotMatch(card,/favicon\.ico/);
+ assert.equal(resourceDetails(app),'');
 });
 test('resource search and type filters use names, descriptions and hostnames',()=>{
  const records=[resource(),resource({name:'SDK Guide',desc:'Build applications',url:'https://docs.example.org',resourceType:'developer'})];

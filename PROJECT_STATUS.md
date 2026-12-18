@@ -359,3 +359,7 @@ The ten published Infrastructure entries now use six local icon assets selected 
 ## 2026-12-18 — Full rows on SNS Apps
 
 Paginated Explore directories use 15 results at the five-column breakpoint and 12 on smaller grids. Final pages show only remaining records.
+
+## 2026-12-18 — SNS app identity and payment classification
+
+Only manually curated infrastructure resources use bundled marks and resource metadata. SNS projects retain their own logos. Shielded ledger payments are categorized as DeFi when generic infrastructure wording would otherwise win.

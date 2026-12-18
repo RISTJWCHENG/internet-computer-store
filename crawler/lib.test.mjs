@@ -7,6 +7,10 @@ test('httpsUrl blocks unsafe targets', () => {
   assert.equal(httpsUrl('https://catalyze.one'), 'https://catalyze.one/')
 })
 test('classify', () => { assert.equal(classify('a chess game'), 'Games'); assert.equal(classify('nothing here'), '') })
+test('payment behavior takes precedence over generic infrastructure wording', () => {
+  assert.equal(classify('Privacy infrastructure: shielded ledgers to hold and send ICP and ckBTC privately'), 'DeFi')
+  assert.equal(classify('Infrastructure to monitor the health of shielded ledgers'), 'Infrastructure')
+})
 test('mergeCandidates dedupes by website host', () => {
   const s = t => [{ sourceType: t, collectedAt: 'x' }]
   const m = mergeCandidates([{ name: 'A', websiteUrl: 'https://www.a.com/', tags: ['x'], canisters: [], sources: s('sns') }, { name: 'a-repo', websiteUrl: 'https://a.com/', githubUrl: 'https://github.com/o/a', tags: ['y'], canisters: [], sources: s('github') }])

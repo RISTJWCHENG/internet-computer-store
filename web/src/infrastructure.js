@@ -1,4 +1,4 @@
-import {RESOURCE_GROUPS,RESOURCE_TYPES,filterResources,selectResources,resourceUrl} from './resource-model.js';
+import {RESOURCE_GROUPS,RESOURCE_TYPES,filterResources,isResource,selectResources,resourceUrl} from './resource-model.js';
 import {esc,projectCard} from './project-card.js';
 const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${{
  link:'<path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
@@ -8,7 +8,7 @@ const icon=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 2
 }[name]||''}</svg>`;
 const relationshipLabels={protocol:'Protocol service',dfinity:'DFINITY related',ecosystem:'Ecosystem resource',unverified:'Curated link'};
 export function resourceDetails(p){
- if(!p.cats.includes('Infrastructure'))return '';
+ if(!isResource(p))return '';
  const type=RESOURCE_TYPES.find(t=>t.id===p.resourceType)||RESOURCE_TYPES.at(-1);
  const evidence=resourceUrl(p.evidenceUrl);
  return `<div><dt>Resource type</dt><dd>${esc(type.label)}</dd></div>

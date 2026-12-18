@@ -254,3 +254,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 ## 2026-12-18 — Full rows on SNS Apps
 
 - [x] Align SNS Apps and related Explore directory page sizes with the grid and clamp obsolete page links.
+
+## 2026-12-18 — SNS app identity and payment classification
+
+- [x] Correct Menese Privacy in SNS cards, Finance filters and app details. Apply the same rule to subsequent crawler imports.

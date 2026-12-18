@@ -450,3 +450,7 @@ Published 8e811eb to the existing frontend. Verified certified responses for all
 The previous 12-item SNS slice left three empty cells even with results on the next page. Switched to 15 at 1360px, kept the smaller layouts divisible by their column counts and synchronized invalid page numbers after the catalog loads. Verified the production build, 32 unit checks and the responsive browser suite (including resize from page three to a two-page layout). Chromium with live catalog data at 1920px showed 5+5+5, 5+5+5 and 2, covering all 32 distinct SNS projects once.
 
 Published 4de1b5e to the existing frontend. Verified certified HTML, assets and restoration of the original upload permissions.
+
+## 2026-12-18 — SNS app identity and payment classification
+
+The original SNS category caused the card to discard its supplied logo and request a non-image favicon. Scoped resource handling by provenance, made the payment rule shared between discovery and old SNS records, and recovered 10px of title space in medium cards. Compared current screened projects: only Menese Privacy changed. Verified live 512px SNS logo, full title at 1920px, Finance filtering at 1920/390, app detail, production build, 34 unit checks and the Infrastructure and personal dashboard suites. Existing stored data remains under scheduled importer control.

@@ -1,4 +1,5 @@
 import {createMobileHome} from './mobile-home.js';
+import {isResource} from './resource-model.js';
 import {esc,logo,safe,likeButton,ratingStar,projectCard} from './project-card.js';
 import {currentPrincipal} from './auth.js';
 import {favoritesSnapshot,refreshDashboardFavorites} from './favorites.js';
@@ -166,7 +167,7 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
   return items.length?`<div class="grid ms-list ms-featured">${items.map(projectCard).join('')}</div>`:notice(state().featuredState==='loading'?'Loading featured apps…':'No featured apps available.');
  };
  function home(){
-  const recent=section('recent').filter(p=>!p.cats.includes('Infrastructure')).slice(0,10);
+  const recent=section('recent').filter(p=>!isResource(p)).slice(0,10);
   const picks=stories();
   return `<div class="ms-page">
    <div class="ms-hero"><small>Discover the ecosystem</small><h1>A better internet<br>starts here.</h1><p>Explore decentralized apps.</p><a href="${href('apps')}">Browse all apps</a>${rings}</div>
@@ -195,7 +196,7 @@ export function createMobileStore({app,siteName,brandMark,find,section,state,rou
   if(view==='spotlight')return `<div class="grid ms-stories all">${stories().map(spotlight).join('')}</div>`;
   if(view==='featured'&&state().featuredState!=='ready')return notice(state().featuredState==='loading'?'Loading featured apps…':'Featured apps are unavailable.');
   if(view==='featured')return listing(section('featured'));
-  if(view==='recent')return listing(section('recent').filter(p=>!p.cats.includes('Infrastructure')));
+  if(view==='recent')return listing(section('recent').filter(p=>!isResource(p)));
   if(view==='websites')return listing(find({cat:'Websites',sort:'alpha'}));
   const results=find({q:input.value,cat,sort});
   if(sort==='featured'&&!input.value){

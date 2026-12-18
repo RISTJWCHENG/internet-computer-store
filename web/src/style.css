@@ -1660,6 +1660,10 @@ html:not([data-theme="dark"]) #app .catalog-reference-card {--mute:#6b7280;}
 @media(min-width:1360px) and (max-width:1539px){
  #app .grid > .catalog-reference-card {padding-inline:clamp(5px,calc(10vw - 131px),16px);}
 }
+@container (min-width:246px) and (max-width:300px) {
+ #app .catalog-card-header {column-gap:8px;}
+ #app .catalog-card-header .catalog-card-social {gap:6px;}
+}
 @container (max-width:245px) {
  #app .catalog-card-header {grid-template-columns:44px minmax(0,1fr) auto; gap:0 6px;}
  #app .catalog-card-header .logo {grid-row:1/3;}

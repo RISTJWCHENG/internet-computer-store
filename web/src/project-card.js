@@ -1,4 +1,4 @@
-import {resourceIconUrl,resourceUrl} from './resource-model.js';
+import {isResource,resourceIconUrl,resourceUrl} from './resource-model.js';
 
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const safe=u=>{try{return new URL(u).protocol==='https:'}catch(e){return false}};
@@ -7,7 +7,7 @@ const chevron=actionIcon('M3.5 2 6.5 5 3.5 8');
 const arrow=actionIcon('M2.5 7.5 7.5 2.5M3 2.5h4.5V7');
 export const ext=(u,t,p)=>u?`<a class="btn ${p?'p':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${t} ↗">${t} ${arrow}</a>`:`<span class="btn off" title="No verified URL">${t}</span>`;
 export const logo=(p,s=36)=>{
- const resource=p.cats.includes('Infrastructure');
+ const resource=isResource(p);
  const src=resource?resourceIconUrl(p.url):safe(p.logoUrl)?p.logoUrl:'';
  const fallback=resource
   ? '<svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3M6 15v-3h12v3"/></svg>'
@@ -20,7 +20,7 @@ export const likeButton=`<button type="button" class="catalog-like" aria-label="
 
 export function projectCard(p){
  const slug=esc(p.slug);
- const launch=p.cats.includes('Infrastructure')?resourceUrl(p.url):p.play||p.url;
+ const launch=isResource(p)?resourceUrl(p.url):p.play||p.url;
  const category=esc(p.cats.join(', '))+(p.genre?' · '+esc(p.genre):'');
  return `<article class="card glass catalog-project-card catalog-reference-card" data-project-id="${slug}">
   <div class="catalog-card-header">

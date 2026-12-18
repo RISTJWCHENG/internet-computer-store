@@ -1,4 +1,5 @@
 // Shared helpers for the discovery pipeline.
+import {isPrivatePaymentApp} from '../config/payment-category.js'
 export const slugify = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'project'
 
 /** Returns a normalized https URL, or '' for anything else (http, localhost, raw IPs, local names). Guards the crawler against SSRF via third-party data. */
@@ -26,7 +27,10 @@ const RULES = [
   ['DAO', /\b(dao|governance|voting)\b/i],
 ]
 /** Keyword heuristic only. Returns '' when nothing matches. Always stored with categorySource:'heuristic'. */
-export const classify = text => (RULES.find(([, r]) => r.test(text)) || [''])[0]
+export const classify = text => {
+  const category = (RULES.find(([, r]) => r.test(text)) || [''])[0]
+  return category === 'Infrastructure' && isPrivatePaymentApp(text) ? 'DeFi' : category
+}
 
 const keyOf = c => hostOf(c.websiteUrl || '') || (c.githubUrl ? 'gh:' + c.githubUrl.toLowerCase() : 'n:' + slugify(c.name))
 /** Merge candidates that point at the same website (or repo). Earlier candidates win for name/description. */
