@@ -79,7 +79,8 @@ export function initFavorites(getPrincipal) {
     const name = card.querySelector('h3')?.textContent?.trim();
     if (!isValid({href,name})) return null;
     const img = card.querySelector(':scope > .row img, .logo img, img');
-    const src = img?.getAttribute('src') || '';
+    // Resolve bundled icons to absolute URLs for the HTTPS-only favorites API.
+    const src = img?.src || '';
     const logo = /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(src) ? src : '';
     return {href, name, logo};
   }

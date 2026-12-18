@@ -246,3 +246,7 @@ Deployed matched social icon widths and card hover feedback to the existing fron
 
 - [x] Add standalone launch, installation guidance and a scoped mobile viewer.
 - [ ] Verify on physical iOS and Android devices, including standalone sign-in and third-party authentication. Recheck framing policies before expanding the list.
+
+## 2026-12-18 — Infrastructure icons
+
+- [x] Replace missing Infrastructure initials with locally served marks and verify current cards with third-party image requests blocked.

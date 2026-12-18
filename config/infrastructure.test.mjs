@@ -40,7 +40,14 @@ test('resource cards expose a readable classification instead of reserved metada
  assert.ok(!resourceDetails(resource({evidenceUrl:'javascript:alert(1)'})).includes('javascript:'));
 });
 
-test('resource icons derive only from the HTTPS website origin',()=>{
+test('bundled marks require an exact origin and ignore legacy logo fields',()=>{
+ const html=renderInfrastructure([resource({url:'https://dashboard.internetcomputer.org/network?test',logoUrl:'https://custom.example.org/foo.png'})]);
+ assert.match(html,/src="\.\/resource-icons\/icp\.svg"/);
+ assert.doesNotMatch(html,/custom\.example\.org|favicon\.ico/);
+ assert.equal(resourceIconUrl('https://id.ai.example.org/'),'https://id.ai.example.org/favicon.ico');
+});
+
+test('unknown resource icons derive only from the HTTPS website origin',()=>{
  assert.equal(resourceIconUrl('https://example.org/path?q=private#fragment'),'https://example.org/favicon.ico');
  assert.equal(resourceIconUrl('https://user:password@example.org'),'');assert.equal(resourceIconUrl('javascript:alert(1)'),'');
  const html=renderInfrastructure([resource({logoUrl:'https://custom.example.org/logo.png'})]);

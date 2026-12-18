@@ -23,7 +23,7 @@ try{
   await page.goto('http://127.0.0.1:5174/infrastructure-preview.html');await page.getByRole('heading',{name:'Explore the Internet Computer Infrastructure',exact:true}).waitFor();
   assert.equal(await page.locator('.catalog-project-card').count(),5);assert.equal(await page.locator('.catalog-vote').count(),0);
   await page.waitForFunction(()=>document.querySelectorAll('.catalog-project-logo').length===0);
-  assert.equal(await page.locator('.catalog-logo-initial').count(),5);
+  assert.equal(await page.locator('.catalog-reference-card .logo > svg:visible').count(),5);
   assert.equal(await page.getByRole('link',{name:'Add a resource',exact:true}).count(),0);
   const groups=page.getByRole('group',{name:'Resource categories'});
   assert.deepEqual(await groups.getByRole('button').allTextContents(),['All','Network','Data','Dev Tools','Cloud','Identity & Security']);

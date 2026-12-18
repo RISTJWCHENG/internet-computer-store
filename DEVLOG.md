@@ -438,3 +438,7 @@ Published ac2213f to the existing frontend. Verified certified HTML, stylesheet 
 Generated the standalone manifest from the site configuration. Shared the exact HTTPS origin list with the deployment policy. Tested public landing pages in isolated mobile frames; did not test third-party sign-in. Production build, 31 unit tests, the responsive browser suite and Chromium installability checks passed. Touch emulation verified a 390x844 viewer, no popup, return, drag and paging. The isolated suite exercised standalone and fullscreen paths. External websites can change their framing policy; the original-site link remains available. No backend changes.
 
 Published 8a6e763 to the existing frontend. Verified certified HTML, standalone manifest, icon, stylesheet and script responses and restoration of the original upload permissions.
+
+## 2026-12-18 — Infrastructure icons
+
+Bundled icons from internetcomputer.org/favicon.svg (shared ICP mark for the Dashboard API, Dashboard, JS SDK and CLI), id.ai/favicon.svg, the linked status.internetcomputer.org shortcut icon and the original GitHub, OpenCloud and ICP Ninja favicons. Icons remain part of the frontend; no changes to project records. Chromium decoded all 10 icons at 1880px and 390px with external images blocked. Production build, 32 unit tests, Infrastructure and personal dashboard browser suites passed.

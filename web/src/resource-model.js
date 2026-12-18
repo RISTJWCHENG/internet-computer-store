@@ -23,4 +23,23 @@ export function filterResources(records,query='',group='all'){
  return selectResources(records).filter(p=>(group==='all'||p.resourceType===group)&&words.every(word=>`${p.name} ${p.desc} ${new URL(p.url).hostname}`.toLowerCase().includes(word))).sort((a,b)=>a.name.localeCompare(b.name));
 }
 
-export function resourceIconUrl(website){const url=resourceUrl(website);return url?new URL('/favicon.ico',url).href:'';}
+// Use reviewed, bundled marks so cards do not depend on third-party icon requests.
+// The dashboard, CLI and JS SDK share the ICP mark; the dashboard API has no favicon.
+const resourceMarks=new Map([
+ ['https://ic-api.internetcomputer.org','icp.svg'],
+ ['https://cli.internetcomputer.org','icp.svg'],
+ ['https://dashboard.internetcomputer.org','icp.svg'],
+ ['https://js.icp.build','icp.svg'],
+ ['https://status.internetcomputer.org','status.png'],
+ ['https://id.ai','identity.svg'],
+ ['https://icp.ninja','ninja.ico'],
+ ['https://opencloud.org','opencloud.ico'],
+ ['https://github.com','github.ico'],
+]);
+
+export function resourceIconUrl(website){
+ const url=resourceUrl(website);
+ if(!url)return '';
+ const mark=resourceMarks.get(new URL(url).origin);
+ return mark?'./resource-icons/'+mark:new URL('/favicon.ico',url).href;
+}

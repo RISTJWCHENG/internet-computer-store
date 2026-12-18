@@ -351,3 +351,7 @@ Signed-in mobile home now supports swipeable pages with four columns and six row
 ## 2026-12-17 — Standalone mobile launcher
 
 The mobile launcher supports standalone installation. Reviewed landing pages for ICP Status, Cecil DAO and Nuance open in a sandboxed viewer with an original-site link and a return button. Other sites continue to use normal links.
+
+## 2026-12-18 — Infrastructure icons
+
+The ten published Infrastructure entries now use six local icon assets selected by exact HTTPS origin. Unmapped resources still try the origin favicon and display a network symbol on failure. The project logo field remains unused for Infrastructure.

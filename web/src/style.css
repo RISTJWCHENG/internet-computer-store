@@ -131,6 +131,8 @@ select[name*="sort" i]:focus-visible {
 /* CATALOG SORT PILL END */
 /* V4 cached project logos; maintain letter fallback if image is unavailable. */
 .logo{position:relative;overflow:hidden}.catalog-project-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:1}.catalog-logo-initial{position:relative;z-index:0}
+/* The monochrome identity mark follows the icon's white background, even in dark mode. */
+.catalog-project-logo[src^="./resource-icons/"]{color-scheme:light}
 
 
 /* CATALOG_CARD_BUTTONS_BEGIN */

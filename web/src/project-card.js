@@ -7,8 +7,12 @@ const chevron=actionIcon('M3.5 2 6.5 5 3.5 8');
 const arrow=actionIcon('M2.5 7.5 7.5 2.5M3 2.5h4.5V7');
 export const ext=(u,t,p)=>u?`<a class="btn ${p?'p':''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${t} ↗">${t} ${arrow}</a>`:`<span class="btn off" title="No verified URL">${t}</span>`;
 export const logo=(p,s=36)=>{
- const src=p.cats.includes('Infrastructure')?resourceIconUrl(p.url):p.logoUrl;
- return `<div class="logo" style="width:${s}px;height:${s}px" aria-hidden="true">${safe(src)?`<img class="catalog-project-logo" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="catalog-logo-initial">${esc(p.name.replace('Demo ','')[0])}</span></div>`;
+ const resource=p.cats.includes('Infrastructure');
+ const src=resource?resourceIconUrl(p.url):safe(p.logoUrl)?p.logoUrl:'';
+ const fallback=resource
+  ? '<svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M12 9v3M6 15v-3h12v3"/></svg>'
+  : `<span class="catalog-logo-initial">${esc(p.name.replace('Demo ','')[0])}</span>`;
+ return `<div class="logo" style="width:${s}px;height:${s}px" aria-hidden="true">${src?`<img class="catalog-project-logo" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}${fallback}</div>`;
 };
 export const ratingStar='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg>';
 
