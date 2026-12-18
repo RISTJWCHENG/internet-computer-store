@@ -472,3 +472,5 @@ Published 5a836f0 to the existing frontend and verified certified HTML and asset
 ## 2026-12-18 — Infrastructure icon discovery
 
 MULTI/DEX returned HTML for /favicon.ico and advertised /favicon.svg. Included the official SVG, caffeine.ai/favicons/favicon.svg and oisy.com/favicon.ico. Added bounded same-origin fallback for unknown resource icons. Production build, 34 unit checks and the Infrastructure browser suite passed. Verified 13/13 icons at 1920 and 390px using live directory data with external images blocked, and visually checked MULTI/DEX at both widths.
+
+Published 2a2e644 to the existing frontend and verified certified HTML, all nine bundled resource icons, stylesheet and script. Original upload permissions restored and verified.
